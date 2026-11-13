@@ -1,11 +1,5 @@
-﻿
-using System;
-using System.Collections.Generic;
-using System.Threading;
-using Cinemachine;
-using Cysharp.Threading.Tasks;
-using NaughtyAttributes;
-using UniRx;
+﻿using NaughtyAttributes;
+using R3;
 using UnityEngine;
 using Zenject;
 using Random = UnityEngine.Random;
@@ -94,7 +88,7 @@ public class LevelBackground : MonoBehaviour
     private void SubscribeFixedUpdate()
     {
         _compositeDisposable = new CompositeDisposable();
-        Observable.EveryFixedUpdate().Where(x => _gamePause.IsPause == false).Subscribe(_ =>
+        Observable.EveryUpdate(UnityFrameProvider.FixedUpdate).Where(x => _gamePause.IsPause == false).Subscribe(_ =>
         {
             if (_isFrameSplitted == false)
             {

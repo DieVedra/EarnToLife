@@ -1,8 +1,8 @@
 ﻿using System.Collections.Generic;
 using System.Threading;
 using Cysharp.Threading.Tasks;
-using UniRx;
-using UniRx.Triggers;
+using R3;
+using R3.Triggers;
 using UnityEngine;
 
 public class ZombieMove
@@ -51,7 +51,7 @@ public class ZombieMove
     private void SubscribeFixedUpdate()
     {
         _compositeDisposableFixedUpdate = new CompositeDisposable();
-        Observable.EveryFixedUpdate().Where(p=> _gamePause.IsPause == false).Subscribe(_ =>
+        Observable.EveryUpdate(UnityFrameProvider.FixedUpdate).Where(p=> _gamePause.IsPause == false).Subscribe(_ =>
         {
             FixedUpdate();
         }).AddTo(_compositeDisposableFixedUpdate);

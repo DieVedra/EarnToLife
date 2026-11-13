@@ -5,7 +5,7 @@ using NaughtyAttributes;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
-using UniRx;
+using R3;
 
 public class ViewUILevel : MonoBehaviour
 {
@@ -55,7 +55,7 @@ public class ViewUILevel : MonoBehaviour
 
     private void OnDisable()
     {
-        DisposeCommand.Execute();
+        DisposeCommand.Execute(Unit.Default);
         DisposeCommand.Dispose();
     }
 }

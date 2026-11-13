@@ -1,9 +1,8 @@
-using System.Collections;
 using System.Collections.Generic;
 using System;
 using UnityEngine;
 using NaughtyAttributes;
-using UniRx;
+using R3;
 
 [RequireComponent(typeof(Rigidbody2D))]
 public class CarInLevel : Car
@@ -419,7 +418,7 @@ public class CarInLevel : Car
     {
         ReinitBackWheelAndSuspensionOnCarBrokenIntoTwoParts(joint2D, wheelCarValues);
         _controlCar.TryTurnOffCheckBooster();
-        _onCarBrokenIntoTwoPartsReactiveCommand.Execute();
+        _onCarBrokenIntoTwoPartsReactiveCommand.Execute(Unit.Default);
         _bodyRigidbody2D.centerOfMass += _centerMassAfterOnCarBrokenOffset;
     }
     private void OnDisable()

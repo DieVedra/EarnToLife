@@ -22,9 +22,9 @@ public class AnimationSwitchArrows
         _cancellationTokenSource = new CancellationTokenSource();
     }
 
-    public void Dispose()
+    public void Shutdown()
     {
-        _cancellationTokenSource.Cancel();
+        _cancellationTokenSource?.Cancel();
     }
     public async UniTask SwitchRight()
     {
@@ -45,6 +45,8 @@ public class AnimationSwitchArrows
 
     private void UnfadeArrow(Image imageArrow)
     {
+        _cancellationTokenSource?.Cancel();
+        _cancellationTokenSource = new CancellationTokenSource();
         imageArrow.color = SetAlphaTransparent(imageArrow.color);
         imageArrow.DOFade(_alphaHight, _duration).WithCancellation(_cancellationTokenSource.Token);
     }
@@ -54,6 +56,8 @@ public class AnimationSwitchArrows
     }
     private async UniTask FadeImage(Image image)
     {
+        _cancellationTokenSource?.Cancel();
+        _cancellationTokenSource = new CancellationTokenSource();
         await image.DOFade(_alphaLow, _duration).WithCancellation(_cancellationTokenSource.Token);
     }
 }

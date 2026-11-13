@@ -21,6 +21,11 @@ public class GarageUI
         _cash = garagePanel.Cash;
         _switchingArrows = new SwitchingArrows(buttonsUpgradeCar, garage, garagePanel.ButtonSlideRight, garagePanel.ButtonSlideLeft, new LockLotIndicator(garagePanel.Lock, garage), audioHandlerUI);
     }
+
+    public void Shutdown()
+    {
+        _switchingArrows.Shutdown();
+    }
     public void Activate()
     {
         _garage.Wallet.OnTakeCashSuccess += DisplayCashValue;

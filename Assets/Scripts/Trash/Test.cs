@@ -5,8 +5,8 @@ using System.Collections.Generic;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using NaughtyAttributes;
-using UniRx;
-using UniRx.Triggers;
+using R3;
+using R3.Triggers;
 using Unity.VisualScripting;
 using UnityEngine;
 // [ExecuteInEditMode]

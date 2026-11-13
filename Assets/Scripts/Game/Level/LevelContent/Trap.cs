@@ -1,8 +1,7 @@
-using System;
 using System.Collections.Generic;
 using NaughtyAttributes;
-using UniRx;
-using UniRx.Triggers;
+using R3;
+using R3.Triggers;
 using UnityEngine;
 using Zenject;
 
@@ -13,6 +12,7 @@ public class Trap : MonoBehaviour
     [SerializeField, Layer] private int _targetLayerTriggering;
     [SerializeField] private LayerMask _targetLayerMaskHitSound;
 
+    private const int _value1 = 1;
     private AudioClipProvider _audioClipProvider;
     private IGlobalAudio _globalAudio;
     private CompositeDisposable _compositeDisposable = new CompositeDisposable();
@@ -57,7 +57,7 @@ public class Trap : MonoBehaviour
     {
         for (int i = 0; i < _collider2Ds.Count; i++)
         {
-            _collider2Ds[i].OnCollisionEnter2DAsObservable().First().Where(CheckHitGround).Subscribe(_ =>
+            _collider2Ds[i].OnCollisionEnter2DAsObservable().Where(CheckHitGround).Take(_value1).Subscribe(_ =>
             {
                 _trapAudioHandler.PlayHit();
             }).AddTo(_compositeDisposables[i]);
@@ -65,7 +65,7 @@ public class Trap : MonoBehaviour
     }
     private bool CheckHitGround(Collision2D collision2D)
     {
-        if ((1 << collision2D.gameObject.layer & _targetLayerMaskHitSound.value) == 1 << collision2D.gameObject.layer)
+        if ((_value1 << collision2D.gameObject.layer & _targetLayerMaskHitSound.value) == _value1 << collision2D.gameObject.layer)
         {
             return true;
         }
@@ -85,6 +85,6 @@ public class Trap : MonoBehaviour
         {
             _compositeDisposables[i].Clear();
         }
-        _compositeDisposable.Clear();
+        _compositeDisposable?.Clear();
     }
 }

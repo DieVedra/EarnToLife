@@ -1,7 +1,4 @@
-using System.Collections;
-using System;
-using System.Collections.Generic;
-using UniRx;
+using R3;
 using UnityEngine;
 
 public class Speedometer
@@ -21,7 +18,7 @@ public class Speedometer
     }
     public void Update()
     {
-        CurrentSpeedReactiveProperty.Value = _rigidbody.velocity.magnitude * _speedMultiplier;
+        CurrentSpeedReactiveProperty.Value = _rigidbody.linearVelocity.magnitude * _speedMultiplier;
         CurrentSpeedInt = Mathf.RoundToInt(CurrentSpeedReactiveProperty.Value);
     }
 }

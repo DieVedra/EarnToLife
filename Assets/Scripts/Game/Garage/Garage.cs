@@ -98,5 +98,6 @@ public class Garage : MonoBehaviour
     private void OnDestroy()
     {
         GarageLight.Dispose();
+        SwitchGarageLot.ShutDown();
     }
 }

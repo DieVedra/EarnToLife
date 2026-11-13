@@ -1,8 +1,8 @@
 ﻿using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
-using UniRx;
-using UniRx.Triggers;
+using R3;
+using R3.Triggers;
 using UnityEngine;
 
 public class DebrisFragment : MonoBehaviour
@@ -113,7 +113,7 @@ public class DebrisFragment : MonoBehaviour
         _debrisHitSound?.Invoke(volume);
         if (collider2D.transform.parent.TryGetComponent(out Zombie zombie))
         {
-            zombie.TryBreakOnImpact(_rigidbody2D.velocity.magnitude * _speedMultiplier);
+            zombie.TryBreakOnImpact(_rigidbody2D.linearVelocity.magnitude * _speedMultiplier);
             SetLayerDebris();
         }
         else if (collider2D.transform.parent.gameObject.layer == _layerCar)

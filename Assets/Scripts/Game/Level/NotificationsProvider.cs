@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using System;
-using UniRx;
+using R3;
 using UnityEngine.Events;
 using Random = System.Random;
 

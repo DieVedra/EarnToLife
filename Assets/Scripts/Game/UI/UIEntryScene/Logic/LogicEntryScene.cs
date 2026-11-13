@@ -35,4 +35,9 @@ public class LogicEntryScene
         _panelsActivator = new PanelsActivator(viewEntryScene, _garageUI, _sceneSwitch, viewEntryScene.DarkBackground,
             startMenuBackground, map, garage, gameData, _mapPanelHandler, _audioHandlerUI, _audioSettingSwitch, _iconLoadHandler);
     }
+
+    public void Shutdown()
+    {
+        _garageUI.Shutdown();
+    }
 }

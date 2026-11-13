@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using NaughtyAttributes;
-using UniRx;
+using R3;
 using UnityEngine;
 using UnityEngine.U2D.IK;
 using Zenject;

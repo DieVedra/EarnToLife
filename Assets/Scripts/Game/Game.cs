@@ -1,12 +1,11 @@
-using Cinemachine;
 using UnityEngine;
 using NaughtyAttributes;
-using Unity.VisualScripting;
+using Unity.Cinemachine;
 using Zenject;
 
 public class Game : MonoBehaviour
 {
-    [SerializeField] private CinemachineVirtualCamera _cinemachineVirtualCamera;
+    [SerializeField] private CinemachineVirtualCameraBase _cinemachineVirtualCamera;
     [SerializeField] private LimitRideBack _limitRideBack;
     
     [SerializeField, BoxGroup("Game Settings"), HorizontalLine(color:EColor.White)] private float _timeWaitingOnEndLevel = 1f;

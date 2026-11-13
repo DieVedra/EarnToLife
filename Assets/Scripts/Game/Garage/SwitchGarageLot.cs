@@ -4,7 +4,7 @@ using DG.Tweening;
 using System.Collections.Generic;
 using System.Threading;
 using Cysharp.Threading.Tasks;
-using UniRx;
+using R3;
 
 public class SwitchGarageLot
 {
@@ -25,11 +25,12 @@ public class SwitchGarageLot
         _currentSelectLotCarIndex = 0;
         _cancellationTokenSource = new CancellationTokenSource();
         _compositeDisposable = new CompositeDisposable();
-        Observable.OnceApplicationQuit().Subscribe(_ =>
-        {
-            _cancellationTokenSource.Cancel();
-            _compositeDisposable.Clear();
-        }).AddTo(_compositeDisposable);
+    }
+
+    public void ShutDown()
+    {
+        _cancellationTokenSource?.Cancel();
+        _compositeDisposable?.Clear();
     }
     public void SwitchLotRight()
     {

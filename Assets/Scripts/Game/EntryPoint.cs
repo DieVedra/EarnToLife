@@ -43,6 +43,7 @@ public class EntryPoint : MonoBehaviour
     private void OnApplicationQuit()
     {
         _saveService.SetPlayerDataToSaving(_playerData, _gameData.SaveOn);
+        _logicEntryScene.Shutdown();
     }
     private void OnApplicationPause(bool pause)
     {

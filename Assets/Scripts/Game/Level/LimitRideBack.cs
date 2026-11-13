@@ -1,13 +1,11 @@
-﻿using System;
-using Cinemachine;
-using NaughtyAttributes;
-using UniRx;
+﻿using R3;
+using Unity.Cinemachine;
 using UnityEngine;
 
 public class LimitRideBack : MonoBehaviour
 {
     [SerializeField] private BoxCollider2D _collider2D;
-    [SerializeField] private CinemachineVirtualCamera _cinemachineVirtualCamera;
+    [SerializeField] private CinemachineVirtualCameraBase _cinemachineVirtualCamera;
     [SerializeField] private Transform _pointContinuationPursuit;
     private Camera _camera;
     private Transform _transform;

@@ -1,10 +1,7 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using System.Threading;
 using Cysharp.Threading.Tasks;
-using UniRx;
-using UnityEngine;
+using R3;
 
 public class ControlCar
 {
@@ -101,7 +98,7 @@ public class ControlCar
     {
         if (DriveStarted != null)
         {
-            DriveStarted.Execute();
+            DriveStarted.Execute(Unit.Default);
             // DriveStarted.Exit();
             // DriveStarted = null;
         }

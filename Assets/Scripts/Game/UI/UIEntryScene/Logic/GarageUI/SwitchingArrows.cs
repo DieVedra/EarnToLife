@@ -1,9 +1,5 @@
-using System.Collections;
-using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
-using DG.Tweening;
-using UniRx;
-using UnityEngine;
+using R3;
 using UnityEngine.UI;
 
 public class SwitchingArrows
@@ -33,13 +29,13 @@ public class SwitchingArrows
         _imageButtonRight = _buttonRight.GetComponent<Image>();
         _imageButtonLeft = _buttonLeft.GetComponent<Image>();
         _compositeDisposable = new CompositeDisposable();
-        Observable.OnceApplicationQuit().Subscribe(_ =>
-        {
-            _animationSwitchArrows.Dispose();
-            _compositeDisposable.Clear();
-        }).AddTo(_compositeDisposable);
     }
 
+    public void Shutdown()
+    {
+        _animationSwitchArrows.Shutdown();
+        _compositeDisposable.Clear();
+    }
     public void Activate()
     {
         SubscribeButtonsSwitch();
