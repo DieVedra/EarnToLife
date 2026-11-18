@@ -4,9 +4,9 @@ using System.Threading;
 using Cysharp.Threading.Tasks;
 using NaughtyAttributes;
 using R3;
+using Reflex.Attributes;
 using UnityEngine;
 using UnityEngine.U2D.IK;
-using Zenject;
 
 [RequireComponent(typeof(AudioSource))]
 public class Zombie : MonoBehaviour, IHitable, IExplosive, IShotable, ICutable

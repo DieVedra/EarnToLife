@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using NaughtyAttributes;
-using UnityEngine;
-using Zenject;
+﻿using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
 public class Beam1 : Beam, IHitable, ICutable

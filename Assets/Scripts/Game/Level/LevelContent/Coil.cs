@@ -1,8 +1,6 @@
-using System;
-using System.Collections;
 using System.Collections.Generic;
+using Reflex.Attributes;
 using UnityEngine;
-using Zenject;
 
 [RequireComponent(typeof(Rigidbody2D))]
 public class Coil : DestructibleObject, IHitable, IExplosive, ICutable

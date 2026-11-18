@@ -1,16 +1,15 @@
-using System.Collections;
-using System.Collections.Generic;
 using NaughtyAttributes;
+using Reflex.Core;
 using UnityEngine;
-using Zenject;
 
-public class GlobalAudioInstaller : MonoInstaller
+public class GlobalAudioInstaller : MonoBehaviour, IInstaller
 {
     [SerializeField] private GlobalAudio _globalAudio;
     [SerializeField, Expandable] private AudioClipProvider _audioClipProvider;
-    public override void InstallBindings()
+
+    public void InstallBindings(ContainerBuilder containerBuilder)
     {
-        Container.BindInterfacesAndSelfTo<GlobalAudio>().FromInstance(_globalAudio).AsSingle().NonLazy();
-        Container.Bind<AudioClipProvider>().FromInstance(_audioClipProvider).AsSingle();
+        containerBuilder.RegisterValue(_audioClipProvider);
+        containerBuilder.RegisterValue(_globalAudio, new []{typeof(GlobalAudio), typeof(IGlobalAudio), typeof(ISoundPause), typeof(IAudioSettingSwitch), typeof(IGlobalAudio), typeof(IUIAudio)});
     }
 }

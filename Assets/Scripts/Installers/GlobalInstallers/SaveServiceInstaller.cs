@@ -1,13 +1,10 @@
-using System.Collections;
-using System.Collections.Generic;
+using Reflex.Core;
 using UnityEngine;
-using Zenject;
 
-public class SaveServiceInstaller : MonoInstaller
+public class SaveServiceInstaller : MonoBehaviour, IInstaller
 {
-
-    public override void InstallBindings()
+    public void InstallBindings(ContainerBuilder containerBuilder)
     {
-        Container.Bind<SaveService>().FromNew().AsSingle();
+        containerBuilder.RegisterValue(new SaveService(), new[] { typeof(SaveService) });
     }
 }

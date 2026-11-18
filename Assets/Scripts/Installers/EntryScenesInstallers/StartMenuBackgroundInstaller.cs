@@ -1,12 +1,12 @@
+using Reflex.Core;
 using UnityEngine;
-using Zenject;
 
-public class StartMenuBackgroundInstaller : MonoInstaller
+public class StartMenuBackgroundInstaller : MonoBehaviour, IInstaller
 {
     [SerializeField] private SpriteRenderer _startMenuBackground;
 
-    public override void InstallBindings()
+    public void InstallBindings(ContainerBuilder containerBuilder)
     {
-        Container.Bind<SpriteRenderer>().FromInstance(_startMenuBackground).AsSingle();
+        containerBuilder.RegisterValue(_startMenuBackground);
     }
 }

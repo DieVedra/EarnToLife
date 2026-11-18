@@ -1,12 +1,12 @@
+using Reflex.Core;
 using UnityEngine;
-using Zenject;
 
-public class LayersProviderInstaller : MonoInstaller
+public class LayersProviderInstaller : MonoBehaviour, IInstaller
 {
     [SerializeField] private LayersProvider _layersProvider;
 
-    public override void InstallBindings()
+    public void InstallBindings(ContainerBuilder containerBuilder)
     {
-        Container.Bind<LayersProvider>().FromInstance(_layersProvider).AsSingle();
+        containerBuilder.RegisterValue(_layersProvider);
     }
 }

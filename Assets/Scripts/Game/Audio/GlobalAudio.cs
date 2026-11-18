@@ -1,14 +1,13 @@
-using System;
 using NaughtyAttributes;
 using R3;
+using Reflex.Attributes;
 using UnityEngine;
-using UnityEngine.Audio;
-using Zenject;
 
 public class GlobalAudio : MonoBehaviour, ISoundPause, IAudioSettingSwitch, IGlobalAudio, IUIAudio
 {
     [SerializeField, BoxGroup("AudioSources"), HorizontalLine(color:EColor.White)] private AudioSource _audioSourceBackground;
     [SerializeField, BoxGroup("AudioSources")] private AudioSource _uI;
+    [SerializeField] private AudioClipProvider _audioClipProvider;
     private readonly GlobalAudioValues _globalAudioValues = new GlobalAudioValues();
     private PlayerDataHandler _playerDataHandler;
     public UIAudioClipProvider UIAudioClipProvider { get; private set; }
@@ -17,15 +16,11 @@ public class GlobalAudio : MonoBehaviour, ISoundPause, IAudioSettingSwitch, IGlo
     public bool MusicOn { get; private set; }
     public ReactiveProperty<bool> SoundReactiveProperty { get; private set; }
     public ReactiveProperty<bool> AudioPauseReactiveProperty { get; private set; }
-    
-    [Inject]
-    private void Construct(AudioClipProvider audioClipProvider)
-    {
-        UIAudioClipProvider ??= audioClipProvider.UIAudioClipProvider;
-        _audioSourceBackground.clip ??= audioClipProvider.ClipBackground;
-    }
+
     public void InitFromEntryScene(PlayerDataHandler playerDataHandler)
     {
+        UIAudioClipProvider ??= _audioClipProvider.UIAudioClipProvider;
+        _audioSourceBackground.clip ??= _audioClipProvider.ClipBackground;
         _playerDataHandler ??= playerDataHandler;
         InitReactiveProperties();
         MusicOn = playerDataHandler.PlayerData.MusicOn;

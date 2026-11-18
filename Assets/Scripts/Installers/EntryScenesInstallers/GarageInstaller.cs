@@ -1,12 +1,11 @@
+using Reflex.Core;
 using UnityEngine;
-using Zenject;
 
-public class GarageInstaller : MonoInstaller
+public class GarageInstaller : MonoBehaviour, IInstaller
 {
     [SerializeField] private Garage _garage;
-
-    public override void InstallBindings()
+    public void InstallBindings(ContainerBuilder containerBuilder)
     {
-        Container.Bind<Garage>().FromInstance(_garage).AsSingle();
+        containerBuilder.RegisterValue(_garage);
     }
 }

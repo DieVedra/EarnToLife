@@ -1,7 +1,7 @@
 ﻿using R3;
+using Reflex.Attributes;
 using Unity.Cinemachine;
 using UnityEngine;
-using Zenject;
 
 public class CameraShaker : MonoBehaviour
 {

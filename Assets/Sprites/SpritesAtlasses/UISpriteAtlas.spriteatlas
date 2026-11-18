@@ -2,6 +2,7 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!687078895 &4343727234628468602
 SpriteAtlas:
+  serializedVersion: 2
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -21,7 +22,7 @@ SpriteAtlas:
       crunchedCompression: 0
       sRGB: 1
     platformSettings:
-    - serializedVersion: 3
+    - serializedVersion: 4
       m_BuildTarget: DefaultTexturePlatform
       m_MaxTextureSize: 2048
       m_ResizeAlgorithm: 0
@@ -31,6 +32,7 @@ SpriteAtlas:
       m_CrunchedCompression: 1
       m_AllowsAlphaSplitting: 0
       m_Overridden: 0
+      m_IgnorePlatformSupport: 0
       m_AndroidETC2FallbackOverride: 0
       m_ForceMaximumCompressionQuality_BC6H_BC7: 0
     packingSettings:
@@ -48,6 +50,56 @@ SpriteAtlas:
     bindAsDefault: 1
     isAtlasV2: 0
     cachedData: {fileID: 0}
+    packedSpriteRenderDataKeys:
+    - 88325070faf9ca64ca3a19fd60ca7d2d: 21300000
+    - 76daeeb02b8e5e4419f232017c7a5c28: 21300000
+    - cae6a9d003705934188f6d849d9e9a54: 21300000
+    - dc46fad0ab753c14e810ccaa79a6b13c: 21300000
+    - 6259b241ec581a741b1ef77a99d4d196: 21300000
+    - eaf73b51cf8fb4f449fe2cfbcb0ce321: 21300000
+    - 69a09a71a76349f4293d15f58867b2fa: 21300000
+    - 08f12ea271887e34897a8837867c44f8: 21300000
+    - 257a3bc25a408544b85c198a796fb43a: 21300000
+    - dcc87bf21fc8e394db8c091210fd1c2d: 21300000
+    - af26a9336c87a0d438a8df9b26255724: 21300000
+    - a497aa5368a09d741a4efd3bc818e2fb: 21300000
+    - 1c8631f377e4c284cb3bab218f8d19e5: 21300000
+    - 91cfffa4612661445a659df21b5b9989: 21300000
+    - 1ebe36a5b75050d4f95abe94d9a1cd0f: 21300000
+    - 460910561d3f0c043b0d5511f414c6f8: 21300000
+    - 3cb7a466a7e8eaa4a8e1a4e252978b80: 21300000
+    - b480896699a39244385d2dda38213473: 21300000
+    - f7b4d176033378247b75325f0cdec923: 21300000
+    - 836732a68f5fd654c990862141bb7029: 21300000
+    - 7497eea6e67594c48adfe9d2f704c765: 21300000
+    - 99b642b6e5497cf41ae0d0cf9ce00d07: 21300000
+    - 74452307c2649c74686a9989e11d0a4f: 21300000
+    - 8a87e217497645f4ea6872b2a7bf8fa4: 21300000
+    - 04ec353752373cb42942367abfb82ffa: 21300000
+    - b9e2e737115fdc84882f8f0ef3f741ca: 21300000
+    - 9b9f13e7ce8d30d44a424db2f4aab948: 21300000
+    - 28834ed8d7d78ba499c8e0f2b079d135: 21300000
+    - 1dde65496f2bd41489ec3452a85aa957: 21300000
+    - 89026c1a110f70d4fa09d788c4e3a4f0: 21300000
+    - c8e4cb6aafde05844a5ce07194ae004c: 21300000
+    - 18c30ecada4dbfb43a02c777dc7096d4: 21300000
+    - 3fa1720bebde39f4c84648a8e3d68240: 21300000
+    - a4d6586b0273dbf46af8066a753d9a4e: 21300000
+    - 0f506a7bae0e7464c92f1676862df73b: 21300000
+    - ab4ab56c68a8ff14b9a7a57742f3b912: 21300000
+    - 0478899c4e192f14c95b948f2275423b: 21300000
+    - bf9096cccecc393478a6d77381f24a34: 21300000
+    - 5aabdb2d62d8b2747a7a196f33156538: 21300000
+    - 93876afd8bb62bf4dbcdd5ec4c6c17bc: 21300000
+    - f70aebfd289b5264394f13fa0ec9123c: 21300000
+    - 9cbbe42e539eb844e849b01cb40b9814: 21300000
+    - 443ed88e1f202e94a80ab0e81b2aef24: 21300000
+    - 25be298ed2305f049b1acb76a49d56ca: 21300000
+    - 0aa63dfe92c652c44a338ca229b0db2a: 21300000
+    - c249ea1f35899854585fcab0633eb20d: 21300000
+    - 6c23c05f2a3dd3b458113af641bad797: 21300000
+    - 14f71a9fd7b2e5b458cad4c0780b2404: 21300000
+    - 2ec794cf89b8ad342ae7eb82377e0a58: 21300000
   m_MasterAtlas: {fileID: 0}
   m_PackedSprites:
   - {fileID: 21300000, guid: 88325070faf9ca64ca3a19fd60ca7d2d, type: 3}
@@ -57,6 +109,7 @@ SpriteAtlas:
   - {fileID: 21300000, guid: 6259b241ec581a741b1ef77a99d4d196, type: 3}
   - {fileID: 21300000, guid: eaf73b51cf8fb4f449fe2cfbcb0ce321, type: 3}
   - {fileID: 21300000, guid: 69a09a71a76349f4293d15f58867b2fa, type: 3}
+  - {fileID: 21300000, guid: 08f12ea271887e34897a8837867c44f8, type: 3}
   - {fileID: 21300000, guid: 257a3bc25a408544b85c198a796fb43a, type: 3}
   - {fileID: 21300000, guid: dcc87bf21fc8e394db8c091210fd1c2d, type: 3}
   - {fileID: 21300000, guid: af26a9336c87a0d438a8df9b26255724, type: 3}
@@ -88,6 +141,7 @@ SpriteAtlas:
   - {fileID: 21300000, guid: 0478899c4e192f14c95b948f2275423b, type: 3}
   - {fileID: 21300000, guid: bf9096cccecc393478a6d77381f24a34, type: 3}
   - {fileID: 21300000, guid: 5aabdb2d62d8b2747a7a196f33156538, type: 3}
+  - {fileID: 21300000, guid: 93876afd8bb62bf4dbcdd5ec4c6c17bc, type: 3}
   - {fileID: 21300000, guid: f70aebfd289b5264394f13fa0ec9123c, type: 3}
   - {fileID: 21300000, guid: 9cbbe42e539eb844e849b01cb40b9814, type: 3}
   - {fileID: 21300000, guid: 443ed88e1f202e94a80ab0e81b2aef24, type: 3}
@@ -105,6 +159,7 @@ SpriteAtlas:
   - Icon1
   - Line3
   - DialPart3
+  - Head
   - Flag
   - Dial
   - ArrowBack
@@ -136,6 +191,7 @@ SpriteAtlas:
   - "\u0420\u0435\u0441\u0443\u0440\u0441 67"
   - Boost
   - Ball
+  - Bracket
   - GunIcon 1
   - ButtonBackground
   - Arrow4
@@ -148,3 +204,4 @@ SpriteAtlas:
   m_RenderDataMap: {}
   m_Tag: UISpriteAtlas
   m_IsVariant: 0
+  m_Guid: 5fd3269d094ffe44c87ea39e2fd4ff6c

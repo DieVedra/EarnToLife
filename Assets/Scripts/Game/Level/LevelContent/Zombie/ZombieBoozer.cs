@@ -1,9 +1,4 @@
-﻿using System;
-using System.Threading;
-using Cysharp.Threading.Tasks;
-using Unity.VisualScripting;
-using UnityEngine;
-using Zenject;
+﻿using UnityEngine;
 
 public class ZombieBoozer : Zombie
 {

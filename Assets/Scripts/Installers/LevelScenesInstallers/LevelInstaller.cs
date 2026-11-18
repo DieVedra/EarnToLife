@@ -1,12 +1,12 @@
+using Reflex.Core;
 using UnityEngine;
-using Zenject;
 
-public class LevelInstaller : MonoInstaller
+public class LevelInstaller : MonoBehaviour, IInstaller
 {
     [SerializeField] private Level _level;
-    
-    public override void InstallBindings()
+
+    public void InstallBindings(ContainerBuilder containerBuilder)
     {
-        Container.BindInterfacesAndSelfTo<Level>().FromInstance(_level).AsSingle();
+        containerBuilder.RegisterValue(_level, new []{typeof(Level), typeof(ILevel)});
     }
 }

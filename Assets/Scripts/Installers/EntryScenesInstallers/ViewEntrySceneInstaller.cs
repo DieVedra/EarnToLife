@@ -1,11 +1,11 @@
+using Reflex.Core;
 using UnityEngine;
-using Zenject;
 
-public class ViewEntrySceneInstaller : MonoInstaller
+public class ViewEntrySceneInstaller : MonoBehaviour, IInstaller
 {
     [SerializeField] private ViewEntryScene _viewEntryScene;
-    public override void InstallBindings()
+    public void InstallBindings(ContainerBuilder containerBuilder)
     {
-        Container.Bind<ViewEntryScene>().FromInstance(_viewEntryScene).AsSingle();
+        containerBuilder.RegisterValue(_viewEntryScene);
     }
 }

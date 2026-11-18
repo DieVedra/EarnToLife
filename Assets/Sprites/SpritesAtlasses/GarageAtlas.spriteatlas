@@ -2,6 +2,7 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!687078895 &4343727234628468602
 SpriteAtlas:
+  serializedVersion: 2
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -21,7 +22,7 @@ SpriteAtlas:
       crunchedCompression: 0
       sRGB: 1
     platformSettings:
-    - serializedVersion: 3
+    - serializedVersion: 4
       m_BuildTarget: DefaultTexturePlatform
       m_MaxTextureSize: 2048
       m_ResizeAlgorithm: 0
@@ -31,6 +32,7 @@ SpriteAtlas:
       m_CrunchedCompression: 1
       m_AllowsAlphaSplitting: 0
       m_Overridden: 0
+      m_IgnorePlatformSupport: 0
       m_AndroidETC2FallbackOverride: 0
       m_ForceMaximumCompressionQuality_BC6H_BC7: 0
     packingSettings:
@@ -49,6 +51,15 @@ SpriteAtlas:
     bindAsDefault: 1
     isAtlasV2: 0
     cachedData: {fileID: 0}
+    packedSpriteRenderDataKeys:
+    - 35962f42c7d2c734289c1b4ab64a791f: 21300000
+    - b69cbd639611a094ba8a47a86457fd0d: 21300000
+    - 52010e35c76b64249829171614e55d14: 21300000
+    - aeb293269ae14ac409fe83a732f0091d: 21300000
+    - 8f89e968ee0342440bf70dd96eae051e: 21300000
+    - 22d084ebd26d4874ba29e111bc14f3da: 21300000
+    - a288845c20f47944fadc57290d9f7924: 21300000
+    - cf11971eb9844f642b0c703ba637a227: 21300000
   m_MasterAtlas: {fileID: 0}
   m_PackedSprites:
   - {fileID: 21300000, guid: 35962f42c7d2c734289c1b4ab64a791f, type: 3}
@@ -71,3 +82,4 @@ SpriteAtlas:
   m_RenderDataMap: {}
   m_Tag: GarageAtlas
   m_IsVariant: 0
+  m_Guid: f91a81c5191fa264784d9341613b4077

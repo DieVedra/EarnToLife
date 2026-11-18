@@ -1,7 +1,7 @@
 using UnityEngine;
 using NaughtyAttributes;
+using Reflex.Attributes;
 using Unity.Cinemachine;
-using Zenject;
 
 public class Game : MonoBehaviour
 {
@@ -18,7 +18,6 @@ public class Game : MonoBehaviour
 
     
     [Inject] private SaveService _saveService;
-    [Inject] private PlayerDataProvider _playerDataProvider;
     [Inject] private GlobalAudio _globalAudio;
     [Inject] private IGlobalAudio _globalAudioForCar;
     [Inject] private GameData _gameData;
@@ -34,6 +33,7 @@ public class Game : MonoBehaviour
     [Inject] private KillsSignal _killsSignal;
     [Inject] private TimeScaleSignal _timeScaleSignal;
     [Inject] private GameOverSignal _gameOverSignal;
+    [Inject] private PlayerDataHandler _playerDataHandler;
 
 
     private Spawner _spawner;
@@ -43,17 +43,13 @@ public class Game : MonoBehaviour
     private DestructionCount _destructionCount;
     private ResultsLevelProvider _resultsLevelProvider;
     private LevelProgressCounter _levelProgressCounter;
-    private PlayerDataHandler _playerDataHandler;
     private CarConfigurationProvider _carConfigurationProvider;
     private ViewUILevel _viewUILevel;
     private CarConfiguration _carConfiguration;
     private ActionAnalyzer _actionAnalyzer;
+
     private void Awake()
     {
-        if (_playerDataProvider != null)
-        {
-            _playerDataHandler = _playerDataProvider.PlayerDataHandler;
-        }
         _spawner = new Spawner();
         _timeScaler.Init(_timeScaleSignal, _timeScaleIsOn);
         _actionAnalyzer = new ActionAnalyzer(_timeScaler, _notificationsProvider, _explodeSignal, _destructionsSignal, _killsSignal, _gameOverSignal);

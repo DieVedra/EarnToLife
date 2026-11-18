@@ -1,13 +1,14 @@
-using Zenject;
+using Reflex.Core;
+using UnityEngine;
 
-public class SignalsInstaller : MonoInstaller
+public class SignalsInstaller : MonoBehaviour, IInstaller
 {
-    public override void InstallBindings()
+    public void InstallBindings(ContainerBuilder containerBuilder)
     {
-        Container.Bind<KillsSignal>().FromNew().AsSingle().NonLazy();
-        Container.Bind<DestructionsSignal>().FromNew().AsSingle().NonLazy();
-        Container.Bind<GameOverSignal>().FromNew().AsSingle().NonLazy();
-        Container.Bind<ExplodeSignal>().FromNew().AsSingle().NonLazy();
-        Container.Bind<TimeScaleSignal>().FromNew().AsSingle().NonLazy();
+        containerBuilder.RegisterValue(new KillsSignal());
+        containerBuilder.RegisterValue(new DestructionsSignal());
+        containerBuilder.RegisterValue(new GameOverSignal());
+        containerBuilder.RegisterValue(new ExplodeSignal());
+        containerBuilder.RegisterValue(new TimeScaleSignal());
     }
 }

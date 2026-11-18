@@ -1,13 +1,12 @@
+using Reflex.Core;
 using UnityEngine;
-using Zenject;
 
-public class TimeScalerInstaller : MonoInstaller
+public class TimeScalerInstaller : MonoBehaviour, IInstaller
 {
     [SerializeField] private TimeScaler _timeScaler;
-    
-    public override void InstallBindings()
-    {
-        Container.Bind<TimeScaler>().FromInstance(_timeScaler).AsSingle();
 
+    public void InstallBindings(ContainerBuilder containerBuilder)
+    {
+        containerBuilder.RegisterValue(_timeScaler);
     }
 }

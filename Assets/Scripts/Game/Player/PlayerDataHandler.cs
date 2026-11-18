@@ -1,14 +1,19 @@
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
 
 public class PlayerDataHandler
 {
     private PlayerData _playerData;
+    private bool _isInitialized = false;
+
     public IPlayerData PlayerData => _playerData;
-    public PlayerDataHandler(PlayerData playerData)
+    public bool IsInitialized => _isInitialized;
+
+    public void TryInit(PlayerData playerData)
     {
-        _playerData = playerData;
+        if (IsInitialized == false)
+        {
+            _isInitialized = true;
+            _playerData = playerData;
+        }
     }
     public ResultLevelForSlider TryGetResultLevelForSlider()
     {

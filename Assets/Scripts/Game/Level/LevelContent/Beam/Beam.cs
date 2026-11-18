@@ -1,8 +1,6 @@
-﻿using System;
-using NaughtyAttributes;
-using Unity.VisualScripting;
+﻿using NaughtyAttributes;
+using Reflex.Attributes;
 using UnityEngine;
-using Zenject;
 
 public abstract class Beam : DestructibleObject
 {
@@ -18,7 +16,6 @@ public abstract class Beam : DestructibleObject
     [SerializeField, BoxGroup("Settings")] protected bool NotDestructible;
     protected WoodDestructibleAudioHandler WoodDestructibleAudioHandler;
     protected Transform BeamTransform;
-
 
     [Inject]
     private void Construct(IGlobalAudio globalAudio, AudioClipProvider audioClipProvider, TimeScaleSignal timeScaleSignal)

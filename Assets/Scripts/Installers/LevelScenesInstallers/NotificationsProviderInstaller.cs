@@ -1,10 +1,10 @@
+using Reflex.Core;
 using UnityEngine;
-using Zenject;
 
-public class NotificationsProviderInstaller : MonoInstaller
+public class NotificationsProviderInstaller : MonoBehaviour, IInstaller
 {
-    public override void InstallBindings()
+    public void InstallBindings(ContainerBuilder containerBuilder)
     {
-        Container.BindInterfacesAndSelfTo<NotificationsProvider>().FromNew().AsSingle();
+        containerBuilder.RegisterValue(new NotificationsProvider());
     }
 }

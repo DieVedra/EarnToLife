@@ -5,8 +5,8 @@ using Cysharp.Threading.Tasks;
 using NaughtyAttributes;
 using R3;
 using R3.Triggers;
+using Reflex.Attributes;
 using UnityEngine;
-using Zenject;
 
 [RequireComponent(typeof(Rigidbody2D))]
 public class Barrel : DestructibleObject, IHitable, IShotable, ICutable, IExplosive

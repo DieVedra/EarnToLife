@@ -1,10 +1,11 @@
+using Reflex.Core;
 using UnityEngine;
-using Zenject;
 
-public class AdditionalDontDestroyInstaller : MonoInstaller
+public class AdditionalDontDestroyInstaller : MonoBehaviour, IInstaller
 {
     [SerializeField] private GameObject[] _toInstall;
-    public override void InstallBindings()
+
+    public void InstallBindings(ContainerBuilder containerBuilder)
     {
         foreach (var installable in _toInstall)
         {

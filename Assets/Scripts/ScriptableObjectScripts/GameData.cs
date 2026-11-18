@@ -7,7 +7,6 @@ using UnityEngine.Audio;
 public class GameData : ScriptableObject
 {
     public PanelsInMenu StartPanelInMenu;
-    public ScreenOrientation ScreenOrientation;
     [SerializeField] private CarControlMethod _carControlMethod;
     [SerializeField] private bool _saveOn;
     [SerializeField, HorizontalLine(color: EColor.Gray), BoxGroup("Cash Wallet")] private int _cash;

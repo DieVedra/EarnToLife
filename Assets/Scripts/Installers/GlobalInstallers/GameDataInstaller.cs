@@ -1,12 +1,13 @@
+using Reflex.Core;
 using UnityEngine;
-using Zenject;
 
-public class GameDataInstaller : MonoInstaller
+public class GameDataInstaller : MonoBehaviour, IInstaller
 {
-    [SerializeField] private GameData _gameData; 
-    public override void InstallBindings()
+    [SerializeField] private GameData _gameData;
+
+    public void InstallBindings(ContainerBuilder containerBuilder)
     {
-        Container.Bind<GameData>().FromInstance(_gameData).AsSingle();
+        containerBuilder.RegisterValue(_gameData);
     }
 }
 

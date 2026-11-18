@@ -1,9 +1,6 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
 using NaughtyAttributes;
+using Reflex.Attributes;
 using UnityEngine;
-using Zenject;
 
 public class Level : MonoBehaviour, ILevel
 {

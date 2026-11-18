@@ -2,8 +2,8 @@ using System.Collections.Generic;
 using NaughtyAttributes;
 using R3;
 using R3.Triggers;
+using Reflex.Attributes;
 using UnityEngine;
-using Zenject;
 
 public class Trap : MonoBehaviour
 {

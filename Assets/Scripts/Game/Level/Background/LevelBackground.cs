@@ -1,7 +1,7 @@
 ﻿using NaughtyAttributes;
 using R3;
+using Reflex.Attributes;
 using UnityEngine;
-using Zenject;
 using Random = UnityEngine.Random;
 
 public class LevelBackground : MonoBehaviour

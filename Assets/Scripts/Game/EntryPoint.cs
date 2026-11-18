@@ -1,43 +1,47 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Runtime.InteropServices;
 using UnityEngine;
 using NaughtyAttributes;
-using Zenject;
+using Reflex.Attributes;
 
 public class EntryPoint : MonoBehaviour
 {
+    [SerializeField] private Garage _garage;
+    [SerializeField] private Map _map;
+    [SerializeField] private ViewEntryScene _viewEntryScene;
+    [SerializeField] private SpriteRenderer _startMenuBackground;
+
     [Inject, SerializeField, Expandable] private GameData _gameData;
     [Inject] private SaveService _saveService;
-    [Inject] private PlayerDataProvider _playerDataProvider;
     [Inject] private GlobalAudio _globalAudio;
-    [Inject] private Garage _garage;
     [Inject] private GarageData _garageData;
-    [Inject] private SpriteRenderer _startMenuBackground;
-    [Inject] private Map _map;
-    [Inject] private ViewEntryScene _viewEntryScene;
+    [Inject] private PlayerDataHandler _playerDataHandler;
 
     private LogicEntryScene _logicEntryScene;
     private IPlayerData _playerData;
-    private PlayerDataHandler _playerDataHandler;
+
     private void Awake()
     {
         Time.timeScale = 1f;
-        PlayerDataInit();
-        _globalAudio.InitFromEntryScene(_playerDataProvider.PlayerDataHandler);
+        PlayerDataHandlerInit();
+        _playerData = _playerDataHandler.PlayerData;
+        _globalAudio.InitFromEntryScene(_playerDataHandler);
         _garage.Init(_playerData, _garageData);
         _logicEntryScene = new LogicEntryScene(_garage, _map, _startMenuBackground, _viewEntryScene, _gameData, _garageData, _globalAudio, _playerDataHandler);
         _map.Init(_playerData.Level);
         Debug.Log($"Current Level: {_playerData.Level}");
     }
-    private void PlayerDataInit()
+    private void PlayerDataHandlerInit()
     {
-        _playerDataProvider.PlayerDataHandler ??= new PlayerDataHandler(
-            _saveService.GetPlayerConfigAfterLoading(_garageData.ParkingLotsConfigurations.Count, _gameData.Cash, _gameData.SaveOn));
-        _playerDataHandler = _playerDataProvider.PlayerDataHandler;
-        _playerData = _playerDataHandler.PlayerData;
+        if (_playerDataHandler == null)
+        {
+            Debug.Log(1212);
+        }
+
+
+
+        if (_playerDataHandler.IsInitialized == false)
+        {
+            _playerDataHandler.TryInit(_saveService.GetPlayerConfigAfterLoading(_garageData.ParkingLotsConfigurations.Count, _gameData.Cash, _gameData.SaveOn));
+        }
     }
 
     private void OnApplicationQuit()

@@ -1,9 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 using R3;
+using Reflex.Attributes;
 using Unity.VisualScripting;
 using UnityEngine;
-using Zenject;
 
 public class DestructibleObject : MonoBehaviour
 {

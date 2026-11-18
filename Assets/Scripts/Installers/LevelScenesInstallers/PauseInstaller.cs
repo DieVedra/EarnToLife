@@ -1,10 +1,13 @@
+using Reflex.Attributes;
+using Reflex.Core;
+using Reflex.Enums;
 using UnityEngine;
-using Zenject;
+using Resolution = Reflex.Enums.Resolution;
 
-public class PauseInstaller : MonoInstaller
+public class PauseInstaller : MonoBehaviour, IInstaller
 {
-    public override void InstallBindings()
+    public void InstallBindings(ContainerBuilder containerBuilder)
     {
-        Container.BindInterfacesAndSelfTo<GamePause>().FromNew().AsSingle();
+        containerBuilder.RegisterType(typeof(GamePause), new []{typeof(GamePause), typeof(IGamePause)}, Lifetime.Singleton, Resolution.Lazy);
     }
 }
