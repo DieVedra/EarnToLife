@@ -1,3 +1,4 @@
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 using NaughtyAttributes;
 using Reflex.Attributes;
@@ -34,6 +35,7 @@ public class Game : MonoBehaviour
     [Inject] private TimeScaleSignal _timeScaleSignal;
     [Inject] private GameOverSignal _gameOverSignal;
     [Inject] private PlayerDataHandler _playerDataHandler;
+    [Inject] private GlobalUIHandler _globalUIHandler;
 
 
     private Spawner _spawner;
@@ -50,6 +52,12 @@ public class Game : MonoBehaviour
 
     private void Awake()
     {
+        Initialize().Forget();
+    }
+
+    private async UniTask Initialize()
+    {
+        await _globalUIHandler.Init().AttachExternalCancellation(destroyCancellationToken);
         _spawner = new Spawner();
         _timeScaler.Init(_timeScaleSignal, _timeScaleIsOn);
         _actionAnalyzer = new ActionAnalyzer(_timeScaler, _notificationsProvider, _explodeSignal, _destructionsSignal, _killsSignal, _gameOverSignal);
@@ -61,7 +69,7 @@ public class Game : MonoBehaviour
         _resultsLevelProvider = new ResultsLevelProvider(_playerDataHandler, _carConfiguration, _killsCount, _destructionCount,
             _levelProgressCounter, _notificationsProvider, _gameOverSignal, _timeWaitingOnEndLevel);
         _logicUILevel = new LogicUILevel(_viewUILevel, _carInLevel, _gamePause, _resultsLevelProvider,
-            _playerDataHandler, _globalAudio, _levelPrefabsProvider.NotificationsTextPrefab, _gameData);
+            _playerDataHandler, _globalAudio, _levelPrefabsProvider.NotificationsTextPrefab, _gameData, _globalUIHandler);
         _notificationsProvider.ShowDayInfo(_playerDataHandler.PlayerData.Days.ToString());
     }
     private void InitCar()
@@ -102,7 +110,7 @@ public class Game : MonoBehaviour
     }
     private void Update()
     {
-        if (_gamePause.IsPause == false)
+        if (_logicUILevel != null && _gamePause.IsPause == false)
         {
             _carInLevel.UpdateCar();
 
@@ -112,13 +120,14 @@ public class Game : MonoBehaviour
     }
     private void FixedUpdate()
     {
-        if (_gamePause.IsPause == false)
+        if (_logicUILevel != null && _gamePause.IsPause == false)
         {
             _carInLevel.FixedUpdateCar();
         }
     }
     private void OnApplicationQuit()
     {
+        _globalUIHandler.Shutdown();
         _saveService?.SetPlayerDataToSaving(_playerDataHandler.PlayerData, _gameData.SaveOn);
         Time.timeScale = 1f;
     }

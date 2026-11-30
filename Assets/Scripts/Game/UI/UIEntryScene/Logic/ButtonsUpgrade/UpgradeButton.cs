@@ -39,10 +39,16 @@ public class UpgradeButton
     }
     private void Click()
     {
+        if (_isClicked || _confirmationUpgrade.IsOpen)
+        {
+            return;
+        }
+
         EnterClickState();
         _confirmationUpgrade.ActivatePanel(_upgradeOperation, _progressIndicator, _buttonData);
         _confirmationUpgrade.SetColorAvailabilityBuy(_textPrice.color.a);
         _confirmationUpgrade.SetPrice(_textPrice.text);
+        _audioHandlerUI.PlayClick();
     }
     private void EnterClickState()
     {
@@ -116,14 +122,10 @@ public class UpgradeButton
     }
     private void SubscribeClickButton()
     {
-        _button.onClick.AddListener(() =>
-        {
-            Click();
-            _audioHandlerUI.PlayClick();
-        });
+        _button.onClick.AddListener(Click);
     }
     private void UnsubscribeClickButton()
     {
-        _button.onClick.RemoveAllListeners();
+        _button.onClick.RemoveListener(Click);
     }
 }

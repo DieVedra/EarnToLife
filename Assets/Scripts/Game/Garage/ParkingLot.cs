@@ -31,6 +31,7 @@ public class ParkingLot : MonoBehaviour
         _carInGarage = _spawner.Spawn(carPrefab, _transform, _transform);
         SetCarConfiguration();
     }
+
     public void SetCarConfiguration()
     {
         _carInGarage.Cunstruct(_carConfigurationProvider.GetCarConfiguration(_parkingLotConfiguration));
@@ -40,6 +41,7 @@ public class ParkingLot : MonoBehaviour
         if (_carInGarage != null)
         {
             _spawner.KillObject(_carInGarage.gameObject);
+            _carInGarage = null;
         }
     }
     [Button("ResetLotConfigurations")]

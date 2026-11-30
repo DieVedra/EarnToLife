@@ -1,23 +1,18 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using System.Threading.Tasks;
-using Cysharp.Threading.Tasks;
-using DG.Tweening;
 
 public class SceneSwitch
 {
     private GameData _gameData;
-    private readonly IconLoadHandler _iconLoadHandler;
+    private readonly GlobalUIHandler _globalUIHandler;
     private PlayerDataHandler _playerDataHandler;
     private AsyncOperation _asyncOperation;
     public float LoadProgress => _asyncOperation.progress;
-    public SceneSwitch(PlayerDataHandler playerDataHandler, GameData gameData, IconLoadHandler iconLoadHandler)
+    public SceneSwitch(PlayerDataHandler playerDataHandler, GameData gameData, GlobalUIHandler globalUIHandler)
     {
         _playerDataHandler = playerDataHandler;
         _gameData = gameData;
-        _iconLoadHandler = iconLoadHandler;
+        _globalUIHandler = globalUIHandler;
     }
     private void StartLoadSceneAsync(int index)
     {
@@ -52,13 +47,14 @@ public class SceneSwitch
     {
         if (_asyncOperation != null)
         {
+            _globalUIHandler.ShowLoadingIcon();
             _asyncOperation.allowSceneActivation = true;
         }
     }
 
     private void OnCompleteOperation(AsyncOperation asyncOperation)
     {
-        _asyncOperation.completed -= OnCompleteOperation;
-        _iconLoadHandler.Dispose();
+        asyncOperation.completed -= OnCompleteOperation;
+        _globalUIHandler.HideLoadingIcon();
     }
 }

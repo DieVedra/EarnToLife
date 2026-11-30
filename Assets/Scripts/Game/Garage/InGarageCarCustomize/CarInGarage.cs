@@ -8,8 +8,12 @@ public class CarInGarage : Car
 {
     public void Cunstruct(CarConfiguration carConfiguration)
     {
-        CustomizeCar ??= GetComponent<CustomizeCar>();
-        CustomizeCar.OnSetWheels += InitWheelsAndSuspension;
+        if (CustomizeCar == null)
+        {
+            CustomizeCar = GetComponent<CustomizeCar>();
+            CustomizeCar.OnSetWheels += InitWheelsAndSuspension;
+        }
+
         CustomizeCar.Construct(carConfiguration);
     }
     private void FixedUpdate()
@@ -18,9 +22,11 @@ public class CarInGarage : Car
         BackSuspension?.Calculate();
     }
 
-    private void OnDisable()
+    private void OnDestroy()
     {
-        CustomizeCar.OnSetWheels -= InitWheelsAndSuspension;
-
+        if (CustomizeCar != null)
+        {
+            CustomizeCar.OnSetWheels -= InitWheelsAndSuspension;
+        }
     }
 }

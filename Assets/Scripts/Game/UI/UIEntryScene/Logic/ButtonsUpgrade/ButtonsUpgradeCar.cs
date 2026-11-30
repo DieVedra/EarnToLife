@@ -30,7 +30,8 @@ public class ButtonsUpgradeCar
 
     private List<CanvasGroup> _canvasGroupsButtonsUpgrade;
     private IReadOnlyList<UpgradeButtonsGarageContent> _spritesLotsToButtons;
-    private IReadOnlyList<Sprite> _upgradeButtonsSprites; 
+    private IReadOnlyList<Sprite> _upgradeButtonsSprites;
+    private bool _areButtonsActive;
     public ButtonsUpgradeCar(IReadOnlyList<UpgradeButtonsGarageContent> spritesLotsToButtons, GaragePanel garagePanel, Garage garage, ConfirmationUpgrade confirmationUpgrade, Spawner spawner, AudioHandlerUI audioHandlerUI, Image segmentIconPrefab, DescriptionsButtonsUpgrades descriptionsButtonsUpgrades)
     {
         _spritesLotsToButtons = spritesLotsToButtons;
@@ -43,8 +44,14 @@ public class ButtonsUpgradeCar
         _appearanceButtonsAnimation = new AppearanceButtonsAnimation(InitCanvasGroupForAnimation(), garagePanel.ParentRectTransformButtonsUpgrade);
     }
 
-    public void ActivateButtons(ParkingLot parkingLot, int lotIndex)
+    public async UniTask ActivateButtons(ParkingLot parkingLot, int lotIndex)
     {
+        if (_areButtonsActive || parkingLot.IsBlocked)
+        {
+            return;
+        }
+
+        _areButtonsActive = true;
         _upgradeButtonsSprites = _spritesLotsToButtons[lotIndex].GetSpriteList();
         _confirmationUpgrade.OnUpgradePricesUpdate += SetPrices;
         _confirmationUpgrade.OnUpgradePricesUpdate += SetColorsPricesButtons;
@@ -58,10 +65,16 @@ public class ButtonsUpgradeCar
         }
         SetPrices();
         SetColorsPricesButtons();
-        _appearanceButtonsAnimation.Unhide();
+        await _appearanceButtonsAnimation.Unhide();
     }
     public async UniTask DeactivateButtons()
     {
+        if (_areButtonsActive == false)
+        {
+            return;
+        }
+
+        _areButtonsActive = false;
         _confirmationUpgrade.OnUpgradePricesUpdate -= SetPrices;
         _confirmationUpgrade.OnUpgradePricesUpdate -= SetColorsPricesButtons;
 

@@ -1,11 +1,12 @@
-using System.Collections;
-using System.Collections.Generic;
+using System;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class GaragePanel : MonoBehaviour
+public class GaragePanel : MonoBehaviour, IPointerDownHandler, IDragHandler, IPointerUpHandler
 {
+    [SerializeField] private CanvasGroup _inputGroup;
     [SerializeField] private Button _buttonGO;
     [SerializeField] private Button _buttonMap;
     [SerializeField] private Button _buttonSlideRight;
@@ -25,6 +26,11 @@ public class GaragePanel : MonoBehaviour
 
     [SerializeField] private Image _imageLock;
     [SerializeField] private PanelConfirmationUpgrade panelConfirmationUpgrade;
+    public event Action<PointerEventData> PointerDown;
+    public event Action<PointerEventData> PointerDragged;
+    public event Action<PointerEventData> PointerUp;
+
+    public CanvasGroup InputGroup => _inputGroup;
     public Button ButtonGO => _buttonGO;
     public Button ButtonBackToMap => _buttonMap;
     public Button ButtonSlideRight => _buttonSlideRight;
@@ -41,4 +47,19 @@ public class GaragePanel : MonoBehaviour
     public TextMeshProUGUI Cash => _cash;
     public Image Lock => _imageLock;
     public PanelConfirmationUpgrade PanelConfirmationUpgrade => panelConfirmationUpgrade;
+
+    public void OnPointerDown(PointerEventData eventData)
+    {
+        PointerDown?.Invoke(eventData);
+    }
+
+    public void OnDrag(PointerEventData eventData)
+    {
+        PointerDragged?.Invoke(eventData);
+    }
+
+    public void OnPointerUp(PointerEventData eventData)
+    {
+        PointerUp?.Invoke(eventData);
+    }
 }

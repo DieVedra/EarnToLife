@@ -1,0 +1,16 @@
+{
+    "friendlyName": "POCO X8 Pro Max",
+    "version": 1,
+    "screens": [
+        {
+            "width": 1280,
+            "height": 2772,
+            "navigationBarHeight": 0,
+            "dpi": 447.04
+        }
+    ],
+    "systemInfo": {
+        "operatingSystem": "Android",
+        "deviceModel": "POCO X8 Pro Max"
+    }
+}

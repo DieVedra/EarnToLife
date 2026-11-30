@@ -1,9 +1,5 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.Threading.Tasks;
 using Cysharp.Threading.Tasks;
-using DG.Tweening;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -23,6 +19,7 @@ public class ConfirmationUpgrade
     private AnimationPanelConfirmationUpgrade _animationPanelConfirmationUpgrade;
     private AudioHandlerUI _audioHandlerUI;
     private Func<bool> _upgradeOperation;
+    public bool IsOpen { get; private set; }
     public event Action OnDeactivatePanel;
     public event Action OnUpgradePricesUpdate;
 
@@ -38,10 +35,12 @@ public class ConfirmationUpgrade
         _rectTransformDescription = panelConfirmationUpgrade.IconDescription.GetComponent<RectTransform>();
         _animationPanelConfirmationUpgrade = new AnimationPanelConfirmationUpgrade(panelConfirmationUpgrade.RectTransformPanel, panelConfirmationUpgrade.FrameBackground);
         _progressIndicator = new ProgressIndicator(panelConfirmationUpgrade.IndicatorRectTransform, iconPrefab, spawner, iconOn, iconOff);
-        DeactivatePanel();
+        IsOpen = true;
+        ClosePanel().Forget();
     }
     public void ActivatePanel(Func<bool> operationUpgrade, ProgressIndicator progressIndicatorFromButton, ButtonData buttonData)
     {
+        IsOpen = true;
         _upgradeOperation = operationUpgrade;
         _progressIndicatorCurrentButton = progressIndicatorFromButton;
         SetDescriptionAndIcon(buttonData);
@@ -50,17 +49,35 @@ public class ConfirmationUpgrade
         _animationPanelConfirmationUpgrade.UnhidePanel();
     }
 
-    private async void DeactivatePanel()
+    private void Cancel()
+    {
+        if (_upgradeOperation == null)
+        {
+            return;
+        }
+
+        _audioHandlerUI.PlayClick();
+        ClosePanel().Forget();
+    }
+
+    private async UniTask ClosePanel()
     {
         UnsubscribeButtons();
-        OnDeactivatePanel?.Invoke();
+        _upgradeOperation = null;
         await _animationPanelConfirmationUpgrade.HidePanel();
         DestroyIndicatorBar();
+        IsOpen = false;
+        OnDeactivatePanel?.Invoke();
     }
 
     private void TryBuyUpgrade()
     {
-        if (_upgradeOperation?.Invoke() == true)
+        if (_upgradeOperation == null)
+        {
+            return;
+        }
+
+        if (_upgradeOperation.Invoke())
         {
             _audioHandlerUI.PlayBuySuccess();
             _progressIndicator.Evaluate();
@@ -84,16 +101,12 @@ public class ConfirmationUpgrade
     private void SubscribeButtons()
     {
         _buttonOK.onClick.AddListener(TryBuyUpgrade);
-        _buttonCancel.onClick.AddListener(() =>
-        {
-            _audioHandlerUI.PlayClick();
-            DeactivatePanel();
-        });
+        _buttonCancel.onClick.AddListener(Cancel);
     }
     private void UnsubscribeButtons()
     {
-        _buttonOK.onClick.RemoveAllListeners();
-        _buttonCancel.onClick.RemoveAllListeners();
+        _buttonOK.onClick.RemoveListener(TryBuyUpgrade);
+        _buttonCancel.onClick.RemoveListener(Cancel);
     }
     public void SetColorAvailabilityBuy(float alpha)
     {

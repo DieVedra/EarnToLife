@@ -1,96 +1,80 @@
 using System;
-using UnityEngine;
-using DG.Tweening;
 using System.Collections.Generic;
 using System.Threading;
 using Cysharp.Threading.Tasks;
-using R3;
+using DG.Tweening;
+using UnityEngine;
 
 public class SwitchGarageLot
 {
-    private const float LOT_OFFSET = -20f;
-    private const float DURATION_IN_SEC = 1f;
-    private Transform _transformLotsParent;
-    private int _currentSelectLotCarIndex;
-    private IReadOnlyList<ParkingLot> _parkingLots;
+    private const float _lotOffset = -20f;
+    private const float _durationInSeconds = 1f;
 
-    private CancellationTokenSource _cancellationTokenSource;
-    private CompositeDisposable _compositeDisposable;
+    private readonly Transform _lotsParent;
+    private readonly float _firstLotPosition;
+    private readonly IReadOnlyList<ParkingLot> _parkingLots;
+    private readonly CancellationTokenSource _cancellationTokenSource = new CancellationTokenSource();
+    private int _currentLotIndex;
+
     public event Action<int> OnSwitch;
-    public event Action<ParkingLot, int> OnEndLotSwitch;
-    public SwitchGarageLot(IReadOnlyList<ParkingLot> lots, Transform lotsParentTransform)
+
+    public SwitchGarageLot(IReadOnlyList<ParkingLot> parkingLots, Transform lotsParent)
     {
-        _parkingLots = lots;
-        _transformLotsParent = lotsParentTransform;
-        _currentSelectLotCarIndex = 0;
-        _cancellationTokenSource = new CancellationTokenSource();
-        _compositeDisposable = new CompositeDisposable();
+        _parkingLots = parkingLots;
+        _lotsParent = lotsParent;
+        _firstLotPosition = lotsParent.localPosition.x;
     }
 
     public void ShutDown()
     {
-        _cancellationTokenSource?.Cancel();
-        _compositeDisposable?.Clear();
+        _cancellationTokenSource.Cancel();
+        _cancellationTokenSource.Dispose();
     }
-    public void SwitchLotRight()
-    {
-        MoveLot(LOT_OFFSET);
-        _currentSelectLotCarIndex++;
-        OnSwitch?.Invoke(_currentSelectLotCarIndex);
-    }
-    public void SwitchLotLeft()
-    {
-        MoveLot(-LOT_OFFSET);
-        _currentSelectLotCarIndex--;
-        OnSwitch?.Invoke(_currentSelectLotCarIndex);
-    }
-    public void SwitchToLotDirectly(int indexLot)
-    {
-        int iterationsCount;
-        if (_currentSelectLotCarIndex == 0)
-        {
-            iterationsCount = indexLot;
-            MoveCycle(iterationsCount, LOT_OFFSET);
-            _currentSelectLotCarIndex = indexLot;
-        }
-        else if (_currentSelectLotCarIndex < indexLot)
-        {
-            iterationsCount = indexLot - _currentSelectLotCarIndex;
-            MoveCycle(iterationsCount, LOT_OFFSET);
-            _currentSelectLotCarIndex = indexLot;
 
-        }
-        else if (_currentSelectLotCarIndex > indexLot)
+    public bool CanSwitch(int step)
+    {
+        int lotIndex = _currentLotIndex + step;
+        return step != 0 && lotIndex >= 0 && lotIndex < _parkingLots.Count;
+    }
+
+    public async UniTask SwitchLot(int step)
+    {
+        if (CanSwitch(step) == false)
         {
-            iterationsCount = _currentSelectLotCarIndex - indexLot;
-            MoveCycle(iterationsCount, -LOT_OFFSET);
-            _currentSelectLotCarIndex = indexLot;
+            return;
         }
-        OnSwitch?.Invoke(_currentSelectLotCarIndex);
-        InvokeEventEndSwitch();
-    }
-    private async void MoveLot(float offset)
-    {
-        await _transformLotsParent.DOLocalMoveX(CalculateOffset(offset), DURATION_IN_SEC).SetEase(Ease.OutCubic)
-            .WithCancellation(_cancellationTokenSource.Token);
-        InvokeEventEndSwitch();
-    }
-    private void InvokeEventEndSwitch()
-    {
-        OnEndLotSwitch?.Invoke(_parkingLots[_currentSelectLotCarIndex], _currentSelectLotCarIndex);
-    }
-    private float CalculateOffset(float offset)
-    {
-        return _transformLotsParent.localPosition.x + offset;
-    }
-    private void MoveCycle(int iterationCount, float offset)
-    {
-        Vector3 position;
-        for (int i = 0; i < iterationCount; i++)
+
+        ParkingLot previousLot = _parkingLots[_currentLotIndex];
+        _currentLotIndex += step;
+        _parkingLots[_currentLotIndex].gameObject.SetActive(true);
+        try
         {
-            position = _transformLotsParent.localPosition;
-            position = new Vector3(position.x + CalculateOffset(offset), position.y, position.z);
-            _transformLotsParent.localPosition = position;
+            OnSwitch?.Invoke(_currentLotIndex);
+            float position = _firstLotPosition + _currentLotIndex * _lotOffset;
+            await _lotsParent.DOLocalMoveX(position, _durationInSeconds).SetEase(Ease.OutCubic)
+                .WithCancellation(_cancellationTokenSource.Token);
         }
+        finally
+        {
+            if (previousLot != null)
+            {
+                previousLot.gameObject.SetActive(false);
+            }
+        }
+    }
+
+    public void SwitchToLotDirectly(int lotIndex)
+    {
+        if (_currentLotIndex != lotIndex)
+        {
+            _parkingLots[_currentLotIndex].gameObject.SetActive(false);
+        }
+
+        _currentLotIndex = lotIndex;
+        Vector3 position = _lotsParent.localPosition;
+        position.x = _firstLotPosition + lotIndex * _lotOffset;
+        _lotsParent.localPosition = position;
+        _parkingLots[lotIndex].gameObject.SetActive(true);
+        OnSwitch?.Invoke(lotIndex);
     }
 }

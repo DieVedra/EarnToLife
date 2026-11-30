@@ -1,5 +1,5 @@
+using Cysharp.Threading.Tasks;
 using UnityEngine;
-using NaughtyAttributes;
 using Reflex.Attributes;
 
 public class EntryPoint : MonoBehaviour
@@ -8,50 +8,68 @@ public class EntryPoint : MonoBehaviour
     [SerializeField] private Map _map;
     [SerializeField] private ViewEntryScene _viewEntryScene;
     [SerializeField] private SpriteRenderer _startMenuBackground;
-
-    [Inject, SerializeField, Expandable] private GameData _gameData;
+    [SerializeField] private ResolutionSpriteScaler _resolutionSpriteScaler;
+    [SerializeField] private GameObject[] _toActive;
+    [Inject] private GameData _gameData;
     [Inject] private SaveService _saveService;
     [Inject] private GlobalAudio _globalAudio;
     [Inject] private GarageData _garageData;
     [Inject] private PlayerDataHandler _playerDataHandler;
+    [Inject] private GlobalUIHandler _globalUIHandler;
 
     private LogicEntryScene _logicEntryScene;
     private IPlayerData _playerData;
 
     private void Awake()
     {
+        Initialize().Forget();
+    }
+
+    private async UniTask Initialize()
+    {
+        await _globalUIHandler.Init().AttachExternalCancellation(destroyCancellationToken);
+        foreach (var toActive in _toActive)
+        {
+            toActive.SetActive(true);
+        }
+        DisplayFrameRate displayFrameRate = new DisplayFrameRate();
+        displayFrameRate.Apply();
         Time.timeScale = 1f;
         PlayerDataHandlerInit();
         _playerData = _playerDataHandler.PlayerData;
         _globalAudio.InitFromEntryScene(_playerDataHandler);
         _garage.Init(_playerData, _garageData);
-        _logicEntryScene = new LogicEntryScene(_garage, _map, _startMenuBackground, _viewEntryScene, _gameData, _garageData, _globalAudio, _playerDataHandler);
+        _logicEntryScene = new LogicEntryScene(_garage, _map, _startMenuBackground, _viewEntryScene, _gameData, _garageData, _globalAudio, _playerDataHandler, _globalUIHandler);
         _map.Init(_playerData.Level);
+        _resolutionSpriteScaler.Refresh();
         Debug.Log($"Current Level: {_playerData.Level}");
     }
     private void PlayerDataHandlerInit()
     {
-        if (_playerDataHandler == null)
-        {
-            Debug.Log(1212);
-        }
-
-
-
         if (_playerDataHandler.IsInitialized == false)
         {
             _playerDataHandler.TryInit(_saveService.GetPlayerConfigAfterLoading(_garageData.ParkingLotsConfigurations.Count, _gameData.Cash, _gameData.SaveOn));
         }
     }
 
+    private void LateUpdate()
+    {
+        _resolutionSpriteScaler.Refresh();
+    }
+
     private void OnApplicationQuit()
     {
-        _saveService.SetPlayerDataToSaving(_playerData, _gameData.SaveOn);
-        _logicEntryScene.Shutdown();
+        _globalUIHandler.Shutdown();
+        if (_playerData != null)
+        {
+            _saveService.SetPlayerDataToSaving(_playerData, _gameData.SaveOn);
+        }
+
+        _logicEntryScene?.Shutdown();
     }
     private void OnApplicationPause(bool pause)
     {
-        if (pause is true)
+        if (pause && _playerData != null)
         {
             _saveService.SetPlayerDataToSaving(_playerData, _gameData.SaveOn);
         }

@@ -11,7 +11,6 @@ public class LogicUILevel
     private readonly LevelProgressHandler _levelProgressHandler;
     private readonly NotificationsHandler _notificationsHandler;
     private readonly AudioSettingSwitch _audioSettingSwitch;
-    private readonly IconLoadHandler _iconLoadHandler;
     private readonly SceneSwitch _sceneSwitch;
     private CarBoosterHandler _carBoosterHandler;
     private CarGunHandler _carGunHandler;
@@ -19,18 +18,17 @@ public class LogicUILevel
 
     public LogicUILevel(ViewUILevel viewUILevel, CarInLevel carInLevel, GamePause gamePause,
         ResultsLevelProvider resultsLevelProvider, PlayerDataHandler playerDataHandler, GlobalAudio globalAudio,
-        TextMeshProUGUI notificationPrefab, GameData gameData)
+        TextMeshProUGUI notificationPrefab, GameData gameData, GlobalUIHandler globalUIHandler)
     {
         TryInitButtonsControl(viewUILevel, carInLevel, gameData.GetCarControlMethod());
-        _iconLoadHandler = new IconLoadHandler(viewUILevel.IconLoad);
-        _sceneSwitch = new SceneSwitch(playerDataHandler, gameData, _iconLoadHandler);
+        _sceneSwitch = new SceneSwitch(playerDataHandler, gameData, globalUIHandler);
         _pausePanelButtonsHandler = new PausePanelButtonsHandler(viewUILevel.PanelPause);
         _resultsLevelHandler = new ResultsLevelHandler(viewUILevel.PanelScore, viewUILevel.DisposeCommand);
         _audioSettingSwitch = new AudioSettingSwitch(globalAudio,
             viewUILevel.PanelPause.TextOnOffButtonMusic,
             viewUILevel.PanelPause.TextOnOffButtonSound);
         _panelsHandler = new PanelsHandler(viewUILevel, _sceneSwitch, _pausePanelButtonsHandler,
-            _buttonsControl, gamePause, resultsLevelProvider, _resultsLevelHandler, _audioSettingSwitch, _iconLoadHandler,
+            _buttonsControl, gamePause, resultsLevelProvider, _resultsLevelHandler, _audioSettingSwitch, globalUIHandler,
             new AudioHandlerUI(globalAudio), viewUILevel.DisposeCommand);
         _notificationsHandler = new NotificationsHandler(viewUILevel, resultsLevelProvider, notificationPrefab, viewUILevel.DisposeCommand);
         _levelProgressHandler = new LevelProgressHandler(viewUILevel, resultsLevelProvider.LevelProgressCounter, viewUILevel.DisposeCommand);

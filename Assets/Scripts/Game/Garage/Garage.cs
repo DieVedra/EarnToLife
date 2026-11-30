@@ -44,13 +44,15 @@ public class Garage : MonoBehaviour
     public void Activate()
     {
         GarageLight.SetColorForGarage();
-        gameObject.SetActive(true);
         SwitchGarageLot.OnSwitch += SetCurrentSelectLotCar;
         for (int i = 0; i < _parkingLots.Count; i++)
         {
-            _parkingLots[i].SetCar(_carsInGaragePrefabs[i]);
+            ParkingLot parkingLot = _parkingLots[i];
+            parkingLot.gameObject.SetActive(false);
+            parkingLot.SetCar(_carsInGaragePrefabs[i]);
         }
         SetLastAvailableLot();
+        gameObject.SetActive(true);
     }
     public void Deactivate()
     {

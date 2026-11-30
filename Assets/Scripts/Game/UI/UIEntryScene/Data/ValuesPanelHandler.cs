@@ -1,10 +1,8 @@
-﻿using UnityEngine;
+using UnityEngine;
 
 public class ValuesPanelHandler
 {
     public readonly float BackgroundDurationFade = 1f;
-    public readonly float BlackBackground = 1f;
-    public readonly float ClearBackground = 0f;
     
     public readonly float FrameBackgroundDurationFade = 0.5f;
     public readonly Color DarkenedFrameBackgroundColor = new Color(0.5f,0.5f,0.5f,1f);

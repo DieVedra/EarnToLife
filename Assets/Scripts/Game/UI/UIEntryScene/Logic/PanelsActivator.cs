@@ -1,8 +1,5 @@
-using System;
-using System.Threading;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
-using UnityEngine.UI;
 using DG.Tweening;
 
 public class PanelsActivator
@@ -12,7 +9,6 @@ public class PanelsActivator
     private readonly SettingsPanel _settingsPanel;
     private readonly MapPanel _mapPanel;
     private readonly GaragePanel _garagePanel;
-    private readonly Image _background;
     private readonly SpriteRenderer _startMenuBackground;
     private readonly Map _map;
     private readonly Garage _garage;
@@ -23,24 +19,21 @@ public class PanelsActivator
     private readonly RectTransform _rectTransformPanelSettings;
     private readonly AudioHandlerUI _audioHandlerUI;
     private readonly AudioSettingSwitch _audioSettingSwitch;
-    private readonly IconLoadHandler _iconLoadHandler;
-
-    private CancellationTokenSource _cancellationTokenSource;
+    private readonly GlobalUIHandler _globalUIHandler;
 
     public PanelsActivator(ViewEntryScene viewEntryScene, GarageUI buttonsSelectLotCar, SceneSwitch sceneSwitch,
-        Image background, SpriteRenderer startMenuBackground, Map map, Garage garage, GameData gameData, MapPanelHandler mapPanelHandler,
-        AudioHandlerUI audioHandlerUI, AudioSettingSwitch audioSettingSwitch, IconLoadHandler iconLoadHandler)
+        SpriteRenderer startMenuBackground, Map map, Garage garage, GameData gameData, MapPanelHandler mapPanelHandler,
+        AudioHandlerUI audioHandlerUI, AudioSettingSwitch audioSettingSwitch, GlobalUIHandler globalUIHandler)
     {
         _valuesPanelActivator = new ValuesPanelActivator();
         _audioSettingSwitch = audioSettingSwitch;
-        _iconLoadHandler = iconLoadHandler;
+        _globalUIHandler = globalUIHandler;
         _audioHandlerUI = audioHandlerUI;
         _startMenuPanel = viewEntryScene.PanelStartMenu;
         _settingsPanel = viewEntryScene.PanelStartMenu.PanelSettings;
         _mapPanel = viewEntryScene.PanelMap;
         _garagePanel = viewEntryScene.PanelGarage;
         _sceneSwitch = sceneSwitch;
-        _background = background;
         _garageUI = buttonsSelectLotCar;
         _gameData = gameData;
         _mapPanelHandler = mapPanelHandler;
@@ -128,35 +121,45 @@ public class PanelsActivator
     private async UniTask ActivateGaragePanel()
     {
         SetActivateGaragePanel(true);
-        _garagePanel.ButtonBackToMap.onClick.AddListener(()=>
-        {
-            _audioHandlerUI.PlayClick();
-            SwitchGarageToMap();
-        });
-        _garagePanel.ButtonGO.onClick.AddListener((() =>
-        {
-            _audioHandlerUI.PlayClick();
-            EngineGame();
-        }));
-        _garageUI.Activate();
-        await Activate();
+        _garagePanel.ButtonBackToMap.onClick.AddListener(OnGarageMapClicked);
+        _garagePanel.ButtonGO.onClick.AddListener(OnGaragePlayClicked);
+        await UniTask.WhenAll(_garageUI.Activate(), Activate());
         _garage.GarageLight.LampOn();
+        _garageUI.SetInputEnabled(true);
     }
 
     private async UniTask DeactivateGaragePanel()
     {
-        _garagePanel.ButtonBackToMap.onClick.RemoveAllListeners();
-        _garagePanel.ButtonGO.onClick.RemoveAllListeners();
+        _garageUI.SetInputEnabled(false);
+        _garagePanel.ButtonBackToMap.onClick.RemoveListener(OnGarageMapClicked);
+        _garagePanel.ButtonGO.onClick.RemoveListener(OnGaragePlayClicked);
         await _garage.GarageLight.LampOff();
         await MoveAndFadeWhenAll(_garageUI.DeactivateUpgradeButtons(), Deactivate());
         _garageUI.Deactivate();
         SetActivateGaragePanel(false);
     }
-    private async void EngineGame()
+    private void OnGarageMapClicked()
+    {
+        if (_garagePanel.InputGroup.interactable)
+        {
+            _audioHandlerUI.PlayClick();
+            SwitchGarageToMap().Forget();
+        }
+    }
+
+    private void OnGaragePlayClicked()
+    {
+        if (_garagePanel.InputGroup.interactable)
+        {
+            _audioHandlerUI.PlayClick();
+            EngineGame().Forget();
+        }
+    }
+
+    private async UniTask EngineGame()
     {
         await DeactivateGaragePanel();
         _sceneSwitch.StartLoadLastLevel();
-        _iconLoadHandler.ShowIconLoad();
         _sceneSwitch.EndLoadingSceneAsync();
     }
     private async void ActivateSettingsPanel()
@@ -191,7 +194,7 @@ public class PanelsActivator
         _settingsPanel.ButtonExit.onClick.RemoveAllListeners();
         _settingsPanel.ButtonMusic.onClick.RemoveAllListeners();
         _settingsPanel.ButtonSound.onClick.RemoveAllListeners();
-        _settingsPanel.FrameBackground.gameObject.GetComponent<Image>().raycastTarget = false;
+        _settingsPanel.FrameBackground.raycastTarget = false;
         await MoveAndFadeWhenAll(_rectTransformPanelSettings.DOAnchorPos(_valuesPanelActivator.EndPositionPanelSettings, _valuesPanelActivator.DefaultDurationFade, false)
                 .SetEase(Ease.InOutQuint)
                 .OnComplete((
@@ -228,65 +231,10 @@ public class PanelsActivator
         await ActivateGaragePanel();
     }
 
-    private async void SwitchGarageToMap()
+    private async UniTask SwitchGarageToMap()
     {
         await DeactivateGaragePanel();
         await ActivateMapPanel();
-    }
-
-    private void EnableDarkBackground()
-    {
-        _background.gameObject.SetActive(true);
-    }
-
-    private void DisableDarkBackground()
-    {
-        _background.gameObject.SetActive(false);
-    }
-
-    private void EnableRaycastTargetDarkBackground()
-    {
-        _background.raycastTarget = true;
-    }
-
-    private void DisableRaycastTargetDarkBackground()
-    {
-        _background.raycastTarget = false;
-    }
-
-    private void TryCancelFadeOperation()
-    {
-        _cancellationTokenSource?.Cancel();
-    }
-
-    private void InitCancellationTokenSource()
-    {
-        _cancellationTokenSource = new CancellationTokenSource();
-    }
-
-    private float CalculateDuration(float currentAlphaValue)
-    {
-        if (currentAlphaValue == _valuesPanelActivator.ValueFadeLightBackground)
-        {
-            return _valuesPanelActivator.DefaultDurationFade;
-        }
-        else
-        {
-            return _valuesPanelActivator.DefaultDurationFade / 
-                   (_valuesPanelActivator.ValueFadeBlackBackground / (_valuesPanelActivator.ValueFadeBlackBackground - currentAlphaValue));
-        }
-    }
-
-    private UniTask FadeWithCancellation()
-    {
-        return _background.DOFade(_valuesPanelActivator.ValueFadeLightBackground, _valuesPanelActivator.DefaultDurationFade)
-            .WithCancellation(_cancellationTokenSource.Token);
-    }
-
-    private UniTask Fade()
-    {
-        return _background.DOFade(_valuesPanelActivator.ValueFadeBlackBackground, CalculateDuration(_background.color.a))
-            .ToUniTask();
     }
 
     private UniTask MoveAndFadeWhenAll(UniTask movePanel, UniTask fadeFrame)
@@ -296,22 +244,14 @@ public class PanelsActivator
         return whenAll;
     }
 
-    private async UniTask Deactivate()
+    private UniTask Deactivate()
     {
-        TryCancelFadeOperation();
-        EnableDarkBackground();
-        EnableRaycastTargetDarkBackground();
-        await Fade();
+        return _globalUIHandler.Cover(_valuesPanelActivator.DefaultDurationFade);
     }
 
-    private async UniTask Activate()
+    private UniTask Activate()
     {
-        EnableDarkBackground();
-        DisableRaycastTargetDarkBackground();
-        InitCancellationTokenSource();
-        await FadeWithCancellation();
-        DisableDarkBackground();
-        _cancellationTokenSource = null;
+        return _globalUIHandler.Reveal(_valuesPanelActivator.DefaultDurationFade);
     }
 
     private void SetActivateStartPanel(bool key)
@@ -327,7 +267,6 @@ public class PanelsActivator
     
     private void SetActivateGaragePanel(bool key)
     {
-        _garage.gameObject.SetActive(key);
         _garagePanel.gameObject.SetActive(key);
     }
 }

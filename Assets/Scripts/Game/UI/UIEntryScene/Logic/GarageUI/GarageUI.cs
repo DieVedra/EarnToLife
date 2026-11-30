@@ -1,39 +1,33 @@
-using System.Collections;
-using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
 using TMPro;
-using UnityEngine;
-using UnityEngine.UI;
 
 public class GarageUI
 {
-    private Garage _garage;
-    private ButtonsUpgradeCar _buttonsUpgradeCar;
-    private SwitchingArrows _switchingArrows;
-    private Image _imageButtonRight;
-    private Image _imageButtonLeft;
-    private TextMeshProUGUI _cash;
+    private readonly Garage _garage;
+    private readonly ButtonsUpgradeCar _buttonsUpgradeCar;
+    private readonly SwitchingArrows _switchingArrows;
+    private readonly TextMeshProUGUI _cash;
     private ParkingLot _currentParkingLot => _garage.ParkingLots[_garage.CurrentSelectLotCarIndex];
     public GarageUI(GaragePanel garagePanel, Garage garage, ButtonsUpgradeCar buttonsUpgradeCar, AudioHandlerUI audioHandlerUI)
     {
         _garage = garage;
         _buttonsUpgradeCar = buttonsUpgradeCar;
         _cash = garagePanel.Cash;
-        _switchingArrows = new SwitchingArrows(buttonsUpgradeCar, garage, garagePanel.ButtonSlideRight, garagePanel.ButtonSlideLeft, new LockLotIndicator(garagePanel.Lock, garage), audioHandlerUI);
+        _switchingArrows = new SwitchingArrows(buttonsUpgradeCar, garage, garagePanel, audioHandlerUI);
     }
 
     public void Shutdown()
     {
         _switchingArrows.Shutdown();
     }
-    public void Activate()
+    public async UniTask Activate()
     {
         _garage.Wallet.OnTakeCashSuccess += DisplayCashValue;
         _garage.Wallet.OnAddCashSuccess += DisplayCashValue;
         _garage.Activate();
-        _buttonsUpgradeCar.ActivateButtons(_currentParkingLot, _garage.CurrentSelectLotCarIndex);
         _switchingArrows.Activate();
         DisplayCashValue(_garage.Wallet.Money);
+        await _buttonsUpgradeCar.ActivateButtons(_currentParkingLot, _garage.CurrentSelectLotCarIndex);
     }
     public void Deactivate()
     {
@@ -41,6 +35,11 @@ public class GarageUI
         _garage.Wallet.OnAddCashSuccess -= DisplayCashValue;
         _switchingArrows.Deactivate();
         _garage.Deactivate();
+    }
+
+    public void SetInputEnabled(bool isEnabled)
+    {
+        _switchingArrows.SetInputEnabled(isEnabled);
     }
 
     public async UniTask DeactivateUpgradeButtons()

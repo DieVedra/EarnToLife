@@ -2,7 +2,7 @@ using Cysharp.Threading.Tasks;
 using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
 
-public class AssetLoader<T> : LoadPercentProvider
+public class AssetLoader<T>
 {
     private AsyncOperationHandle<T> _handle;
     private T _cashedObject;
@@ -16,7 +16,7 @@ public class AssetLoader<T> : LoadPercentProvider
         return _cashedObject;
     }
 
-    protected void Unload()
+    public void Unload()
     {
         if (_handle.IsValid())
         {

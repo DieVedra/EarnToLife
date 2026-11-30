@@ -21,7 +21,7 @@ public class AppearanceButtonsAnimation
         _canvasGroupsButtonsUpgrade = canvasGroupsButtonsUpgrade;
         _parentRectTransformButtonsUpgrade = parentRectTransformButtonsUpgrade;
     }
-    public void Unhide()
+    public UniTask Unhide()
     {
         _parentRectTransformButtonsUpgrade.anchoredPosition = _hidePos;
         _parentRectTransformButtonsUpgrade.gameObject.SetActive(true);
@@ -35,6 +35,7 @@ public class AppearanceButtonsAnimation
         {
             _tasks.Add(_canvasGroupsButtonsUpgrade[i].DOFade(_unhideValue, _duration).SetEase(Ease.InQuart).ToUniTask());
         }
+        return UniTask.WhenAll(_tasks);
     }
     public async UniTask Hide()
     {

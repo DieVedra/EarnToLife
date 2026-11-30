@@ -21,19 +21,18 @@ public class PanelsHandler
     private PausePanelButtonsHandler _pausePanelButtonsHandler;
     private ResultsLevelProvider _resultsLevelProvider;
     private ButtonsControl _buttonsControl;
-    private Image _background;
     private Image _frameBackground;
     private GamePause _gamePause;
     private ResultsLevelHandler _resultsLevelHandler;
     private AudioSettingSwitch _audioSettingSwitch;
-    private readonly IconLoadHandler _iconLoadHandler;
+    private readonly GlobalUIHandler _globalUIHandler;
     private IClickAudio _audioClickAudioHandler;
     
     private CancellationTokenSource _cancellationTokenSource = new CancellationTokenSource();
 
     public PanelsHandler(ViewUILevel viewUILevel, SceneSwitch sceneSwitch, PausePanelButtonsHandler pausePanelButtonsHandler,
         ButtonsControl buttonsControl, GamePause gamePause, ResultsLevelProvider resultsLevel,
-        ResultsLevelHandler resultsLevelUI, AudioSettingSwitch audioSettingSwitch, IconLoadHandler iconLoadHandler, IClickAudio audioClickAudioHandler, ReactiveCommand disposeCommand)
+        ResultsLevelHandler resultsLevelUI, AudioSettingSwitch audioSettingSwitch, GlobalUIHandler globalUIHandler, IClickAudio audioClickAudioHandler, ReactiveCommand disposeCommand)
     {
         _valuesPanelHandler = new ValuesPanelHandler();
         _buttonPause = viewUILevel.ButtonPause;
@@ -43,36 +42,29 @@ public class PanelsHandler
         _pausePanelButtonsHandler = pausePanelButtonsHandler;
         _buttonsControl = buttonsControl;
         _viewUILevel = viewUILevel;
-        _background = viewUILevel.Background;
         _frameBackground = viewUILevel.FrameBackground;
         _gamePause = gamePause;
         _resultsLevelProvider = resultsLevel;
         _resultsLevelHandler = resultsLevelUI;
         _audioSettingSwitch = audioSettingSwitch;
-        _iconLoadHandler = iconLoadHandler;
+        _globalUIHandler = globalUIHandler;
         _audioClickAudioHandler = audioClickAudioHandler;
         _resultsLevelProvider.OnOutCalculateResultsLevel += ActivateScorePanel;
         disposeCommand.Subscribe(_ => { Dispose();});
-        StartInit();
+        StartInit().Forget();
     }
     private void Dispose()
     {
         _cancellationTokenSource.Cancel();
     }
-    private async void StartInit()
+    private async UniTask StartInit()
     {
         FrameBackgroundDisable();
-        _background.color = Color.black;
-        DisableRaycastTargetDarkBackground();
-        _background.gameObject.SetActive(true);
         _viewUILevel.gameObject.SetActive(true);
         _buttonsControl?.Activate();
         _buttonPause.onClick.AddListener(ActivatePausePanel);
 
-        await _background.DOFade(
-            _valuesPanelHandler.ClearBackground, 
-            _valuesPanelHandler.BackgroundDurationFade).WithCancellation(_cancellationTokenSource.Token);
-        _background.gameObject.SetActive(false);
+        await _globalUIHandler.Reveal(_valuesPanelHandler.BackgroundDurationFade, _cancellationTokenSource.Token);
     }
     private async void ActivatePausePanel()
     {
@@ -121,13 +113,8 @@ public class PanelsHandler
     private async void DeactivatePausePanelToLoad()
     {
         _audioClickAudioHandler.PlayClick();
-        EnableRaycastTargetDarkBackground();
         ButtonsPausePanelUnsubscribe();
-        _background.gameObject.SetActive(true);
-        await _background.DOFade(
-            _valuesPanelHandler.BlackBackground,
-            _valuesPanelHandler.BackgroundDurationFade).SetUpdate(true).WithCancellation(_cancellationTokenSource.Token);
-        _iconLoadHandler.ShowIconLoad();
+        await _globalUIHandler.Cover(_valuesPanelHandler.BackgroundDurationFade, _cancellationTokenSource.Token);
         _panelPause.gameObject.SetActive(false);
         _gamePause.AbortPauseForLoad();
         EndLoadNextScene();
@@ -152,23 +139,10 @@ public class PanelsHandler
     private async void DeactivateScorePanelAndLoadGarage()
     {
         _audioClickAudioHandler.PlayClick();
-        _background.gameObject.SetActive(true);
         _panelScore.ButtonGarage.onClick.RemoveAllListeners();
 
-        EnableRaycastTargetDarkBackground();
-        await _background.DOFade(_valuesPanelHandler.BlackBackground, _valuesPanelHandler.BackgroundDurationFade).WithCancellation(_cancellationTokenSource.Token);
-        _iconLoadHandler.ShowIconLoad();
+        await _globalUIHandler.Cover(_valuesPanelHandler.BackgroundDurationFade, _cancellationTokenSource.Token);
         EndLoadNextScene();
-    }
-
-    private void EnableRaycastTargetDarkBackground()
-    {
-        _background.raycastTarget = true;
-    }
-
-    private void DisableRaycastTargetDarkBackground()
-    {
-        _background.raycastTarget = false;
     }
 
     private UniTask WhenAll(params UniTask[] tasks)
