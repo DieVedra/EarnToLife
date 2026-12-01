@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 public class ProgressIndicator
 {
-    private const int MAX_COUNT_SEGMENTS = 10;
+    public const int MaxCountSegments = 10;
     private const int MIN_COUNT_SEGMENTS = 0;
     private const float MULTIPLY_SIZE = 12.86f;
     private readonly Vector2 _fullSizeSection;
@@ -15,19 +15,17 @@ public class ProgressIndicator
     private float _posXSegment;
     private Sprite _iconOn;
     private Sprite _iconOff;
-    private Image _segmentPrefab;
-    private Spawner _spawner;
+    private readonly GarageSegmentPool _segmentPool;
     private RectTransform _rectTransform;
     private List<Image> _segments;
     public int CountSegments { get; private set; }
     public int CountActiveSegments { get; private set; }
-    public ProgressIndicator(RectTransform rectTransform, Image segmentPrefab, Spawner spawner, Sprite iconOn, Sprite iconOff)
+    public ProgressIndicator(RectTransform rectTransform, GarageSegmentPool segmentPool, Sprite iconOn, Sprite iconOff)
     {
         _rectTransform = rectTransform;
         _fullSizeSection = _rectTransform.sizeDelta;
-        _segmentPrefab = segmentPrefab;
-        _spawner = spawner;
-        _segments = new List<Image>(MAX_COUNT_SEGMENTS);
+        _segmentPool = segmentPool;
+        _segments = new List<Image>(MaxCountSegments);
         _iconOn = iconOn;
         _iconOff = iconOff;
         _sizeSegment = CalculateSizeSegment();
@@ -45,7 +43,7 @@ public class ProgressIndicator
     {
         for (int i = 0; i < _segments.Count; i++)
         {
-            _spawner.KillObject(_segments[i].gameObject);
+            _segmentPool.Return(_segments[i]);
         }
         _segments.Clear();
     }
@@ -54,6 +52,7 @@ public class ProgressIndicator
     {
         if (CheckRangeSegmentsCount(countSegments) == true)
         {
+            Reset();
             CountSegments = countSegments;
             CountActiveSegments = countActiveSegments;
             BuildSegments();
@@ -95,7 +94,7 @@ public class ProgressIndicator
     }
     private bool CheckRangeSegmentsCount(int countSegments)
     {
-        if (countSegments <= MIN_COUNT_SEGMENTS || countSegments > MAX_COUNT_SEGMENTS)
+        if (countSegments <= MIN_COUNT_SEGMENTS || countSegments > MaxCountSegments)
         {
             return false;
         }
@@ -124,7 +123,7 @@ public class ProgressIndicator
     }
     private Image CreateSegment()
     {
-        return _spawner.Spawn(_segmentPrefab, _rectTransform, _rectTransform);
+        return _segmentPool.Rent(_rectTransform);
     }
 
     private void SetPositionSegment(Image segment ,Vector2 position)
@@ -161,7 +160,7 @@ public class ProgressIndicator
 
     private float CalculateIndentationBetweenSegments()
     {
-        float indentation = (_fullSizeSection.x - _sizeSegment.x) / (MAX_COUNT_SEGMENTS - 1);
+        float indentation = (_fullSizeSection.x - _sizeSegment.x) / (MaxCountSegments - 1);
         indentation = (float)Math.Round(indentation, 1);
         return indentation;
     }

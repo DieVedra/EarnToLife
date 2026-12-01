@@ -77,10 +77,13 @@ public class DebrisEffect : MonoBehaviour
 
     private void StopEffects()
     {
-        _effectBurn?.Stop();
-        _effectSmoke?.Stop();
-        _compositeDisposableSmoke?.Clear();
-        _compositeDisposableBurn?.Clear();
+        _compositeDisposableSmoke.Clear();
+        _compositeDisposableBurn.Clear();
+        _effectBurn?.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+        _effectSmoke?.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+        _isSmoked = false;
+        _isBurned = false;
+        _debrisFragment = null;
     }
     private void SmokeAttenuationSubscribe()
     {
@@ -120,6 +123,7 @@ public class DebrisEffect : MonoBehaviour
                 {
                     _effectBurn.Stop();
                     _compositeDisposableBurn.Clear();
+                    SmokeAttenuationSubscribe();
                     return;
                 }
 

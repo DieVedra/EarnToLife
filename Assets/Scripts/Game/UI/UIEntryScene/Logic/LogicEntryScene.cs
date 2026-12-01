@@ -1,3 +1,4 @@
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 public class LogicEntryScene
 {
@@ -9,7 +10,6 @@ public class LogicEntryScene
     private readonly MapPanelHandler _mapPanelHandler;
     private readonly AudioHandlerUI _audioHandlerUI;
     private readonly AudioSettingSwitch _audioSettingSwitch;
-    private readonly Spawner _spawner;
 
     public LogicEntryScene(Garage garage, Map map, SpriteRenderer startMenuBackground, ViewEntryScene viewEntryScene,
         GameData gameData, GarageData garageData, GlobalAudio globalAudio, PlayerDataHandler playerDataHandler, GlobalUIHandler globalUIHandler)
@@ -17,14 +17,12 @@ public class LogicEntryScene
         _sceneSwitch = new SceneSwitch(playerDataHandler, gameData, globalUIHandler);
         _audioHandlerUI = new AudioHandlerUI(globalAudio);
 
-        _spawner = new Spawner();
-        _confirmationUpgrade = new ConfirmationUpgrade(viewEntryScene.PanelGarage.PanelConfirmationUpgrade, _spawner,
-            _audioHandlerUI, garageData.GaragePrefabsProvider.SegmentIconUpgradeButtonIconPrefab,
+        _confirmationUpgrade = new ConfirmationUpgrade(viewEntryScene.PanelGarage.PanelConfirmationUpgrade, garage.SegmentPool,
+            _audioHandlerUI,
             viewEntryScene.PanelGarage.ButtonBoosterUpgrade.IndicatorSegmentOn,
             viewEntryScene.PanelGarage.ButtonBoosterUpgrade.IndicatorSegmentOff);
         _buttonsUpgradeCar = new ButtonsUpgradeCar(garageData.UpgradeButtonsGarageContent, viewEntryScene.PanelGarage,
-            garage, _confirmationUpgrade, _spawner, _audioHandlerUI,
-            garageData.GaragePrefabsProvider.SegmentIconUpgradeButtonIconPrefab, garageData.DescriptionsButtonsUpgrades);
+            garage, _confirmationUpgrade, _audioHandlerUI, garage.SegmentPool, garageData.DescriptionsButtonsUpgrades);
         _garageUI = new GarageUI(viewEntryScene.PanelGarage, garage, _buttonsUpgradeCar, _audioHandlerUI);
         _mapPanelHandler = new MapPanelHandler(viewEntryScene.PanelMap, map);
         _audioSettingSwitch = new AudioSettingSwitch(globalAudio,
@@ -32,6 +30,11 @@ public class LogicEntryScene
             viewEntryScene.PanelStartMenu.PanelSettings.SoundTextStatus);
         _panelsActivator = new PanelsActivator(viewEntryScene, _garageUI, _sceneSwitch,
             startMenuBackground, map, garage, gameData, _mapPanelHandler, _audioHandlerUI, _audioSettingSwitch, globalUIHandler);
+    }
+
+    public UniTask StartGame()
+    {
+        return _panelsActivator.StartGame();
     }
 
     public void Shutdown()

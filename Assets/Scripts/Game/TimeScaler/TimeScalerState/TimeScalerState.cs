@@ -9,6 +9,12 @@ public abstract class TimeScalerState
         TimeScaleSignal = timeScaleSignal;
     }
 
+    protected void SetTimeScale(float scale)
+    {
+        TimeScalerValues.ApplyTimeScale(scale);
+        TimeScaleSignal.OnTimeScaleChange?.Invoke(scale);
+    }
+
     public abstract void Enter();
     public abstract void Exit();
 }

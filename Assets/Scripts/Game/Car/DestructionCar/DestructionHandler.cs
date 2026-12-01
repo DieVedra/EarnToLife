@@ -46,7 +46,7 @@ public abstract class DestructionHandler
 
     protected bool CollisionHandling(Collision2D collision)
     {
-        ImpulseNormalValue = SetImpulseNormalAndHitPosition(collision);
+        SetImpulseNormalAndHitPosition(collision);
         if (CheckCollisionAndMinSpeed(collision) == true)
         {
             return true;
@@ -119,15 +119,16 @@ public abstract class DestructionHandler
         CalculateStrength(MaxStrength - ImpulseNormalValue * _reducingStrengthMultiplier);
     }
 
-    protected float SetImpulseNormalAndHitPosition(Collision2D collision)
+    protected void SetImpulseNormalAndHitPosition(Collision2D collision)
     {
         float result = 0;
-        for (int i = 0; i < collision.contacts.Length; i++)
+        for (int i = 0; i < collision.contactCount; i++)
         {
-            if (result < collision.contacts[i].normalImpulse)
+            ContactPoint2D contact = collision.GetContact(i);
+            if (result < contact.normalImpulse)
             {
-                result = collision.contacts[i].normalImpulse;
-                SetHitPosition(collision.contacts[i].point);
+                result = contact.normalImpulse;
+                SetHitPosition(contact.point);
             }
         }
 
@@ -135,7 +136,7 @@ public abstract class DestructionHandler
         {
             result *= _backwardMoveDamageMultiplier;
         }
-        return result;
+        ImpulseNormalValue = result;
     }
 
     protected void TryAddRigidBody(GameObject gameObject)

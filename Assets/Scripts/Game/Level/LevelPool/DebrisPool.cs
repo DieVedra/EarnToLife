@@ -28,10 +28,15 @@ public class DebrisPool : PoolMetods
         debrisEffect.Construct(
             _spawner.Spawn(_smokeEffectPrefab, debrisEffect.transform, debrisEffect.transform),
             _spawner.Spawn(_burnEffectPrefab, debrisEffect.transform, debrisEffect.transform),
-            this.ReturnAction);
+            ReturnEffectToPool);
 
         return debrisEffect;
     }
+    private void ReturnEffectToPool(DebrisEffect effect)
+    {
+        _debrisBarrelEffectsPool.Return(effect);
+    }
+
     protected override void ReturnAction(DebrisEffect effect)
     {
         effect.transform.SetParent(_debrisPoolEffectsParent);

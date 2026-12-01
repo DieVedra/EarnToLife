@@ -27,21 +27,18 @@ public class EntryPoint : MonoBehaviour
 
     private async UniTask Initialize()
     {
-        await _globalUIHandler.Init().AttachExternalCancellation(destroyCancellationToken);
-        foreach (var toActive in _toActive)
-        {
-            toActive.SetActive(true);
-        }
+        await _globalUIHandler.Init(_toActive).AttachExternalCancellation(destroyCancellationToken);
         DisplayFrameRate displayFrameRate = new DisplayFrameRate();
         displayFrameRate.Apply();
         Time.timeScale = 1f;
         PlayerDataHandlerInit();
         _playerData = _playerDataHandler.PlayerData;
         _globalAudio.InitFromEntryScene(_playerDataHandler);
-        _garage.Init(_playerData, _garageData);
+        await _garage.Init(_playerData, _garageData, destroyCancellationToken);
         _logicEntryScene = new LogicEntryScene(_garage, _map, _startMenuBackground, _viewEntryScene, _gameData, _garageData, _globalAudio, _playerDataHandler, _globalUIHandler);
         _map.Init(_playerData.Level);
         _resolutionSpriteScaler.Refresh();
+        await _logicEntryScene.StartGame().AttachExternalCancellation(destroyCancellationToken);
         Debug.Log($"Current Level: {_playerData.Level}");
     }
     private void PlayerDataHandlerInit()
@@ -66,6 +63,7 @@ public class EntryPoint : MonoBehaviour
         }
 
         _logicEntryScene?.Shutdown();
+        _garage.Shutdown();
     }
     private void OnApplicationPause(bool pause)
     {

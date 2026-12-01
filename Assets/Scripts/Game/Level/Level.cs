@@ -52,7 +52,7 @@ public class Level : MonoBehaviour, ILevel
         );
         
         _levelAudio.Init(_audioClipProvider, _timeScaleSignal, _globalAudio);
-        _activityLevelContentHandler.Init(_debrisKeeper);
+        _activityLevelContentHandler.Init(_debrisKeeper, _startLevelPoint.position.x);
     }
 
     // private void Awake()

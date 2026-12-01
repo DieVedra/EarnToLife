@@ -23,7 +23,7 @@ public class ConfirmationUpgrade
     public event Action OnDeactivatePanel;
     public event Action OnUpgradePricesUpdate;
 
-    public ConfirmationUpgrade(PanelConfirmationUpgrade panelConfirmationUpgrade, Spawner spawner, AudioHandlerUI audioHandlerUI, Image iconPrefab, Sprite iconOn, Sprite iconOff)
+    public ConfirmationUpgrade(PanelConfirmationUpgrade panelConfirmationUpgrade, GarageSegmentPool segmentPool, AudioHandlerUI audioHandlerUI, Sprite iconOn, Sprite iconOff)
     {
         _audioHandlerUI = audioHandlerUI;
         _buttonOK = panelConfirmationUpgrade.ButtonOK;
@@ -34,7 +34,7 @@ public class ConfirmationUpgrade
         _iconDescription = panelConfirmationUpgrade.IconDescription;
         _rectTransformDescription = panelConfirmationUpgrade.IconDescription.GetComponent<RectTransform>();
         _animationPanelConfirmationUpgrade = new AnimationPanelConfirmationUpgrade(panelConfirmationUpgrade.RectTransformPanel, panelConfirmationUpgrade.FrameBackground);
-        _progressIndicator = new ProgressIndicator(panelConfirmationUpgrade.IndicatorRectTransform, iconPrefab, spawner, iconOn, iconOff);
+        _progressIndicator = new ProgressIndicator(panelConfirmationUpgrade.IndicatorRectTransform, segmentPool, iconOn, iconOff);
         IsOpen = true;
         ClosePanel().Forget();
     }

@@ -17,8 +17,8 @@ public class AudioPlayer
         AudioSource = audioSource;
         if (soundReactiveProperty != null)
         {
-            soundReactiveProperty.Subscribe(SetSoundStatus);
-            audioPauseReactiveProperty.Subscribe(SetPauseStatus);
+            soundReactiveProperty.Subscribe(SetSoundStatus).AddTo(audioSource);
+            audioPauseReactiveProperty.Subscribe(SetPauseStatus).AddTo(audioSource);
             SoundOn = soundReactiveProperty.Value;
         }
     }

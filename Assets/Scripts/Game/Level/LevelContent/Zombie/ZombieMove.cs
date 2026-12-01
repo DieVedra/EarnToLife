@@ -85,6 +85,6 @@ public class ZombieMove
     }
     private void Move(Vector2 offset)
     {
-        _rigidbody2D.MovePosition((_rigidbody2D.position + offset)* Time.timeScale);
+        _rigidbody2D.MovePosition(_rigidbody2D.position + offset);
     }
 }

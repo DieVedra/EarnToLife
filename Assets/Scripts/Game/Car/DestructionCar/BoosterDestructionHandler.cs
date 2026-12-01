@@ -60,7 +60,7 @@ public class BoosterDestructionHandler : DestructionHandler, IDispose
     private bool BoosterCollisionHandling(Collision2D collision)
     {
         bool result;
-        ImpulseNormalValue = SetImpulseNormalAndHitPosition(collision);
+        SetImpulseNormalAndHitPosition(collision);
         if (1 << _fallingContentLayer == 1 << collision.gameObject.layer && _isСrushed == false)
         {
             if (collision.gameObject.TryGetComponent(out Rigidbody2D rigidbody2D))

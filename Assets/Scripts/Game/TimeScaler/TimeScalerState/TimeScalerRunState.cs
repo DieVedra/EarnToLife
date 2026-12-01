@@ -7,8 +7,7 @@ public class TimeScalerRunState : TimeScalerState
 
     public override void Enter()
     {
-        Time.timeScale = TimeScalerValues.NORMAL_VALUE_TIME;
-        TimeScaleSignal.OnTimeScaleChange?.Invoke(TimeScalerValues.NORMAL_VALUE_TIME);
+        SetTimeScale(TimeScalerValues.NORMAL_VALUE_TIME);
     }
 
     public override void Exit() { }

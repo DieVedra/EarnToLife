@@ -20,7 +20,7 @@ public class UpgradeButton
     private ButtonData _buttonData;
     private Func<bool> _upgradeOperation;
     private bool _isClicked;
-    public UpgradeButton(ButtonWithStatusBar buttonWithStatusBar, ConfirmationUpgrade confirmationUpgrade, AudioHandlerUI audioHandlerUI, Func<bool> operationUpgrade, Image segmentIconPrefab, Spawner spawner, string name, string description)
+    public UpgradeButton(ButtonWithStatusBar buttonWithStatusBar, ConfirmationUpgrade confirmationUpgrade, AudioHandlerUI audioHandlerUI, Func<bool> operationUpgrade, GarageSegmentPool segmentPool, string name, string description)
     {
         _audioHandlerUI = audioHandlerUI;
         // _name = name;
@@ -31,7 +31,7 @@ public class UpgradeButton
         _confirmationUpgrade = confirmationUpgrade;
         _upgradeOperation = operationUpgrade;
         _buttonData = new ButtonData(_iconImage, name, description);
-        _progressIndicator = new ProgressIndicator(buttonWithStatusBar.IndicatorPosition, segmentIconPrefab, spawner, buttonWithStatusBar.IndicatorSegmentOn, buttonWithStatusBar.IndicatorSegmentOff);
+        _progressIndicator = new ProgressIndicator(buttonWithStatusBar.IndicatorPosition, segmentPool, buttonWithStatusBar.IndicatorSegmentOn, buttonWithStatusBar.IndicatorSegmentOff);
         _interactableButtonHandler = new InteractableButtonHandler(buttonWithStatusBar.Button, buttonWithStatusBar.IconImage, buttonWithStatusBar.TextPrice);
         _colorSufficientAmountMoney = _textPrice.color;
         _colorNotSufficientAmountMoney = GetColorNotSufficientAmount(_textPrice.color);

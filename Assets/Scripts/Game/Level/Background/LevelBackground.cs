@@ -88,28 +88,32 @@ public class LevelBackground : MonoBehaviour
     private void SubscribeFixedUpdate()
     {
         _compositeDisposable = new CompositeDisposable();
-        Observable.EveryUpdate(UnityFrameProvider.FixedUpdate).Where(x => _gamePause.IsPause == false).Subscribe(_ =>
-        {
-            if (_isFrameSplitted == false)
+        Observable.EveryUpdate(UnityFrameProvider.FixedUpdate)
+            .TakeWhile(_ => this != null && _cameraTransform != null)
+            .Where(_ => _gamePause.IsPause == false)
+            .Subscribe(_ =>
             {
-                _differenceBetweenPreviousAndCurrentPositions = _cameraTransform.PositionVector2().x - _previousPos.x;
-                _previousPos = _cameraTransform.position;
-                _calculatedSpeed = 
-                    (_speed * Time.deltaTime + _differenceBetweenPreviousAndCurrentPositions * _speedAdd * _negativeDeltaTime) * Time.timeScale * _halfMultiplier;
-                CalculateParallaxY();
-                _isFrameSplitted = true;
-            }
-            else
-            {
-                _isFrameSplitted = false;
-            }
-            foreach (var cloud in _cloudsGenerator.Clouds)
-            {
-                cloud.Move(_calculatedSpeed);
-            }
-            _skyTransform.localPosition = _skyPos;
-            _cloudsTransform.localPosition = _cloudsPosY;
-        }).AddTo(_compositeDisposable);
+                if (_isFrameSplitted == false)
+                {
+                    _differenceBetweenPreviousAndCurrentPositions = _cameraTransform.PositionVector2().x - _previousPos.x;
+                    _previousPos = _cameraTransform.position;
+                    _calculatedSpeed =
+                        (_speed * Time.deltaTime + _differenceBetweenPreviousAndCurrentPositions * _speedAdd * _negativeDeltaTime) * Time.timeScale * _halfMultiplier;
+                    CalculateParallaxY();
+                    _isFrameSplitted = true;
+                }
+                else
+                {
+                    _isFrameSplitted = false;
+                }
+                foreach (var cloud in _cloudsGenerator.Clouds)
+                {
+                    cloud.Move(_calculatedSpeed);
+                }
+                _skyTransform.localPosition = _skyPos;
+                _cloudsTransform.localPosition = _cloudsPosY;
+            })
+            .AddTo(_compositeDisposable);
     }
     private void CalculateParallaxY()
     {

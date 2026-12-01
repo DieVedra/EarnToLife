@@ -41,10 +41,9 @@ public class PanelsActivator
         _map = map;
         _garage = garage;
         _rectTransformPanelSettings = _settingsPanel.GetComponent<RectTransform>();
-        StartGame();
     }
 
-    private void StartGame()
+    public async UniTask StartGame()
     {
         _startMenuPanel.PanelSettings.gameObject.SetActive(false);
         switch (_gameData.StartPanelInMenu)
@@ -53,20 +52,20 @@ public class PanelsActivator
                 SetActivateMapPanel(false);
                 SetActivateGaragePanel(false);
                 _garageUI.Deactivate();
-                ActivateStartMenuPanel().Forget();
+                await ActivateStartMenuPanel();
                 break;
 
             case PanelsInMenu.MapPanel:
                 SetActivateStartPanel(false);
                 SetActivateGaragePanel(false);
                 _garageUI.Deactivate();
-                ActivateMapPanel().Forget();
+                await ActivateMapPanel();
                 break;
             
             case PanelsInMenu.GaragePanel:
                 SetActivateStartPanel(false);
                 SetActivateMapPanel(false);
-                ActivateGaragePanel().Forget();
+                await ActivateGaragePanel();
                 break;
         }
     }
@@ -149,7 +148,7 @@ public class PanelsActivator
 
     private void OnGaragePlayClicked()
     {
-        if (_garagePanel.InputGroup.interactable)
+        if (_garagePanel.InputGroup.interactable && _garage.ParkingLots.Count > 0)
         {
             _audioHandlerUI.PlayClick();
             EngineGame().Forget();
@@ -160,6 +159,7 @@ public class PanelsActivator
     {
         await DeactivateGaragePanel();
         _sceneSwitch.StartLoadLastLevel();
+        _garage.Shutdown();
         _sceneSwitch.EndLoadingSceneAsync();
     }
     private async void ActivateSettingsPanel()

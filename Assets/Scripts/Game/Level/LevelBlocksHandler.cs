@@ -1,62 +1,70 @@
-﻿using UnityEngine;
+using UnityEngine;
 
 public class LevelBlocksHandler
 {
     private readonly Transform _cameraTransform;
     private readonly LevelBlock[] _levelBlocks;
-    private int _currentBlockActiveIndex = 0;
-    private ActivityHandler _activityHandler;
+    private int _currentBlockActiveIndex;
+
+    private bool HasNextBlock => _currentBlockActiveIndex < _levelBlocks.Length - 1;
+
     public LevelBlocksHandler(LevelBlock[] levelBlocks,
-        LevelBlockContentGrouper levelBlockContentGrouper, Transform cameraTransform)
+        LevelBlockContentGrouper levelBlockContentGrouper, Transform cameraTransform, float startPositionX)
     {
         _levelBlocks = levelBlocks;
         _cameraTransform = cameraTransform;
-        _activityHandler = new ActivityHandler(cameraTransform);
-        InitBlocks(levelBlockContentGrouper);
-        DefineCurrentBlockActive();
+
+        ActivityHandler activityHandler = new ActivityHandler(cameraTransform);
+        foreach (LevelBlock levelBlock in _levelBlocks)
+        {
+            levelBlock.Init(activityHandler, levelBlockContentGrouper);
+        }
+
+        if (_levelBlocks.Length == 0)
+        {
+            return;
+        }
+
+        while (HasNextBlock && startPositionX > _levelBlocks[_currentBlockActiveIndex + 1].PointDisablePreviousBlockX)
+        {
+            _currentBlockActiveIndex++;
+        }
+
         _levelBlocks[_currentBlockActiveIndex].Activate();
-    }
-    
-    public void TrySwitchToNextBlock()
-    {
-        if (_cameraTransform.position.x > _levelBlocks[_currentBlockActiveIndex].PointEnableNextBlockX)
+        if (HasNextBlock && startPositionX > _levelBlocks[_currentBlockActiveIndex].PointEnableNextBlockX)
         {
             _levelBlocks[_currentBlockActiveIndex + 1].Activate();
-            if (_cameraTransform.position.x > _levelBlocks[_currentBlockActiveIndex + 1].PointDisablePreviousBlockX)
-            {
-                _levelBlocks[_currentBlockActiveIndex].Deactivate();
-                _currentBlockActiveIndex++;
-            }
+        }
+    }
+
+    public void TrySwitchToNextBlock()
+    {
+        if (!HasNextBlock)
+        {
+            return;
+        }
+
+        LevelBlock currentBlock = _levelBlocks[_currentBlockActiveIndex];
+        float cameraPositionX = _cameraTransform.position.x;
+        if (cameraPositionX <= currentBlock.PointEnableNextBlockX)
+        {
+            return;
+        }
+
+        LevelBlock nextBlock = _levelBlocks[_currentBlockActiveIndex + 1];
+        nextBlock.Activate();
+        if (cameraPositionX > nextBlock.PointDisablePreviousBlockX)
+        {
+            currentBlock.Deactivate();
+            _currentBlockActiveIndex++;
         }
     }
 
     public void DeactivateAllBlocks()
     {
-        foreach (var levelBlock in _levelBlocks)
-        {
-            levelBlock.Deactivate();
-        }
-    }
-    private void InitBlocks(LevelBlockContentGrouper levelBlockContentGrouper)
-    {
         foreach (LevelBlock levelBlock in _levelBlocks)
         {
-            levelBlock.Init( _activityHandler, levelBlockContentGrouper);
-        }
-    }
-    private void DefineCurrentBlockActive()
-    {
-        for (int i = 0; i < _levelBlocks.Length; i++)
-        {
-            _currentBlockActiveIndex = i;
-            if (i == _levelBlocks.Length -1)
-            {
-                break;
-            }
-            else if (_levelBlocks[i+1].transform.position.x > _cameraTransform.position.x)
-            {
-                break;
-            }
+            levelBlock.Deactivate();
         }
     }
 }

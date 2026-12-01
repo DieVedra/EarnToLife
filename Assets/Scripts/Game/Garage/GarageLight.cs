@@ -6,9 +6,9 @@ using UnityEngine.Rendering.Universal;
 
 public class GarageLight
 {
-    private readonly float _intensityMax = 1.1f;
-    private readonly float _intensityMin = 0.5f;
-    private readonly float _duration = 0.8f;
+    private const float _intensityMax = 1.1f;
+    private const float _intensityMin = 0.5f;
+    private const float _duration = 0.8f;
     private readonly Light2D _lamp1;
     private readonly Light2D _lamp2;
     private readonly Light2D _globalLight2D;
@@ -26,7 +26,7 @@ public class GarageLight
         _lamp2.intensity = _intensityMin;
     }
 
-    public void Dispose()
+    public void ShutDown()
     {
         _cancellationTokenSource?.Cancel();
     }

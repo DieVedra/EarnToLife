@@ -23,7 +23,8 @@ public class CarConfigurationProvider
      }
     public CarConfiguration GetCarConfiguration(IReadOnlyList<ParkingLotConfiguration> parkingLotConfigurations, CarConfigurationInParkingLot carConfigurationInParkingLot, int currentSelectLotCarIndex)
     {
-        ParkingLotConfiguration parkingLotConfiguration = parkingLotConfigurations[currentSelectLotCarIndex];
+        int configurationIndex = Mathf.Min(currentSelectLotCarIndex, parkingLotConfigurations.Count - 1);
+        ParkingLotConfiguration parkingLotConfiguration = parkingLotConfigurations[configurationIndex];
         parkingLotConfiguration.Construct(carConfigurationInParkingLot);
         return GetCarConfiguration(parkingLotConfiguration);
     }

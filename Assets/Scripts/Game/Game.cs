@@ -4,7 +4,7 @@ using NaughtyAttributes;
 using Reflex.Attributes;
 using Unity.Cinemachine;
 
-public class Game : MonoBehaviour
+public partial class Game : MonoBehaviour
 {
     [SerializeField] private CinemachineVirtualCameraBase _cinemachineVirtualCamera;
     [SerializeField] private LimitRideBack _limitRideBack;
@@ -50,6 +50,8 @@ public class Game : MonoBehaviour
     private CarConfiguration _carConfiguration;
     private ActionAnalyzer _actionAnalyzer;
 
+    partial void StartBarrelTrace();
+
     private void Awake()
     {
         Initialize().Forget();
@@ -57,11 +59,11 @@ public class Game : MonoBehaviour
 
     private async UniTask Initialize()
     {
-        await _globalUIHandler.Init().AttachExternalCancellation(destroyCancellationToken);
         _spawner = new Spawner();
         _timeScaler.Init(_timeScaleSignal, _timeScaleIsOn);
         _actionAnalyzer = new ActionAnalyzer(_timeScaler, _notificationsProvider, _explodeSignal, _destructionsSignal, _killsSignal, _gameOverSignal);
         InitCar();
+        StartBarrelTrace();
         _limitRideBack.Init(_limitRideBackIsOn);
         InitViewUILevel();
         _killsCount = new KillsCount(_killsSignal);
@@ -77,9 +79,11 @@ public class Game : MonoBehaviour
         int currentSelectLotCarIndex = _playerDataHandler.GetCurrentSelectLotCarIndex();
         _carConfigurationProvider = new CarConfigurationProvider();
         InitCarConfiguration(currentSelectLotCarIndex);
-        _carInLevel = _spawner.Spawn(_levelPrefabsProvider.CarsInLevelPrefabs[currentSelectLotCarIndex],
+        int prefabIndex = Mathf.Min(currentSelectLotCarIndex, _levelPrefabsProvider.CarsInLevelPrefabs.Count - 1);
+        _carInLevel = _spawner.Spawn(_levelPrefabsProvider.CarsInLevelPrefabs[prefabIndex],
             _level.StartLevelPoint);
         _cinemachineVirtualCamera.Follow = _carInLevel.transform;
+        _cinemachineVirtualCamera.PreviousStateIsValid = false;
         InitProgressCounter();
         _carInLevel.Init(_carConfiguration, _notificationsProvider, _levelProgressCounter,
             _level.DebrisKeeper, _globalAudioForCar, _audioClipProvider.CarsAudioClipsProvider.GetCarAudioClipProvider(currentSelectLotCarIndex),

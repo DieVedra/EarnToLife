@@ -1,5 +1,6 @@
 using Cysharp.Threading.Tasks;
 using TMPro;
+using UnityEngine.UI;
 
 public class GarageUI
 {
@@ -7,12 +8,14 @@ public class GarageUI
     private readonly ButtonsUpgradeCar _buttonsUpgradeCar;
     private readonly SwitchingArrows _switchingArrows;
     private readonly TextMeshProUGUI _cash;
+    private readonly Button _playButton;
     private ParkingLot _currentParkingLot => _garage.ParkingLots[_garage.CurrentSelectLotCarIndex];
     public GarageUI(GaragePanel garagePanel, Garage garage, ButtonsUpgradeCar buttonsUpgradeCar, AudioHandlerUI audioHandlerUI)
     {
         _garage = garage;
         _buttonsUpgradeCar = buttonsUpgradeCar;
         _cash = garagePanel.Cash;
+        _playButton = garagePanel.ButtonGO;
         _switchingArrows = new SwitchingArrows(buttonsUpgradeCar, garage, garagePanel, audioHandlerUI);
     }
 
@@ -27,7 +30,11 @@ public class GarageUI
         _garage.Activate();
         _switchingArrows.Activate();
         DisplayCashValue(_garage.Wallet.Money);
-        await _buttonsUpgradeCar.ActivateButtons(_currentParkingLot, _garage.CurrentSelectLotCarIndex);
+        _playButton.interactable = _garage.ParkingLots.Count > 0;
+        if (_playButton.interactable)
+        {
+            await _buttonsUpgradeCar.ActivateButtons(_currentParkingLot, _garage.CurrentSelectLotCarIndex);
+        }
     }
     public void Deactivate()
     {

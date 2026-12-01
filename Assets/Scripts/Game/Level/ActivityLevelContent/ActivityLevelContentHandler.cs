@@ -1,4 +1,4 @@
-﻿using NaughtyAttributes;
+using NaughtyAttributes;
 using R3;
 using UnityEngine;
 
@@ -26,12 +26,13 @@ public class ActivityLevelContentHandler : MonoBehaviour
     private CompositeDisposable _compositeDisposable = new CompositeDisposable();
 
 
-    public void Init(DebrisKeeper debrisKeeper)
+    public void Init(DebrisKeeper debrisKeeper, float startPositionX)
     {
         _levelBlocksHandler = new LevelBlocksHandler(
             _levelBlocks,
             new LevelBlockContentGrouper(_addXRangeLevelDecorations, _addXRangeDestructibleObjects, _addXRangeZombies, _addYRangeForAll),
-            _cameraTransform);
+            _cameraTransform,
+            startPositionX);
         _debrisKeeper = debrisKeeper;
         _debrisKeeper.Init(_cameraTransform);
 

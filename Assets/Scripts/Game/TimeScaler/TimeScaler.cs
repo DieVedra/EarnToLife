@@ -27,6 +27,7 @@ public class TimeScaler : MonoBehaviour
                 ()=>{_timeScalerFsm.SetState<TimeScalerRunState>();})}
         };
         _timeScalerFsm = new TimeScalerFSM(dictionaryStates);
+        _timeScalerFsm.SetState<TimeScalerRunState>();
     }
 
     public void TryStartTimeWarp()
@@ -57,5 +58,6 @@ public class TimeScaler : MonoBehaviour
     private void OnDestroy()
     {
         _timeScalerFsm?.Dispose();
+        _timeScalerValues?.ApplyTimeScale(TimeScalerValues.NORMAL_VALUE_TIME);
     }
 }

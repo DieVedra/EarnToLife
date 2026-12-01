@@ -27,6 +27,7 @@ public class CameraShaker : MonoBehaviour
 
     private void Shake(Vector2 position)
     {
+        _compositeDisposable.Clear();
         _currentDuration = _duration;
         _noise.FrequencyGain = _duration;
 

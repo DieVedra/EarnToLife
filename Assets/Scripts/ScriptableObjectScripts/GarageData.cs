@@ -14,11 +14,8 @@ public class GarageData : ScriptableObject
     private UpgradeButtonsGarageContent[] _upgradeButtonsGarageContent;
     [SerializeField, Expandable, HorizontalLine(color: EColor.Red), BoxGroup("DescriptionsButtonsUpgrades")]
     private DescriptionsButtonsUpgrades _descriptionsButtonsUpgrades;
-    [SerializeField, Expandable, HorizontalLine(color: EColor.Red), BoxGroup("GaragePrefabsProvider")]
-    private GaragePrefabsProvider _garagePrefabsProvider;
     public IReadOnlyList<ParkingLotConfiguration> ParkingLotsConfigurations => _parkingLots;
     public IReadOnlyList<LevelConfig> LevelConfigs => _levelConfigs;
     public IReadOnlyList<UpgradeButtonsGarageContent> UpgradeButtonsGarageContent => _upgradeButtonsGarageContent;
     public DescriptionsButtonsUpgrades DescriptionsButtonsUpgrades => _descriptionsButtonsUpgrades;
-    public GaragePrefabsProvider GaragePrefabsProvider => _garagePrefabsProvider;
 }

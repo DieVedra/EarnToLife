@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using R3;
@@ -13,7 +14,8 @@ public class DebrisFragment : MonoBehaviour
     private readonly float _defaultVolume = 0.9f;
     private readonly float _delayChangeLayer = 0.3f;
     private int _layerDebris, _layerCar;
-    private float _forceHit;
+    private readonly HashSet<EntityId> _soundedTargets = new HashSet<EntityId>();
+    private double _lastSoundStep = double.NegativeInfinity;
 
     private CompositeDisposable _compositeDisposable;
     private CancellationTokenSource _cancellationTokenSource;
@@ -100,7 +102,7 @@ public class DebrisFragment : MonoBehaviour
 
     private void OnCollisionCollider(Collision2D collision2D)
     {
-        OnCollision(collision2D.collider, GetVolumeValueFromForceHit(collision2D.contacts));
+        OnCollision(collision2D.collider, GetVolumeValueFromForceHit(collision2D));
     }
 
     private void OnCollisionTrigger(Collider2D collider2D)
@@ -110,13 +112,14 @@ public class DebrisFragment : MonoBehaviour
 
     private void OnCollision(Collider2D collider2D, float volume)
     {
-        _debrisHitSound?.Invoke(volume);
-        if (collider2D.transform.parent.TryGetComponent(out Zombie zombie))
+        TryPlayHitSound(collider2D, volume);
+        Transform parent = collider2D.transform.parent;
+        if (parent != null && parent.TryGetComponent(out Zombie zombie))
         {
             zombie.TryBreakOnImpact(_rigidbody2D.linearVelocity.magnitude * _speedMultiplier);
             SetLayerDebris();
         }
-        else if (collider2D.transform.parent.gameObject.layer == _layerCar)
+        else if (parent != null && parent.gameObject.layer == _layerCar)
         {
             SetLayerToFragments().Forget();
         }
@@ -143,19 +146,32 @@ public class DebrisFragment : MonoBehaviour
         _compositeDisposable?.Clear();
     }
 
-    private float GetVolumeValueFromForceHit(ContactPoint2D[] contactPoints)
+    private void TryPlayHitSound(Collider2D collider, float volume)
     {
-        _forceHit = 0f;
-
-        for (int i = 0; i < contactPoints.Length; i++)
+        if (volume <= 0f) return;
+        double step = Time.fixedTimeAsDouble;
+        if (_lastSoundStep != step)
         {
-            if (_forceHit < contactPoints[i].normalImpulse)
-            {
-                _forceHit = contactPoints[i].normalImpulse;
-            }
+            _lastSoundStep = step;
+            _soundedTargets.Clear();
         }
-        
-        return Mathf.InverseLerp(_forceMinValue, _forceMaxValue, _forceHit);
+
+        Rigidbody2D body = collider.attachedRigidbody;
+        EntityId target = body != null ? body.GetEntityId() : collider.GetEntityId();
+        if (_soundedTargets.Add(target))
+        {
+            _debrisHitSound?.Invoke(volume);
+        }
+    }
+
+    private float GetVolumeValueFromForceHit(Collision2D collision)
+    {
+        float force = 0f;
+        for (int i = 0; i < collision.contactCount; i++)
+        {
+            force = Mathf.Max(force, collision.GetContact(i).normalImpulse);
+        }
+        return Mathf.InverseLerp(_forceMinValue, _forceMaxValue, force);
     }
 
     private void OnDisable()

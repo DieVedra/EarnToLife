@@ -221,7 +221,7 @@ GameObject:
   - component: {fileID: 657572890049499338}
   - component: {fileID: 8754012076840246511}
   m_Layer: 19
-  m_Name: Z2
+  m_Name: Zombie2
   m_TagString: Untagged
   m_Icon: {fileID: 5132851093641282708, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0

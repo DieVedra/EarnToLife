@@ -30,7 +30,7 @@ public class SwitchingArrows
         _swipeInput = new GarageSwipeInput(garagePanel, BeginSwipe, SwitchFromSwipe, EndSwipe);
     }
 
-    private bool CanStartSwitch => _isActive && _isInputEnabled && !_isSwitching &&
+    private bool CanStartSwitch => _isActive && _isInputEnabled && !_isSwitching && _garage.ParkingLots.Count > 1 &&
                                    !_garagePanel.PanelConfirmationUpgrade.FrameBackground.gameObject.activeInHierarchy;
 
     public void Activate()
@@ -64,7 +64,7 @@ public class SwitchingArrows
     public void SetInputEnabled(bool isEnabled)
     {
         _isInputEnabled = isEnabled;
-        _swipeInput.SetEnabled(isEnabled);
+        _swipeInput.SetEnabled(isEnabled && _garage.ParkingLots.Count > 1);
         if (isEnabled == false)
         {
             _isSwipePressed = false;

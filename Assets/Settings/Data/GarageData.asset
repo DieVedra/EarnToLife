@@ -24,4 +24,3 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 744140911fe30ab48a05bf842d45da8d, type: 2}
   - {fileID: 11400000, guid: 19d24089ea3cdd44da46683baa62e9de, type: 2}
   _descriptionsButtonsUpgrades: {fileID: 11400000, guid: 371fd869802643943848827a9b43faa0, type: 2}
-  _garagePrefabsProvider: {fileID: 11400000, guid: 0e5714aa8b492154499aceda4f6b9aa5, type: 2}

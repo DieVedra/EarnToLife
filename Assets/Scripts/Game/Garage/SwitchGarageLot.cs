@@ -7,7 +7,6 @@ using UnityEngine;
 
 public class SwitchGarageLot
 {
-    private const float _lotOffset = -20f;
     private const float _durationInSeconds = 1f;
 
     private readonly Transform _lotsParent;
@@ -50,7 +49,7 @@ public class SwitchGarageLot
         try
         {
             OnSwitch?.Invoke(_currentLotIndex);
-            float position = _firstLotPosition + _currentLotIndex * _lotOffset;
+            float position = GetLotPosition(_currentLotIndex);
             await _lotsParent.DOLocalMoveX(position, _durationInSeconds).SetEase(Ease.OutCubic)
                 .WithCancellation(_cancellationTokenSource.Token);
         }
@@ -72,9 +71,14 @@ public class SwitchGarageLot
 
         _currentLotIndex = lotIndex;
         Vector3 position = _lotsParent.localPosition;
-        position.x = _firstLotPosition + lotIndex * _lotOffset;
+        position.x = GetLotPosition(lotIndex);
         _lotsParent.localPosition = position;
         _parkingLots[lotIndex].gameObject.SetActive(true);
         OnSwitch?.Invoke(lotIndex);
+    }
+
+    private float GetLotPosition(int lotIndex)
+    {
+        return _firstLotPosition + _parkingLots[0].transform.localPosition.x - _parkingLots[lotIndex].transform.localPosition.x;
     }
 }

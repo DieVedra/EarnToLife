@@ -20,6 +20,16 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: eeec2c72a237bdf45969eb1ae0b46935
+    m_Address: CarToGarage1
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ca17d729aff7d0943851418d769a189e
+    m_Address: SegmentIconUpgradeButtonIconPrefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 0
   m_Settings: {fileID: 11400000, guid: 68edcc30e5a8c244ebf85c5e88a96429, type: 2}
   m_SchemaSet:

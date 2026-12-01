@@ -8,8 +8,7 @@ public class TimeScalerStopState : TimeScalerState
 
     public override void Enter()
     {
-        Time.timeScale = TimeScalerValues.MIN_VALUE_TIME;
-        TimeScaleSignal.OnTimeScaleChange?.Invoke(TimeScalerValues.MIN_VALUE_TIME);
+        SetTimeScale(TimeScalerValues.MIN_VALUE_TIME);
     }
 
     public override void Exit() { }

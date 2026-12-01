@@ -22,6 +22,7 @@ public class HotWheel
     private readonly Transform _wheel1;
     private readonly Transform _wheel2;
     private RaycastHit2D _wheelHit;
+    private ICutable _currentCutTarget;
     private CancellationTokenSource _cancellationToken = new CancellationTokenSource();
     private Rigidbody2D _wheel1Rigidbody2D;
     private Rigidbody2D _wheel2Rigidbody2D;
@@ -94,12 +95,20 @@ public class HotWheel
     {
         _wheelHit = Physics2D.CircleCast(_wheel2.position + _offset, _radiusWheel2,
             Vector2.right, _distance, _contactMask.value);
-        if (_wheelHit == true
-            && _wheelHit.collider.transform.parent.TryGetComponent(out ICutable cutable))
+        Transform parent = _wheelHit.collider != null ? _wheelHit.collider.transform.parent : null;
+        if (parent == null || !parent.TryGetComponent(out ICutable cutable))
         {
-            cutable.DestructFromCut(_wheelHit.point);
-            _hotWheelAudioHandler.TryPlayCut();
+            _currentCutTarget = null;
+            return;
         }
+        if (_currentCutTarget == cutable)
+        {
+            return;
+        }
+
+        _currentCutTarget = cutable;
+        cutable.DestructFromCut(_wheelHit.point);
+        _hotWheelAudioHandler.TryPlayCut();
     }
 
     private float GetRandomTorque()

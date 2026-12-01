@@ -32,7 +32,7 @@ public class ButtonsUpgradeCar
     private IReadOnlyList<UpgradeButtonsGarageContent> _spritesLotsToButtons;
     private IReadOnlyList<Sprite> _upgradeButtonsSprites;
     private bool _areButtonsActive;
-    public ButtonsUpgradeCar(IReadOnlyList<UpgradeButtonsGarageContent> spritesLotsToButtons, GaragePanel garagePanel, Garage garage, ConfirmationUpgrade confirmationUpgrade, Spawner spawner, AudioHandlerUI audioHandlerUI, Image segmentIconPrefab, DescriptionsButtonsUpgrades descriptionsButtonsUpgrades)
+    public ButtonsUpgradeCar(IReadOnlyList<UpgradeButtonsGarageContent> spritesLotsToButtons, GaragePanel garagePanel, Garage garage, ConfirmationUpgrade confirmationUpgrade, AudioHandlerUI audioHandlerUI, GarageSegmentPool segmentPool, DescriptionsButtonsUpgrades descriptionsButtonsUpgrades)
     {
         _spritesLotsToButtons = spritesLotsToButtons;
         _descriptionsButtonsUpgrades = descriptionsButtonsUpgrades;
@@ -40,7 +40,7 @@ public class ButtonsUpgradeCar
         _wallet = garage.Wallet;
         _upgradeParkingLot = garage.UpgradeParkingLot;
         InitButtonsWithStatusBar(garagePanel);
-        InitUpgradeButtons(garage, confirmationUpgrade, segmentIconPrefab, spawner, audioHandlerUI);
+        InitUpgradeButtons(garage, confirmationUpgrade, segmentPool, audioHandlerUI);
         _appearanceButtonsAnimation = new AppearanceButtonsAnimation(InitCanvasGroupForAnimation(), garagePanel.ParentRectTransformButtonsUpgrade);
     }
 
@@ -52,7 +52,8 @@ public class ButtonsUpgradeCar
         }
 
         _areButtonsActive = true;
-        _upgradeButtonsSprites = _spritesLotsToButtons[lotIndex].GetSpriteList();
+        int spritesIndex = Mathf.Min(lotIndex, _spritesLotsToButtons.Count - 1);
+        _upgradeButtonsSprites = _spritesLotsToButtons[spritesIndex].GetSpriteList();
         _confirmationUpgrade.OnUpgradePricesUpdate += SetPrices;
         _confirmationUpgrade.OnUpgradePricesUpdate += SetColorsPricesButtons;
         for (int i = 0; i < _upgradeButtons.Length; i++)
@@ -130,17 +131,17 @@ public class ButtonsUpgradeCar
             garagePanel.ButtonFueltankUpgrade
         };
     }
-    private void InitUpgradeButtons(Garage garage, ConfirmationUpgrade confirmationUpgrade, Image segmentIconPrefab, Spawner spawner, AudioHandlerUI audioHandlerUI)
+    private void InitUpgradeButtons(Garage garage, ConfirmationUpgrade confirmationUpgrade, GarageSegmentPool segmentPool, AudioHandlerUI audioHandlerUI)
     {
         _upgradeButtons = new UpgradeButton[] 
         {
-            _upgradeButtonEngine = new UpgradeButton(_buttonEngineUpgrade, confirmationUpgrade, audioHandlerUI, garage.UpgradeParkingLot.EngineUpgrade, segmentIconPrefab, spawner, _descriptionsButtonsUpgrades.GetNameEngineUpgrade, _descriptionsButtonsUpgrades.GetDescriptionEngineUpgrade),
-            _upgradeButtonGearbox = new UpgradeButton(_buttonGearboxUpgrade, confirmationUpgrade, audioHandlerUI, garage.UpgradeParkingLot.GearboxUpgrade, segmentIconPrefab, spawner, _descriptionsButtonsUpgrades.GetNameGearboxUpgrade, _descriptionsButtonsUpgrades.GetDescriptionGearboxUpgrade),
-            _upgradeButtonWheels = new UpgradeButton(_buttonWheelsUpgrade, confirmationUpgrade, audioHandlerUI, garage.UpgradeParkingLot.WheelUpgrade, segmentIconPrefab, spawner, _descriptionsButtonsUpgrades.GetNameWheelUpgrade, _descriptionsButtonsUpgrades.GetDescriptionWheelUpgrade),
-            _upgradeButtonGun = new UpgradeButton(_buttonGunUpgrade, confirmationUpgrade, audioHandlerUI, garage.UpgradeParkingLot.GunUpgrade, segmentIconPrefab, spawner, _descriptionsButtonsUpgrades.GetNameGunUpgrade, _descriptionsButtonsUpgrades.GetDescriptionGunUpgrade),
-            _upgradeButtonCorpus = new UpgradeButton(_buttonCorpusUpgrade, confirmationUpgrade, audioHandlerUI, garage.UpgradeParkingLot.CorpusUpgrade, segmentIconPrefab, spawner, _descriptionsButtonsUpgrades.GetNameCorpusUpgrade, _descriptionsButtonsUpgrades.GetDescriptionCorpusUpgrade),
-            _upgradeButtonBooster = new UpgradeButton(_buttonBoosterUpgrade, confirmationUpgrade, audioHandlerUI, garage.UpgradeParkingLot.BoosterUpgrade, segmentIconPrefab, spawner, _descriptionsButtonsUpgrades.GetNameBoosterUpgrade, _descriptionsButtonsUpgrades.GetDescriptionBoosterUpgrade),
-            _upgradeButtonFueltank = new UpgradeButton(_buttonFueltankUpgrade, confirmationUpgrade, audioHandlerUI, garage.UpgradeParkingLot.FueltankUpgrade, segmentIconPrefab, spawner, _descriptionsButtonsUpgrades.GetNameTankUpgrade, _descriptionsButtonsUpgrades.GetDescriptionTankUpgrade)
+            _upgradeButtonEngine = new UpgradeButton(_buttonEngineUpgrade, confirmationUpgrade, audioHandlerUI, garage.UpgradeParkingLot.EngineUpgrade, segmentPool, _descriptionsButtonsUpgrades.GetNameEngineUpgrade, _descriptionsButtonsUpgrades.GetDescriptionEngineUpgrade),
+            _upgradeButtonGearbox = new UpgradeButton(_buttonGearboxUpgrade, confirmationUpgrade, audioHandlerUI, garage.UpgradeParkingLot.GearboxUpgrade, segmentPool, _descriptionsButtonsUpgrades.GetNameGearboxUpgrade, _descriptionsButtonsUpgrades.GetDescriptionGearboxUpgrade),
+            _upgradeButtonWheels = new UpgradeButton(_buttonWheelsUpgrade, confirmationUpgrade, audioHandlerUI, garage.UpgradeParkingLot.WheelUpgrade, segmentPool, _descriptionsButtonsUpgrades.GetNameWheelUpgrade, _descriptionsButtonsUpgrades.GetDescriptionWheelUpgrade),
+            _upgradeButtonGun = new UpgradeButton(_buttonGunUpgrade, confirmationUpgrade, audioHandlerUI, garage.UpgradeParkingLot.GunUpgrade, segmentPool, _descriptionsButtonsUpgrades.GetNameGunUpgrade, _descriptionsButtonsUpgrades.GetDescriptionGunUpgrade),
+            _upgradeButtonCorpus = new UpgradeButton(_buttonCorpusUpgrade, confirmationUpgrade, audioHandlerUI, garage.UpgradeParkingLot.CorpusUpgrade, segmentPool, _descriptionsButtonsUpgrades.GetNameCorpusUpgrade, _descriptionsButtonsUpgrades.GetDescriptionCorpusUpgrade),
+            _upgradeButtonBooster = new UpgradeButton(_buttonBoosterUpgrade, confirmationUpgrade, audioHandlerUI, garage.UpgradeParkingLot.BoosterUpgrade, segmentPool, _descriptionsButtonsUpgrades.GetNameBoosterUpgrade, _descriptionsButtonsUpgrades.GetDescriptionBoosterUpgrade),
+            _upgradeButtonFueltank = new UpgradeButton(_buttonFueltankUpgrade, confirmationUpgrade, audioHandlerUI, garage.UpgradeParkingLot.FueltankUpgrade, segmentPool, _descriptionsButtonsUpgrades.GetNameTankUpgrade, _descriptionsButtonsUpgrades.GetDescriptionTankUpgrade)
         };
     }
     private IReadOnlyList<CanvasGroup> InitCanvasGroupForAnimation()

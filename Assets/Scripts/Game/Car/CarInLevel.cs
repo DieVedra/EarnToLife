@@ -66,8 +66,6 @@ public class CarInLevel : Car
     [ShowNativeProperty] public bool ControlActive => _controlActive;
 
     private readonly float _defaultNormalImpulse = 1000f;
-    private float _normalImpulse = 0f;
-    private ContactPoint2D[] _points;
     private DestructionCar _destructionCar;
     private CarFSM _carFsm;
     private Engine _engine;
@@ -219,15 +217,12 @@ public class CarInLevel : Car
                 }
                 else
                 {
-                    _points = collision.contacts;
-                    for (int i = 0; i < _points.Length; i++)
+                    float normalImpulse = 0f;
+                    for (int i = 0; i < collision.contactCount; i++)
                     {
-                        if (_normalImpulse < _points[i].normalImpulse)
-                        {
-                            _normalImpulse = _points[i].normalImpulse;
-                        }
+                        normalImpulse = Mathf.Max(normalImpulse, collision.GetContact(i).normalImpulse);
                     }
-                    hitable.TryBreakOnImpact(_normalImpulse);
+                    hitable.TryBreakOnImpact(normalImpulse);
                 }
             }
         }

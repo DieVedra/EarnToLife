@@ -1,9 +1,9 @@
 ﻿using System.Collections.Generic;
-using R3;
 using UnityEngine;
 
 public class BlastWave
 {
+    private const float _maxDirectionMagnitude = 1f;
     private readonly float _pointReference = 0f;
     private readonly float _force;
     private readonly float _radiusShockWave;
@@ -14,11 +14,9 @@ public class BlastWave
     private readonly ContactFilter2D _contactFilter;
     
     private readonly List<Collider2D> _hitCollidersAfterSphereCast = new List<Collider2D>();
-
-    private float _forceShockWaveInRadius;
-    private FrameByFrameDivider _frameByFrameDivider;
-    private List<DebrisFragment> _debrisFragments;
-    private List<Vector2> _debrisForces;
+    private readonly HashSet<IExplosive> _affectedObjects = new HashSet<IExplosive>();
+    private readonly HashSet<DebrisFragment> _debrisFragments = new HashSet<DebrisFragment>();
+    private readonly FrameByFrameDivider _frameByFrameDivider;
 
     public BlastWave(DebrisPool debrisPool, Transform transformPointReference, AnimationCurve extinctionBlastWaveCurve, LayerMask blastWaveMask,
         float radiusShockWave, float radiusBurnWave, float force)
@@ -37,67 +35,71 @@ public class BlastWave
     public void Dispose()
     {
         _frameByFrameDivider.Dispose();
+        _hitCollidersAfterSphereCast.Clear();
+        _affectedObjects.Clear();
+        _debrisFragments.Clear();
     }
     public void InteractWithBlastWave()
     {
         if (TryCastSphere())
         {
+            Vector2 origin = _transformPointReference.position;
             _frameByFrameDivider.FrameByFrameSeparatedOperation(false,
-                () =>
-                {
-                    _debrisFragments = new List<DebrisFragment>(_hitCollidersAfterSphereCast.Count);
-                    _debrisForces = new List<Vector2>(_hitCollidersAfterSphereCast.Count);
-                    Sorting();
-                },
-                () =>
-                {
-                    CalculateForces();
-                    AddForces();
-                });
+                () => CollectTargets(origin),
+                () => ApplyForces(origin));
         }
     }
 
-    private void Sorting()
+    private void CollectTargets(Vector2 origin)
     {
-        for (int i = 0; i < _hitCollidersAfterSphereCast.Count; i++)
+        foreach (Collider2D collider in _hitCollidersAfterSphereCast)
         {
-            if (_hitCollidersAfterSphereCast[i].TryGetComponent(out DebrisFragment debrisFragment))
+            if (collider == null || collider.isActiveAndEnabled == false)
+            {
+                continue;
+            }
+
+            if (collider.TryGetComponent(out DebrisFragment debrisFragment))
             {
                 _debrisFragments.Add(debrisFragment);
-
+                continue;
             }
-            else if (_hitCollidersAfterSphereCast[i].transform.parent.TryGetComponent(out IExplosive explosive))
+
+            Transform parent = collider.transform.parent;
+            if (parent != null && parent.TryGetComponent(out IExplosive explosive) && _affectedObjects.Add(explosive))
             {
-                if (explosive.TryBreakOnExplosion(
-                    CalculateDirectionBlastWave(explosive.Position, _transformPointReference.position),
-                    CalculateForceShockWaveInRadius(explosive.Position)) == true)
+                Vector2 offset = explosive.Position - origin;
+                if (explosive.TryBreakOnExplosion(Vector2.ClampMagnitude(offset, _maxDirectionMagnitude), CalculateForceShockWaveInRadius(offset.magnitude)))
                 {
-                    _debrisFragments.AddRange(explosive.DebrisFragments);
+                    _debrisFragments.UnionWith(explosive.DebrisFragments);
                 }
             }
         }
+
+        _hitCollidersAfterSphereCast.Clear();
+        _affectedObjects.Clear();
     }
 
-    private void AddForces()
+    private void ApplyForces(Vector2 origin)
     {
-        for (int i = 0; i < _debrisFragments.Count; i++)
+        foreach (DebrisFragment debrisFragment in _debrisFragments)
         {
-            _debrisFragments[i].TryAddForce(_debrisForces[i]);
-            TryAddEffectToDebrisPiece(_debrisFragments[i]);
+            if (debrisFragment == null || debrisFragment.isActiveAndEnabled == false)
+            {
+                continue;
+            }
+
+            Vector2 offset = (Vector2)debrisFragment.FragmentTransform.position - origin;
+            float distance = offset.magnitude;
+            debrisFragment.TryAddForce(Vector2.ClampMagnitude(offset, _maxDirectionMagnitude) * CalculateForceShockWaveInRadius(distance));
+            TryAddEffectToDebrisPiece(debrisFragment, distance);
         }
-    }
-    private void CalculateForces()
-    {
-        for (int i = 0; i < _debrisFragments.Count; i++)
-        {
-            _debrisForces.Add(CalculateDirectionBlastWave(_debrisFragments[i].FragmentTransform.position, _transformPointReference.position)
-                              * CalculateForceShockWaveInRadius(_debrisFragments[i].FragmentTransform.position));
-        }
+
+        _debrisFragments.Clear();
     }
     
-    private void TryAddEffectToDebrisPiece(DebrisFragment debrisFragment)
+    private void TryAddEffectToDebrisPiece(DebrisFragment debrisFragment, float distance)
     {
-        float distance = CalculateDistance(debrisFragment.FragmentTransform.position);
         if (distance <= _radiusBurnWave)
         {
             _debrisPoolEffects.GetDebrisBarrelEffect().PlayEffectTo(debrisFragment, CalculateIntensity(distance), true);
@@ -118,25 +120,16 @@ public class BlastWave
             return false;
         }
     }
-    private float CalculateForceShockWaveInRadius(Vector2 positionHit)
+    private float CalculateForceShockWaveInRadius(float distance)
     {
-        float distance = CalculateDistance(positionHit);
         float valueForCurve = Mathf.InverseLerp(_radiusShockWave, _pointReference, distance);
         float forceMultiplier = _extinctionBlastWaveCurve.Evaluate(valueForCurve);
         float forceShockWave = _force * forceMultiplier;
         return forceShockWave;
     }
 
-    private float CalculateDistance(Vector2 positionHit)
-    {
-        return Vector2.Distance(_transformPointReference.position, positionHit);
-    }
     private float CalculateIntensity(float distance)
     {
         return Mathf.InverseLerp(_radiusShockWave, _pointReference, distance);
-    }
-    private Vector2 CalculateDirectionBlastWave(Vector2 hitPoint, Vector2 referencePoint)
-    {
-        return hitPoint - referencePoint;
     }
 }

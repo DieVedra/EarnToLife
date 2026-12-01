@@ -1,34 +1,27 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using NaughtyAttributes;
 
 public class ParkingLot : MonoBehaviour
 {
     [SerializeField, Expandable] private ParkingLotConfiguration _parkingLotConfiguration;
-    private Transform _transform;
+    private readonly CarConfigurationProvider _carConfigurationProvider = new CarConfigurationProvider();
     private CarInGarage _carInGarage;
-    private Spawner _spawner;
-    private CarConfigurationProvider _carConfigurationProvider;
-    private CarConfigurationInParkingLot _carConfigurationInParkingLot;
     private bool _isBlocked;
-    
+
     public ParkingLotConfiguration ParkingLotConfiguration => _parkingLotConfiguration;
-    [ShowNativeProperty] public bool IsBlocked =>_isBlocked;
-    public void Construct(Spawner spawner, ParkingLotConfiguration parkingLotConfiguration,
+    [ShowNativeProperty] public bool IsBlocked => _isBlocked;
+
+    public void Construct(ParkingLotConfiguration parkingLotConfiguration,
         CarConfigurationInParkingLot carConfigurationInParkingLot, bool block)
     {
-        _transform = transform;
-        _spawner = spawner;
-        _carConfigurationProvider = new CarConfigurationProvider();
         _parkingLotConfiguration = parkingLotConfiguration;
-        _carConfigurationInParkingLot = carConfigurationInParkingLot;
-        ParkingLotConfiguration.Construct(_carConfigurationInParkingLot);
+        _parkingLotConfiguration.Construct(carConfigurationInParkingLot);
         _isBlocked = block;
     }
-    public void SetCar(CarInGarage carPrefab)
+
+    public void SetCar(CarInGarage car)
     {
-        _carInGarage = _spawner.Spawn(carPrefab, _transform, _transform);
+        _carInGarage = car;
         SetCarConfiguration();
     }
 
@@ -36,14 +29,7 @@ public class ParkingLot : MonoBehaviour
     {
         _carInGarage.Cunstruct(_carConfigurationProvider.GetCarConfiguration(_parkingLotConfiguration));
     }
-    public void RemoveCar()
-    {
-        if (_carInGarage != null)
-        {
-            _spawner.KillObject(_carInGarage.gameObject);
-            _carInGarage = null;
-        }
-    }
+
     [Button("ResetLotConfigurations")]
     private void ResetLotConfigurations()
     {

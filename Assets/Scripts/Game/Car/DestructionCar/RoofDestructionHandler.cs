@@ -269,7 +269,6 @@ public class RoofDestructionHandler : DestructionHandler, IDispose
             if (base.CheckCollisionAndMinSpeed(collision) == true)
             {
                 SetImpulseNormalAndHitPosition(collision);
-                PlaySoundHardHit();
                 result = true;
             }
             else

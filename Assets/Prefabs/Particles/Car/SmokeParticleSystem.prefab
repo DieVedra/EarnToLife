@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 808516697859362393}
   - component: {fileID: 4906251439872033183}
   m_Layer: 9
-  m_Name: SmokeParticle System
+  m_Name: SmokeParticleSystem
   m_TagString: Untagged
   m_Icon: {fileID: 7866945982896999795, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
