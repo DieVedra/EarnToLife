@@ -16,9 +16,6 @@ public class Zombie : MonoBehaviour, IHitable, IExplosive, IShotable, ICutable
     [SerializeField] private ZombieDirection _direction;
     [SerializeField, Range(0f,1f)] private float _speed = 0.4f;
     [SerializeField] private float _forceTearingUp;
-    [SerializeField, Range(0f,1f)] private float _radiusSphereCast;
-    [SerializeField, Range(-1f,1f)] private float _offsetXSphereCast;
-    [SerializeField, Range(-1f,1f)] private float _offsetYSphereCast;
     [SerializeField] private LayerMask _contactMask;
     [SerializeField, Range(1f,5.5f)] private float _zombieTalkSoundPeriod;
 
@@ -103,15 +100,18 @@ public class Zombie : MonoBehaviour, IHitable, IExplosive, IShotable, ICutable
             debrisFragment.Init(_zombieAudioHandler.PlayHit, _zombieDebrisLayer, _layerCar);
             _debrisFragments.Add(debrisFragment);
         }
-        _zombieMove = new ZombieMove(transform, _rigidbody2D, _gamePause, _contactMask,
-                    new Vector2(_offsetXSphereCast, _offsetYSphereCast), (float)_direction, _speed, _radiusSphereCast);
+        _zombieMove = new ZombieMove(_collider2D, _rigidbody2D, _gamePause, _contactMask, _direction, _speed);
     }
 
     protected void OnEnable()
     {
         _animation.Play();
         _bloodFall.Play();
-        _zombieMove.Init();
+        if (!IsBroken)
+        {
+            _zombieMove.Init();
+        }
+
         _cancellationTokenSource = new CancellationTokenSource();
         _zombieAudioHandler.StartCyclePlaySound(_zombieAudioHandler.PlayTalk, _zombieTalkSoundPeriod);
     }
@@ -243,8 +243,6 @@ public class Zombie : MonoBehaviour, IHitable, IExplosive, IShotable, ICutable
         IsBroken = true;
         _killsSignal.OnKill?.Invoke();
         ZombieBroken();
-        // _bloodFall.Stop();
-        _rigidbody2D.simulated = false;
         _collider2D.enabled = false;
         _ikManager.enabled = false;
         _animation.enabled = false;
@@ -276,15 +274,6 @@ public class Zombie : MonoBehaviour, IHitable, IExplosive, IShotable, ICutable
         }
     }
     
-    private void OnDrawGizmos()
-    {
-        if (Application.isPlaying == false)
-        {
-            Gizmos.color = Color.red;
-            Gizmos.DrawWireSphere(transform.PositionVector2() + new Vector2(_offsetXSphereCast, _offsetYSphereCast), _radiusSphereCast);
-        }
-    }
-
     private void OnGameOverSignal()
     {
         if (gameObject.activeInHierarchy == true)

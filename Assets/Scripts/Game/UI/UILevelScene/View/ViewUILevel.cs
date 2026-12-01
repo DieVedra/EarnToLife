@@ -12,7 +12,7 @@ public class ViewUILevel : MonoBehaviour
     [SerializeField] private PanelPause _panelPause;
     [SerializeField] private PanelScore _panelScore;
     [SerializeField] private DevicePanel _devicePanel;
-    [SerializeField] private Image _frameBackground;
+    [SerializeField] private RawImage _frameBackground;
     [SerializeField, HorizontalLine(color:EColor.White)] private Slider _levelProgress;
     [SerializeField] private Slider _levelLastProgress;
     [SerializeField, HorizontalLine(color:EColor.White)] private Button _buttonPause;
@@ -28,7 +28,7 @@ public class ViewUILevel : MonoBehaviour
     public PanelPause PanelPause => _panelPause;
     public PanelScore PanelScore => _panelScore;
     public DevicePanel DevicePanel => _devicePanel;
-    public Image FrameBackground => _frameBackground;
+    public RawImage FrameBackground => _frameBackground;
     public Slider LevelProgress => _levelProgress;
     public Slider LevelLastProgress => _levelLastProgress;
     public Button ButtonPause => _buttonPause;

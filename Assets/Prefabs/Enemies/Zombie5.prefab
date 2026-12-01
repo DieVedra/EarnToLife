@@ -455,9 +455,6 @@ MonoBehaviour:
   _direction: -1
   _speed: 0.4
   _forceTearingUp: 210
-  _radiusSphereCast: 0.157
-  _offsetXSphereCast: 0.002
-  _offsetYSphereCast: 0.164
   _contactMask:
     serializedVersion: 2
     m_Bits: 13041664

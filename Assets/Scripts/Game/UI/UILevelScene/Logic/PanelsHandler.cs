@@ -11,7 +11,6 @@ using UnityEngine.EventSystems;
 
 public class PanelsHandler
 {
-    private readonly string _blurAmountName = "_BlurAmount";
     private ValuesPanelHandler _valuesPanelHandler;
     private Button _buttonPause;
     private SceneSwitch _sceneSwitch;
@@ -21,7 +20,7 @@ public class PanelsHandler
     private PausePanelButtonsHandler _pausePanelButtonsHandler;
     private ResultsLevelProvider _resultsLevelProvider;
     private ButtonsControl _buttonsControl;
-    private Image _frameBackground;
+    private readonly PanelBackgroundHandler _background;
     private GamePause _gamePause;
     private ResultsLevelHandler _resultsLevelHandler;
     private AudioSettingSwitch _audioSettingSwitch;
@@ -42,7 +41,7 @@ public class PanelsHandler
         _pausePanelButtonsHandler = pausePanelButtonsHandler;
         _buttonsControl = buttonsControl;
         _viewUILevel = viewUILevel;
-        _frameBackground = viewUILevel.FrameBackground;
+        _background = new PanelBackgroundHandler(viewUILevel.FrameBackground, _valuesPanelHandler);
         _gamePause = gamePause;
         _resultsLevelProvider = resultsLevel;
         _resultsLevelHandler = resultsLevelUI;
@@ -55,11 +54,11 @@ public class PanelsHandler
     }
     private void Dispose()
     {
+        _background.Dispose();
         _cancellationTokenSource.Cancel();
     }
     private async UniTask StartInit()
     {
-        FrameBackgroundDisable();
         _viewUILevel.gameObject.SetActive(true);
         _buttonsControl?.Activate();
         _buttonPause.onClick.AddListener(ActivatePausePanel);
@@ -69,7 +68,6 @@ public class PanelsHandler
     private async void ActivatePausePanel()
     {
         _audioClickAudioHandler.PlayClick();
-        FrameBackgroundEnable();
         _panelPause.RectTransform.localPosition = _valuesPanelHandler.StartPositionPanel;
         _panelPause.gameObject.SetActive(true);
         SubscribePausePanelButtons();
@@ -78,24 +76,20 @@ public class PanelsHandler
         await WhenAll(_panelPause.RectTransform.DOAnchorPos(
                 _valuesPanelHandler.EndPositionPanel,
                 _valuesPanelHandler.MovePanelDuration).SetEase(Ease.InOutQuint).SetUpdate(true).WithCancellation(_cancellationTokenSource.Token),
-            CreateScreenShot(),
-            _frameBackground.DOColor(_valuesPanelHandler.DarkenedFrameBackgroundColor, _valuesPanelHandler.FrameBackgroundDurationFade).SetUpdate(true).WithCancellation(_cancellationTokenSource.Token),
-            DOTween.To(() => 0f, x => _frameBackground.material.SetFloat(_blurAmountName, x), 0.5f, _valuesPanelHandler.FrameBackgroundDurationFade).SetUpdate(true).WithCancellation(_cancellationTokenSource.Token)
+            _background.Show(_cancellationTokenSource.Token)
         );
     }
     private async void DeactivatePausePanel()
     {
         _audioClickAudioHandler.PlayClick();
         ButtonsPausePanelUnsubscribe();
-        _frameBackground.raycastTarget = false;
+        _panelPause.RectTransform.DOKill();
         await WhenAll(_panelPause.RectTransform.DOAnchorPos(
                 _valuesPanelHandler.StartPositionPanel,
                 _valuesPanelHandler.MovePanelDuration).SetEase(Ease.InOutQuint).SetUpdate(true).WithCancellation(_cancellationTokenSource.Token),
-            _frameBackground.DOColor(_valuesPanelHandler.ClearFrameBackgroundColor, _valuesPanelHandler.FrameBackgroundDurationFade).SetUpdate(true).WithCancellation(_cancellationTokenSource.Token),
-            DOTween.To(() => 0.5f, x => _frameBackground.material.SetFloat(_blurAmountName, x), 0f, _valuesPanelHandler.FrameBackgroundDurationFade).SetUpdate(true).WithCancellation(_cancellationTokenSource.Token));
+            _background.Hide(_cancellationTokenSource.Token));
         
         _gamePause.AbortPause();
-        _frameBackground.gameObject.SetActive(false);
         _panelPause.gameObject.SetActive(false);
         _buttonPause.onClick.AddListener(ActivatePausePanel);
     }
@@ -121,7 +115,6 @@ public class PanelsHandler
     }
     private async void ActivateScorePanel(ResultsLevel results, ResultsLevel lastResults)
     {
-        FrameBackgroundEnable();
         _panelScore.RectTransform.localPosition = _valuesPanelHandler.StartPositionPanel;
         _panelScore.ButtonGarage.onClick.AddListener(DeactivateScorePanelAndLoadGarage);
         _panelScore.gameObject.SetActive(true);
@@ -131,9 +124,7 @@ public class PanelsHandler
             _panelScore.RectTransform.DOAnchorPos(
                 _valuesPanelHandler.EndPositionPanel,
                 _valuesPanelHandler.MovePanelDuration).SetEase(Ease.InOutQuint).WithCancellation(_cancellationTokenSource.Token),
-            CreateScreenShot(),
-            _frameBackground.DOColor(_valuesPanelHandler.DarkenedFrameBackgroundColor, _valuesPanelHandler.FrameBackgroundDurationFade).SetUpdate(true).WithCancellation(_cancellationTokenSource.Token),
-            DOTween.To(() => 0f, x => _frameBackground.material.SetFloat("_BlurAmount", x), 0.5f, _valuesPanelHandler.FrameBackgroundDurationFade).SetUpdate(true).WithCancellation(_cancellationTokenSource.Token));
+            _background.Show(_cancellationTokenSource.Token));
     }
 
     private async void DeactivateScorePanelAndLoadGarage()
@@ -149,20 +140,6 @@ public class PanelsHandler
     {
         UniTask whenAll = UniTask.WhenAll(tasks);
         return whenAll;
-    }
-
-    private void FrameBackgroundEnable()
-    {
-        _frameBackground.gameObject.SetActive(true);
-        _frameBackground.color = Color.clear;
-        _frameBackground.raycastTarget = true;
-    }
-
-    private void FrameBackgroundDisable()
-    {
-        _frameBackground.gameObject.SetActive(false);
-        _frameBackground.color = Color.clear;
-        _frameBackground.raycastTarget = false;
     }
 
     private void EndLoadNextScene()
@@ -192,13 +169,5 @@ public class PanelsHandler
     private void ButtonsPausePanelUnsubscribe()
     {
         _pausePanelButtonsHandler.Unsubscribe();
-    }
-    private async UniTask CreateScreenShot()
-    {
-        await UniTask.WaitForEndOfFrame(_frameBackground);
-        Texture2D texture2d = ScreenCapture.CaptureScreenshotAsTexture();
-        _frameBackground.sprite = Sprite.Create(texture2d,
-            new Rect(0f, 0f, texture2d.width, texture2d.height),
-            new Vector2(0.5f, 0.5f));
     }
 }

@@ -1,90 +1,71 @@
-﻿using System.Collections.Generic;
-using System.Threading;
-using Cysharp.Threading.Tasks;
+using System;
+using System.Collections.Generic;
 using R3;
-using R3.Triggers;
 using UnityEngine;
 
 public class ZombieMove
 {
-    private readonly float _dotValue = -0.03f;
-    private readonly float _distance = 0.05f;
-    private readonly float _radiusSphere;
-    private readonly Vector2 _offsetSphere;
-    private readonly float _directionMultiplier;
-    private readonly Vector2 _direction = new Vector2(1f,1f);
-    private readonly Transform _transform;
+    private const float _minGroundNormalY = 0.5f; // 60 degrees from horizontal.
+
+    private readonly CapsuleCollider2D _capsule;
     private readonly Rigidbody2D _rigidbody2D;
     private readonly GamePause _gamePause;
-    private readonly ReactiveProperty<bool> _isBrokenReactiveProperty;
-    private readonly float _speed;
-    private CompositeDisposable _compositeDisposableFixedUpdate;
-    private float _dotNormal;
-    private bool _updateKey;
-    private List<RaycastHit2D> _hits = new List<RaycastHit2D>();
-    private ContactFilter2D _contactFilter;
-    private Vector2 _normal => _hits[0].normal;
-    public ZombieMove(Transform transform, Rigidbody2D rigidbody2D, GamePause gamePause,
-        LayerMask contactMask, Vector2 offsetSphere, float direction, float speed, float radiusSphere)
+    private readonly ContactFilter2D _contactFilter;
+    private readonly List<ContactPoint2D> _contacts = new List<ContactPoint2D>();
+    private readonly float _signedSpeed;
+    private IDisposable _fixedUpdateSubscription;
+
+    public ZombieMove(CapsuleCollider2D capsule, Rigidbody2D rigidbody2D, GamePause gamePause,
+        LayerMask contactMask, ZombieDirection direction, float speed)
     {
-        _transform = transform;
+        _capsule = capsule;
         _rigidbody2D = rigidbody2D;
         _gamePause = gamePause;
-        _directionMultiplier = direction;
-        _speed = speed;
-        _radiusSphere = radiusSphere;
-        _offsetSphere = offsetSphere;
-        _contactFilter.useTriggers = false;
-        _contactFilter.useLayerMask = true;
-        _contactFilter.layerMask = contactMask.value;
-    }
-    public void Init()
-    {
-        _rigidbody2D.simulated = true;
-        SubscribeFixedUpdate();
-    }
-    public void Dispose()
-    {
-        _compositeDisposableFixedUpdate.Clear();
-        _rigidbody2D.simulated = false;
-    }
-    private void SubscribeFixedUpdate()
-    {
-        _compositeDisposableFixedUpdate = new CompositeDisposable();
-        Observable.EveryUpdate(UnityFrameProvider.FixedUpdate).Where(p=> _gamePause.IsPause == false).Subscribe(_ =>
-        {
-            FixedUpdate();
-        }).AddTo(_compositeDisposableFixedUpdate);
+        _contactFilter = new ContactFilter2D { useLayerMask = true, layerMask = contactMask, useTriggers = false };
+        _signedSpeed = (float)direction * speed;
     }
 
-    private void FixedUpdate()
+    public void Init()
     {
-        if (Physics2D.CircleCast(_transform.PositionVector2() + _offsetSphere, _radiusSphere,
-            _direction, _contactFilter, _hits, _distance) > 0)
+        _rigidbody2D.bodyType = RigidbodyType2D.Dynamic;
+        _rigidbody2D.simulated = true;
+        _fixedUpdateSubscription ??= Observable.EveryUpdate(UnityFrameProvider.FixedUpdate).Subscribe(_ => Move());
+    }
+
+    public void Dispose()
+    {
+        _fixedUpdateSubscription?.Dispose();
+        _fixedUpdateSubscription = null;
+        _rigidbody2D.simulated = false;
+    }
+
+    private void Move()
+    {
+        if (_gamePause.IsPause || !TryGetGroundNormal(out Vector2 normal))
         {
-            _dotNormal = Vector2.Dot(_normal, Vector2.right);
-            if (_dotNormal < _dotValue)
+            return;
+        }
+
+        Vector2 tangent = new Vector2(normal.y, -normal.x);
+        float speedChange = _signedSpeed - Vector2.Dot(_rigidbody2D.linearVelocity, tangent);
+        _rigidbody2D.linearVelocity += tangent * speedChange;
+
+        // Balance gravity while supported so the walking speed is the same uphill and downhill.
+        _rigidbody2D.AddForce(-Physics2D.gravity * (_rigidbody2D.gravityScale * _rigidbody2D.mass));
+    }
+
+    private bool TryGetGroundNormal(out Vector2 groundNormal)
+    {
+        groundNormal = Vector2.zero;
+        _capsule.GetContacts(_contactFilter, _contacts);
+        foreach (ContactPoint2D contact in _contacts)
+        {
+            if (contact.normal.y > groundNormal.y)
             {
-                _rigidbody2D.isKinematic = false;
-                Move(_directionMultiplier * _speed * Time.deltaTime * Vector2.right);
-            }
-            else
-            {
-                _rigidbody2D.isKinematic = true;
-                Move(_speed * Time.deltaTime  * _directionMultiplier * DirectionAlongNormal());
+                groundNormal = contact.normal;
             }
         }
-        else
-        {
-            _rigidbody2D.isKinematic = false;
-        }
-    }
-    private Vector2 DirectionAlongNormal()
-    {
-        return Vector3.Cross(_normal, _transform.forward);
-    }
-    private void Move(Vector2 offset)
-    {
-        _rigidbody2D.MovePosition(_rigidbody2D.position + offset);
+
+        return groundNormal.y >= _minGroundNormalY;
     }
 }
