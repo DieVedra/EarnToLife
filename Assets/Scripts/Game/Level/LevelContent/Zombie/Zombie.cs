@@ -41,7 +41,7 @@ public class Zombie : MonoBehaviour, IHitable, IExplosive, IShotable, ICutable
     private int _layerCar;
     
     private Transform _transform;
-    private ZombiePool _zombiePool;
+    private ILevel _level;
     private GamePause _gamePause;
     private CompositeDisposable _compositeDisposable = new CompositeDisposable();
     private CancellationTokenSource _cancellationTokenSource;
@@ -59,6 +59,8 @@ public class Zombie : MonoBehaviour, IHitable, IExplosive, IShotable, ICutable
     protected AudioClipProvider AudioClipProvider;
     protected event Action OnBroken;
     
+    private ZombiePool ZombiePool => _level.LevelPool.ZombiePool;
+
     public Vector2 Position  => _transform.position;
     public IReadOnlyList<DebrisFragment> DebrisFragments => GetAndActivateDebrisFragments();
 
@@ -69,7 +71,7 @@ public class Zombie : MonoBehaviour, IHitable, IExplosive, IShotable, ICutable
     private void Construct(GamePause gamePause, AudioClipProvider audioClipProvider, LayersProvider layersProvider,
         KillsSignal killsSignal, GameOverSignal gameOverSignal, IGlobalAudio globalAudio,  ILevel level)
     {
-        _zombiePool = level.LevelPool.ZombiePool;
+        _level = level;
         TargetTransform = _bodyRigidbody2D.transform;
         _gamePause = gamePause;
         _killsSignal = killsSignal;
@@ -105,12 +107,14 @@ public class Zombie : MonoBehaviour, IHitable, IExplosive, IShotable, ICutable
 
     protected void OnEnable()
     {
+        if (IsBroken)
+        {
+            return;
+        }
+
         _animation.Play();
         _bloodFall.Play();
-        if (!IsBroken)
-        {
-            _zombieMove.Init();
-        }
+        _zombieMove.Init();
 
         _cancellationTokenSource = new CancellationTokenSource();
         _zombieAudioHandler.StartCyclePlaySound(_zombieAudioHandler.PlayTalk, _zombieTalkSoundPeriod);
@@ -130,15 +134,15 @@ public class Zombie : MonoBehaviour, IHitable, IExplosive, IShotable, ICutable
             if (UnityEngine.Random.Range(0, 2) == 1)
             {
                 _headRigidbody2D.AddForce(force);
-                _zombiePool.PlayBloodHitEffect(_headRigidbody2D.position);
-                _zombiePool.PlayBloodEffect(_headRigidbody2D.transform);
+                ZombiePool.PlayBloodHitEffect(_headRigidbody2D.position);
+                ZombiePool.PlayBloodEffect(_headRigidbody2D.transform);
 
                 _headHingeJoint2D.enabled = false;
             }
             else
             {
                 _bodyRigidbody2D.AddForce(force);
-                _zombiePool.PlayBloodHitEffect(_bodyRigidbody2D.position);
+                ZombiePool.PlayBloodHitEffect(_bodyRigidbody2D.position);
             }
         }
     }
@@ -202,7 +206,7 @@ public class Zombie : MonoBehaviour, IHitable, IExplosive, IShotable, ICutable
         {
             EnableRagdoll();
             TearingUpZombie();
-            _zombiePool.PlayBloodHitEffect(cutPos);
+            ZombiePool.PlayBloodHitEffect(cutPos);
             AddBlood();
             _zombieAudioHandler.PlayDeath();
 
@@ -226,7 +230,7 @@ public class Zombie : MonoBehaviour, IHitable, IExplosive, IShotable, ICutable
     {
         for (int i = 0; i < _bloodPoints.Length; i++)
         {
-            _zombiePool.PlayBloodEffect(_bloodPoints[i]);
+            ZombiePool.PlayBloodEffect(_bloodPoints[i]);
         }
     }
 

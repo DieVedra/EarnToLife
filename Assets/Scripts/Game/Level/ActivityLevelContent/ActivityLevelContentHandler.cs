@@ -26,16 +26,19 @@ public class ActivityLevelContentHandler : MonoBehaviour
     private CompositeDisposable _compositeDisposable = new CompositeDisposable();
 
 
-    public void Init(DebrisKeeper debrisKeeper, float startPositionX)
+    public void Prepare(DebrisKeeper debrisKeeper)
     {
         _levelBlocksHandler = new LevelBlocksHandler(
             _levelBlocks,
             new LevelBlockContentGrouper(_addXRangeLevelDecorations, _addXRangeDestructibleObjects, _addXRangeZombies, _addYRangeForAll),
-            _cameraTransform,
-            startPositionX);
+            _cameraTransform);
         _debrisKeeper = debrisKeeper;
         _debrisKeeper.Init(_cameraTransform);
+    }
 
+    public void Activate(float startPositionX)
+    {
+        _levelBlocksHandler.ActivateInitialBlocks(startPositionX);
         Observable.EveryUpdate().Subscribe(x =>
         {
             _levelBlocksHandler.TrySwitchToNextBlock();
@@ -46,7 +49,7 @@ public class ActivityLevelContentHandler : MonoBehaviour
     private void OnDisable()
     {
         _compositeDisposable.Clear();
-        _levelBlocksHandler.DeactivateAllBlocks();
-        _debrisKeeper.Dispose();
+        _levelBlocksHandler?.DeactivateAllBlocks();
+        _debrisKeeper?.Dispose();
     }
 }

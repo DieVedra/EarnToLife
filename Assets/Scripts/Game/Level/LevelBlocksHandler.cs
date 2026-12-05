@@ -9,7 +9,7 @@ public class LevelBlocksHandler
     private bool HasNextBlock => _currentBlockActiveIndex < _levelBlocks.Length - 1;
 
     public LevelBlocksHandler(LevelBlock[] levelBlocks,
-        LevelBlockContentGrouper levelBlockContentGrouper, Transform cameraTransform, float startPositionX)
+        LevelBlockContentGrouper levelBlockContentGrouper, Transform cameraTransform)
     {
         _levelBlocks = levelBlocks;
         _cameraTransform = cameraTransform;
@@ -19,7 +19,10 @@ public class LevelBlocksHandler
         {
             levelBlock.Init(activityHandler, levelBlockContentGrouper);
         }
+    }
 
+    public void ActivateInitialBlocks(float startPositionX)
+    {
         if (_levelBlocks.Length == 0)
         {
             return;
@@ -64,7 +67,10 @@ public class LevelBlocksHandler
     {
         foreach (LevelBlock levelBlock in _levelBlocks)
         {
-            levelBlock.Deactivate();
+            if (levelBlock != null)
+            {
+                levelBlock.Deactivate();
+            }
         }
     }
 }

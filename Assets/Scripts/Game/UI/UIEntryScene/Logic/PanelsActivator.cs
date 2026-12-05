@@ -158,9 +158,10 @@ public class PanelsActivator
     private async UniTask EngineGame()
     {
         await DeactivateGaragePanel();
-        _sceneSwitch.StartLoadLastLevel();
-        _garage.Shutdown();
-        _sceneSwitch.EndLoadingSceneAsync();
+        if (!await _sceneSwitch.LoadLastLevel())
+        {
+            await ActivateGaragePanel();
+        }
     }
     private async void ActivateSettingsPanel()
     {

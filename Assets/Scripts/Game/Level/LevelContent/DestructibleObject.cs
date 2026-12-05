@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using R3;
 using Reflex.Attributes;
@@ -82,7 +82,10 @@ public class DestructibleObject : MonoBehaviour
     }
     protected void OnEnable()
     {
-        ObjectIsBroken = false;
+        if (WholeObjectTransform.gameObject.activeSelf)
+        {
+            ObjectIsBroken = false;
+        }
     }
     protected void OnDestroy()
     {

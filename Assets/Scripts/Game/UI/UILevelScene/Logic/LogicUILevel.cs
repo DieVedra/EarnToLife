@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using TMPro;
 using UnityEngine.UI;
 
 public class LogicUILevel
@@ -9,7 +8,6 @@ public class LogicUILevel
     private readonly DevicePanelHandler _devicePanelHandler;
     private readonly ResultsLevelHandler _resultsLevelHandler;
     private readonly LevelProgressHandler _levelProgressHandler;
-    private readonly NotificationsHandler _notificationsHandler;
     private readonly AudioSettingSwitch _audioSettingSwitch;
     private readonly SceneSwitch _sceneSwitch;
     private CarBoosterHandler _carBoosterHandler;
@@ -18,7 +16,7 @@ public class LogicUILevel
 
     public LogicUILevel(ViewUILevel viewUILevel, CarInLevel carInLevel, GamePause gamePause,
         ResultsLevelProvider resultsLevelProvider, PlayerDataHandler playerDataHandler, GlobalAudio globalAudio,
-        TextMeshProUGUI notificationPrefab, GameData gameData, GlobalUIHandler globalUIHandler)
+        GameData gameData, GlobalUIHandler globalUIHandler)
     {
         TryInitButtonsControl(viewUILevel, carInLevel, gameData.GetCarControlMethod());
         _sceneSwitch = new SceneSwitch(playerDataHandler, gameData, globalUIHandler);
@@ -30,7 +28,6 @@ public class LogicUILevel
         _panelsHandler = new PanelsHandler(viewUILevel, _sceneSwitch, _pausePanelButtonsHandler,
             _buttonsControl, gamePause, resultsLevelProvider, _resultsLevelHandler, _audioSettingSwitch, globalUIHandler,
             new AudioHandlerUI(globalAudio), viewUILevel.DisposeCommand);
-        _notificationsHandler = new NotificationsHandler(viewUILevel, resultsLevelProvider, notificationPrefab, viewUILevel.DisposeCommand);
         _levelProgressHandler = new LevelProgressHandler(viewUILevel, resultsLevelProvider.LevelProgressCounter, viewUILevel.DisposeCommand);
 
         TryInitGun(viewUILevel, carInLevel);

@@ -20,13 +20,63 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ca17d729aff7d0943851418d769a189e
+    m_Address: SegmentIconUpgradeButtonIconPrefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e78b35021e283584e9a4b78c332de1e4
+    m_Address: CarToGame1
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: eeec2c72a237bdf45969eb1ae0b46935
     m_Address: CarToGarage1
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: ca17d729aff7d0943851418d769a189e
-    m_Address: SegmentIconUpgradeButtonIconPrefab
+  - m_GUID: ffed4b31143f9a848adfe56273553546
+    m_Address: LevelCanvas
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: dbcec5583369e8e4ab51b33155dfa835
+    m_Address: EffectExplosion
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 067a3925a50f961498591aaed072b0f3
+    m_Address: FireParticleSystem
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b449385a1abb97d46ae423e578210284
+    m_Address: BloodHit
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0cccaeda8b6579f4a9407a2eaf0c2166
+    m_Address: BloodEffect
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0c784166e3c68aa44839f74c25bd582e
+    m_Address: SmokeEffect 1
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2e5d899f62a727b49a99e5b72a5428bf
+    m_Address: DebrisEffect
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8c9cfa26abfee488c85f1582747f6a02
+    m_Address: EntryScene
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 70446314a5000094bb823777c68f4fe7
+    m_Address: Part1
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

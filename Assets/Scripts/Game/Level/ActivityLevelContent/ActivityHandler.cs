@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class ActivityHandler
@@ -9,20 +9,28 @@ public class ActivityHandler
     {
         _cameraTransform = cameraTransform;
     }
+
     public void UpdateActivityFromList(IReadOnlyList<ActivityObject> activityObjects)
     {
+        if (_cameraTransform == null)
+        {
+            return;
+        }
+
+        Vector3 position = _cameraTransform.position;
         foreach (ActivityObject activityObject in activityObjects)
         {
-            if (activityObject.EndXRangeValue < _cameraTransform.position.x)
+            GameObject target = activityObject.GameObject;
+            if (target == null)
             {
-                activityObject.GameObject.SetActive(false);
+                continue;
             }
-            else if(activityObject.StartXRangeValue < _cameraTransform.position.x)
+
+            bool isInRange = position.x >= activityObject.StartXRangeValue && position.x <= activityObject.EndXRangeValue
+                && position.y >= activityObject.EndYRangeValue && position.y <= activityObject.StartYRangeValue;
+            if (target.activeSelf != isInRange)
             {
-                if (activityObject.StartYRangeValue > _cameraTransform.position.y && activityObject.EndYRangeValue < _cameraTransform.position.y)
-                {
-                    activityObject.GameObject.SetActive(true);
-                }
+                target.SetActive(isInRange);
             }
         }
     }

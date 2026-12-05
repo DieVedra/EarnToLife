@@ -1,3 +1,4 @@
+using System.Threading;
 using Cysharp.Threading.Tasks;
 using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
@@ -8,11 +9,12 @@ public class AssetLoader<T>
     private T _cashedObject;
     public T GetAsset => _cashedObject;
 
-    protected async UniTask<T> Load(string assetId)
+    public async UniTask<T> Load(string assetId, CancellationToken cancellationToken = default)
     {
+        cancellationToken.ThrowIfCancellationRequested();
         _handle = Addressables.LoadAssetAsync<T>(assetId);
-        await _handle;
-        _cashedObject = _handle.Result;
+        _cashedObject = await _handle.ToUniTask(cancellationToken: cancellationToken, cancelImmediately: true);
+        cancellationToken.ThrowIfCancellationRequested();
         return _cashedObject;
     }
 

@@ -10,13 +10,14 @@ using UnityEngine.ResourceManagement.AsyncOperations;
 using UnityEngine.ResourceManagement.ResourceLocations;
 using UnityEngine.UI;
 
-public class GaragePrefabsProvider
+public class GaragePrefabsAssetProvider
 {
     private const string _carAddressPrefix = "CarToGarage";
     private const string _segmentAddress = "SegmentIconUpgradeButtonIconPrefab";
     private const string _segmentPoolName = "Garage Segment Pool";
 
-    private readonly List<AsyncOperationHandle<GameObject>> _instances = new List<AsyncOperationHandle<GameObject>>();
+    private readonly List<PrefabInstaller<CarInGarage>> _carInstallers = new List<PrefabInstaller<CarInGarage>>();
+    private readonly List<PrefabInstaller<Image>> _segmentInstallers = new List<PrefabInstaller<Image>>();
     private GameObject _segmentPoolRoot;
 
     public GarageSegmentPool SegmentPool { get; private set; }
@@ -63,7 +64,7 @@ public class GaragePrefabsProvider
 
     public UniTask<CarInGarage> CreateCar(string address, Transform parkingLot, CancellationToken cancellationToken)
     {
-        return CreateInstance<CarInGarage>(address, parkingLot, cancellationToken);
+        return CreateInstance(_carInstallers, address, parkingLot, cancellationToken);
     }
 
     public async UniTask PreloadSegmentIcons(Transform parent, int count, CancellationToken cancellationToken)
@@ -75,7 +76,7 @@ public class GaragePrefabsProvider
         List<Image> segments = new List<Image>(count);
         for (int i = 0; i < count; i++)
         {
-            segments.Add(await CreateInstance<Image>(_segmentAddress, _segmentPoolRoot.transform, cancellationToken));
+            segments.Add(await CreateInstance(_segmentInstallers, _segmentAddress, _segmentPoolRoot.transform, cancellationToken));
         }
 
         SegmentPool = new GarageSegmentPool(segments, _segmentPoolRoot.transform);
@@ -85,15 +86,8 @@ public class GaragePrefabsProvider
     {
         SegmentPool?.Shutdown();
         SegmentPool = null;
-        for (int i = _instances.Count - 1; i >= 0; i--)
-        {
-            if (_instances[i].IsValid())
-            {
-                Addressables.ReleaseInstance(_instances[i]);
-            }
-        }
-
-        _instances.Clear();
+        UnloadInstances(_segmentInstallers);
+        UnloadInstances(_carInstallers);
         if (_segmentPoolRoot != null)
         {
             UnityEngine.Object.Destroy(_segmentPoolRoot);
@@ -101,30 +95,30 @@ public class GaragePrefabsProvider
         }
     }
 
-    private async UniTask<T> CreateInstance<T>(string address, Transform parent, CancellationToken cancellationToken) where T : Component
+    private async UniTask<T> CreateInstance<T>(List<PrefabInstaller<T>> installers, string address, Transform parent,
+        CancellationToken cancellationToken) where T : Component
     {
-        cancellationToken.ThrowIfCancellationRequested();
-        AsyncOperationHandle<GameObject> handle = Addressables.InstantiateAsync(address, parent.position, parent.rotation, parent);
+        PrefabInstaller<T> installer = new PrefabInstaller<T>();
+        installers.Add(installer);
         try
         {
-            GameObject instance = await handle.ToUniTask(cancellationToken: cancellationToken, cancelImmediately: true);
-            cancellationToken.ThrowIfCancellationRequested();
-            if (!instance.TryGetComponent(out T component))
-            {
-                throw new InvalidOperationException($"Addressable '{address}' is missing {typeof(T).Name} on its root.");
-            }
-
-            _instances.Add(handle);
-            return component;
+            return await installer.Load(address, parent, cancellationToken);
         }
         catch
         {
-            if (handle.IsValid())
-            {
-                Addressables.ReleaseInstance(handle);
-            }
-
+            installers.Remove(installer);
             throw;
+        }
+    }
+
+    private void UnloadInstances<T>(List<PrefabInstaller<T>> installers) where T : Component
+    {
+        while (installers.Count > 0)
+        {
+            int index = installers.Count - 1;
+            PrefabInstaller<T> installer = installers[index];
+            installers.RemoveAt(index);
+            installer.Unload();
         }
     }
 }

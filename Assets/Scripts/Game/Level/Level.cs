@@ -1,3 +1,5 @@
+using System.Threading;
+using Cysharp.Threading.Tasks;
 using NaughtyAttributes;
 using Reflex.Attributes;
 using UnityEngine;
@@ -6,64 +8,53 @@ public class Level : MonoBehaviour, ILevel
 {
     [SerializeField, HorizontalLine(color: EColor.White)] private DebrisKeeper _debrisKeeper;
     [SerializeField] private ActivityLevelContentHandler _activityLevelContentHandler;
-    
+
     [SerializeField, HorizontalLine(color: EColor.Green)] private Transform _debrisPoolEffectsParent;
     [SerializeField] private Transform _barrelPoolEffectsParent;
     [SerializeField] private Transform _bloodEffectsParent;
-    
+
     [SerializeField, HorizontalLine(color: EColor.Yellow)] private LevelAudio _levelAudio;
-    
+
     [SerializeField, HorizontalLine(color: EColor.Orange)] private Transform _startLevelPoint;
     [SerializeField] private Transform _endLevelPoint;
-    
-    private LevelPool _levelPool;
-    private LevelPrefabsProvider _levelPrefabsProvider;
-    private AudioClipProvider _audioClipProvider;
-    private TimeScaleSignal _timeScaleSignal;
-    private IGlobalAudio _globalAudio;
-    
+
+    private readonly LevelParticlesAssetProvider _particlesProvider = new LevelParticlesAssetProvider();
+
     public DebrisKeeper DebrisKeeper => _debrisKeeper;
-    public LevelPool LevelPool => _levelPool;
-    public LevelAudio LevelAudio =>_levelAudio;
+    public LevelPool LevelPool { get; private set; }
+    public LevelAudio LevelAudio => _levelAudio;
     public Transform StartLevelPoint => _startLevelPoint;
     public Transform EndLevelPoint => _endLevelPoint;
-    
+
     [Inject]
-    public void Construct(LevelPrefabsProvider levelPrefabsProvider, AudioClipProvider audioClipProvider, TimeScaleSignal timeScaleSignal, IGlobalAudio globalAudio)
+    public void Construct(AudioClipProvider audioClipProvider, TimeScaleSignal timeScaleSignal, IGlobalAudio globalAudio)
     {
-        _levelPrefabsProvider = levelPrefabsProvider;
-        _audioClipProvider = audioClipProvider;
-        _timeScaleSignal = timeScaleSignal;
-        _globalAudio = globalAudio;
-        
-        _levelPool = new LevelPool(
-            new BarrelPool(
-                _levelPrefabsProvider.LevelParticlesProvider.BarrelExplosion,
-                _levelPrefabsProvider.LevelParticlesProvider.BurnEffect,
-                _barrelPoolEffectsParent),
-            new ZombiePool(_levelPrefabsProvider.LevelParticlesProvider.BloodHitEffect,
-                _levelPrefabsProvider.LevelParticlesProvider.BloodEffect,
-                _bloodEffectsParent),
-            new DebrisPool(
-                _levelPrefabsProvider.LevelParticlesProvider.BurnEffect,
-                _levelPrefabsProvider.LevelParticlesProvider.SmokeEffect,
-                _levelPrefabsProvider.LevelParticlesProvider.DebrisEffect,
-                _debrisPoolEffectsParent)
-        );
-        
-        _levelAudio.Init(_audioClipProvider, _timeScaleSignal, _globalAudio);
-        _activityLevelContentHandler.Init(_debrisKeeper, _startLevelPoint.position.x);
+        _levelAudio.Init(audioClipProvider, timeScaleSignal, globalAudio);
+        _activityLevelContentHandler.Prepare(_debrisKeeper);
     }
 
-    // private void Awake()
-    // {
-    //     _levelAudio.Init(_audioClipProvider, _timeScaleSignal, _globalAudio);
-    //     _activityLevelContentHandler.Init(_debrisKeeper);
-    // }
+    public async UniTask Initialize(CancellationToken cancellationToken)
+    {
+        using CancellationTokenSource initialization = CancellationTokenSource.CreateLinkedTokenSource(destroyCancellationToken, cancellationToken);
+        await _particlesProvider.Load(initialization.Token);
+        initialization.Token.ThrowIfCancellationRequested();
+
+        LevelPool = new LevelPool(
+            new BarrelPool(_particlesProvider.BarrelExplosion, _particlesProvider.BurnEffect, _barrelPoolEffectsParent),
+            new ZombiePool(_particlesProvider.BloodHitEffect, _particlesProvider.BloodEffect, _bloodEffectsParent),
+            new DebrisPool(_particlesProvider.BurnEffect, _particlesProvider.SmokeEffect, _particlesProvider.DebrisEffect, _debrisPoolEffectsParent));
+
+        _activityLevelContentHandler.Activate(_startLevelPoint.position.x);
+    }
 
     private void OnDisable()
     {
         LevelPool?.Dispose();
         _levelAudio?.Dispose();
+    }
+
+    private void OnDestroy()
+    {
+        _particlesProvider.Unload();
     }
 }

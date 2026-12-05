@@ -1,60 +1,66 @@
+using System;
+using System.Globalization;
+using Cysharp.Threading.Tasks;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class SceneSwitch
 {
-    private GameData _gameData;
+    private const string _levelAddressPrefix = "Part";
+
+    private readonly GameData _gameData;
     private readonly GlobalUIHandler _globalUIHandler;
-    private PlayerDataHandler _playerDataHandler;
-    private AsyncOperation _asyncOperation;
-    public float LoadProgress => _asyncOperation.progress;
+    private readonly PlayerDataHandler _playerDataHandler;
+    private readonly SceneAssetLoader _sceneLoader = new SceneAssetLoader();
+    private bool _isLoading;
+
     public SceneSwitch(PlayerDataHandler playerDataHandler, GameData gameData, GlobalUIHandler globalUIHandler)
     {
         _playerDataHandler = playerDataHandler;
         _gameData = gameData;
         _globalUIHandler = globalUIHandler;
     }
-    private void StartLoadSceneAsync(int index)
+
+    public UniTask<bool> LoadLastLevel()
     {
-        if (_asyncOperation == null)
+        string address = _levelAddressPrefix + _playerDataHandler.PlayerData.Level.ToString(CultureInfo.InvariantCulture);
+        return Load(address);
+    }
+
+    public UniTask<bool> LoadGarage()
+    {
+        return Load(SceneAssetLoader.EntrySceneAddress, PanelsInMenu.GaragePanel);
+    }
+
+    private async UniTask<bool> Load(string address, PanelsInMenu? startPanel = null)
+    {
+        if (_isLoading)
         {
-            _asyncOperation = SceneManager.LoadSceneAsync(index);
-            _asyncOperation.allowSceneActivation = false;
-            _asyncOperation.completed += OnCompleteOperation;
+            return false;
         }
-    }
-    public void StartLoadLastLevel()
-    {
-        
-        StartLoadSceneAsync(_playerDataHandler.PlayerData.Level);
-        // StartLoadSceneAsync(1);
 
-
-
-        //Debug.Log("Level start load: " + _gameData.PlayerConfig.Level);
-    }
-    public void StartLoadGarage()
-    {
-        StartLoadSceneAsync(0);
-        _gameData.StartPanelInMenu = PanelsInMenu.GaragePanel;
-    }
-    public void StartLoadMap()
-    {
-        StartLoadSceneAsync(0);
-        _gameData.StartPanelInMenu = PanelsInMenu.MapPanel;
-    }
-    public void EndLoadingSceneAsync()
-    {
-        if (_asyncOperation != null)
+        _isLoading = true;
+        PanelsInMenu previousPanel = _gameData.StartPanelInMenu;
+        try
         {
+            if (startPanel.HasValue)
+            {
+                _gameData.StartPanelInMenu = startPanel.Value;
+            }
+
             _globalUIHandler.ShowLoadingIcon();
-            _asyncOperation.allowSceneActivation = true;
+            await UniTask.NextFrame();
+            await _sceneLoader.Load(address);
+            return true;
         }
-    }
-
-    private void OnCompleteOperation(AsyncOperation asyncOperation)
-    {
-        asyncOperation.completed -= OnCompleteOperation;
-        _globalUIHandler.HideLoadingIcon();
+        catch (Exception exception)
+        {
+            _gameData.StartPanelInMenu = previousPanel;
+            Debug.LogException(exception);
+            return false;
+        }
+        finally
+        {
+            _isLoading = false;
+        }
     }
 }

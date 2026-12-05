@@ -11,6 +11,7 @@ public class GlobalUIHandler
     private CanvasActivityCounter _canvasActivity;
     private CurtainHandler _curtainHandler;
     private LoadingIndicatorHandler _loadingIndicatorHandler;
+    private NotificationsHandler _notificationsHandler;
     private bool _isInited = false;
 
     public Image CurtainImage => _view.CurtainImage;
@@ -32,6 +33,7 @@ public class GlobalUIHandler
             _canvasActivity = new CanvasActivityCounter(_view.gameObject);
             _curtainHandler = new CurtainHandler(_view.CurtainImage, _canvasActivity, _lifetime.Token);
             _loadingIndicatorHandler = new LoadingIndicatorHandler(_view.LoadImage, _canvasActivity);
+            _notificationsHandler = new NotificationsHandler(_view.Notification, _canvasActivity);
         }
         foreach (var element in toActive)
         {
@@ -46,23 +48,30 @@ public class GlobalUIHandler
 
     public UniTask Reveal(float duration, CancellationToken cancellationToken = default)
     {
-        return _curtainHandler.Reveal(duration, cancellationToken);
+        return _curtainHandler.Reveal(duration, _loadingIndicatorHandler.FadeOut, cancellationToken);
     }
 
     public void ShowLoadingIcon()
     {
-        _loadingIndicatorHandler.Show();
+        _loadingIndicatorHandler?.Show();
     }
 
-    public void HideLoadingIcon()
+    public void BindNotifications(NotificationsProvider provider, Camera levelCamera)
     {
-        _loadingIndicatorHandler?.Hide();
+        _notificationsHandler.Bind(provider, levelCamera);
+    }
+
+    public void UnbindNotifications(NotificationsProvider provider)
+    {
+        _notificationsHandler?.Unbind(provider);
     }
 
     public void Shutdown()
     {
+        _notificationsHandler?.Dispose();
+        _notificationsHandler = null;
         _lifetime.Cancel();
-        HideLoadingIcon();
+        _loadingIndicatorHandler?.Dispose();
         _globalUIAssetProvider.Unload();
         _view = null;
         _canvasActivity = null;

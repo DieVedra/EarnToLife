@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Threading;
@@ -54,6 +55,8 @@ public class PanelsHandler
     }
     private void Dispose()
     {
+        _resultsLevelProvider.OnOutCalculateResultsLevel -= ActivateScorePanel;
+        _buttonsControl?.Deactivate();
         _background.Dispose();
         _cancellationTokenSource.Cancel();
     }
@@ -95,30 +98,34 @@ public class PanelsHandler
     }
     private void DeactivatePausePanelAndRestart()
     {
-        _sceneSwitch.StartLoadLastLevel();
-        DeactivatePausePanelToLoad();
-    }
-    private void DeactivatePausePanelAndLoadGarage()
-    {
-        _sceneSwitch.StartLoadGarage();
-        DeactivatePausePanelToLoad();
+        DeactivatePausePanelToLoad(_sceneSwitch.LoadLastLevel).Forget();
     }
 
-    private async void DeactivatePausePanelToLoad()
+    private void DeactivatePausePanelAndLoadGarage()
+    {
+        DeactivatePausePanelToLoad(_sceneSwitch.LoadGarage).Forget();
+    }
+
+    private async UniTask DeactivatePausePanelToLoad(Func<UniTask<bool>> loadScene)
     {
         _audioClickAudioHandler.PlayClick();
         ButtonsPausePanelUnsubscribe();
         await _globalUIHandler.Cover(_valuesPanelHandler.BackgroundDurationFade, _cancellationTokenSource.Token);
-        _panelPause.gameObject.SetActive(false);
         _gamePause.AbortPauseForLoad();
-        EndLoadNextScene();
+
+        if (!await loadScene())
+        {
+            _gamePause.SetPause();
+            SubscribePausePanelButtons();
+            await _globalUIHandler.Reveal(_valuesPanelHandler.BackgroundDurationFade, _cancellationTokenSource.Token);
+        }
     }
+
     private async void ActivateScorePanel(ResultsLevel results, ResultsLevel lastResults)
     {
         _panelScore.RectTransform.localPosition = _valuesPanelHandler.StartPositionPanel;
         _panelScore.ButtonGarage.onClick.AddListener(DeactivateScorePanelAndLoadGarage);
         _panelScore.gameObject.SetActive(true);
-        _sceneSwitch.StartLoadGarage();
         _resultsLevelHandler.DisplayOutResultsLevel(results, lastResults);
         await WhenAll(
             _panelScore.RectTransform.DOAnchorPos(
@@ -133,20 +140,17 @@ public class PanelsHandler
         _panelScore.ButtonGarage.onClick.RemoveAllListeners();
 
         await _globalUIHandler.Cover(_valuesPanelHandler.BackgroundDurationFade, _cancellationTokenSource.Token);
-        EndLoadNextScene();
+        if (!await _sceneSwitch.LoadGarage())
+        {
+            _panelScore.ButtonGarage.onClick.AddListener(DeactivateScorePanelAndLoadGarage);
+            await _globalUIHandler.Reveal(_valuesPanelHandler.BackgroundDurationFade, _cancellationTokenSource.Token);
+        }
     }
 
     private UniTask WhenAll(params UniTask[] tasks)
     {
         UniTask whenAll = UniTask.WhenAll(tasks);
         return whenAll;
-    }
-
-    private void EndLoadNextScene()
-    {
-        _resultsLevelProvider.OnOutCalculateResultsLevel -= ActivateScorePanel;
-        _buttonsControl?.Deactivate();
-        _sceneSwitch.EndLoadingSceneAsync();
     }
 
     private void SubscribePausePanelButtons()

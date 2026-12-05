@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+using System;
+using System.Collections.Generic;
 using NaughtyAttributes;
 using UnityEngine;
 
@@ -11,55 +12,49 @@ public class LevelBlock : MonoBehaviour
 
     [InfoBox("PointDisablePreviousBlock", EInfoBoxType.Normal)]
     [SerializeField] private Transform _pointDisablePreviousBlock;
-    
+
     private readonly FrameByFrameDivider _frameByFrameDivider = new FrameByFrameDivider();
     private readonly ArraySeparator<ActivityObject> _arraySeparator = new ArraySeparator<ActivityObject>();
-    private ActivityHandler _activityHandler;
+    private Action[] _activityUpdates;
 
-    private List<ActivityObject> _activityObjects;
-    private List<List<ActivityObject>> _activityObjectsSeparated;
-    private bool _isBlockContentEmpty => _activityObjects.Count > 0 ? false : true;
     public float PointEnableNextBlockX => _pointEnableNextBlock.position.x;
     public float PointDisablePreviousBlockX => _pointDisablePreviousBlock.position.x;
 
     public void Init(ActivityHandler activityHandler, LevelBlockContentGrouper levelBlockContentGrouper)
     {
-        _activityHandler = activityHandler;
-        _activityObjects = levelBlockContentGrouper.GetActivityContent(_content);
-        if (_isBlockContentEmpty == false)
+        List<ActivityObject> content = levelBlockContentGrouper.GetActivityContent(_content);
+        List<List<ActivityObject>> groups = _arraySeparator.Separate(content);
+        _activityUpdates = new Action[content.Count == 0 ? 0 : groups.Count];
+        for (int i = 0; i < _activityUpdates.Length; i++)
         {
-            _activityObjectsSeparated = _arraySeparator.Separate(_activityObjects);
+            List<ActivityObject> group = groups[i];
+            _activityUpdates[i] = () => activityHandler.UpdateActivityFromList(group);
         }
+
         gameObject.SetActive(false);
     }
+
     public void Activate()
     {
-        if (gameObject.activeSelf == false)
+        if (gameObject.activeSelf)
         {
-            gameObject.SetActive(true);
-            if (_isBlockContentEmpty == false)
-            {
-                _frameByFrameDivider.FrameByFrameSeparatedOperation(true,
-                    () => { _activityHandler.UpdateActivityFromList(_activityObjectsSeparated[0]);
-                    },
-                    () =>
-                    {
-                        _activityHandler.UpdateActivityFromList(_activityObjectsSeparated[1]);
-                    },
-                    () =>
-                    {
-                        _activityHandler.UpdateActivityFromList(_activityObjectsSeparated[2]);
-                    });
-            }
+            return;
+        }
+
+        gameObject.SetActive(true);
+        if (_activityUpdates.Length > 0)
+        {
+            _frameByFrameDivider.FrameByFrameSeparatedOperation(true, _activityUpdates);
         }
     }
 
     public void Deactivate()
     {
-        if (gameObject.activeSelf == true)
-        {
-            _frameByFrameDivider.Dispose();
-            gameObject.SetActive(false);
-        }
+        gameObject.SetActive(false);
+    }
+
+    private void OnDisable()
+    {
+        _frameByFrameDivider.Dispose();
     }
 }

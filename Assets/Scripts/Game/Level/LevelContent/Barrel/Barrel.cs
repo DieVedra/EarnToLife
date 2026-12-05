@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Threading;
 using Cysharp.Threading.Tasks;
@@ -23,7 +23,6 @@ public class Barrel : DestructibleObject, IHitable, IShotable, ICutable, IExplos
 
     private readonly CompositeDisposable _compositeDisposable = new CompositeDisposable();
     private CancellationTokenSource _cancellationTokenSource;
-    private BarrelPool _barrelPoolEffects;
     private BlastWave _blastWave;
     private BarrelAudioHandler _barrelAudioHandler;
     private IGlobalAudio _globalAudio;
@@ -41,7 +40,6 @@ public class Barrel : DestructibleObject, IHitable, IShotable, ICutable, IExplos
     [Inject]
     private void Construct(ILevel level, IGlobalAudio globalAudio, AudioClipProvider audioClipProvider, ExplodeSignal explodeSignal, TimeScaleSignal timeScaleSignal)
     {
-        _barrelPoolEffects = level.LevelPool.BarrelPool;
         _globalAudio = globalAudio;
         _audioClipProvider = audioClipProvider;
         _timeScaleSignal = timeScaleSignal;
@@ -51,17 +49,17 @@ public class Barrel : DestructibleObject, IHitable, IShotable, ICutable, IExplos
 
     private void Awake()
     {
+        base.Init(_level.LevelAudio.DebrisAudioHandler.PlayDebrisHitSound);
+    }
+
+    private void InitAudio()
+    {
         _barrelAudioHandler = new BarrelAudioHandler(GetComponent<AudioSource>(),
             _globalAudio.SoundReactiveProperty, _globalAudio.AudioPauseReactiveProperty, new TimeScalePitchHandler(_timeScaleSignal),
             _audioClipProvider.LevelAudioClipProvider.HitBarrelAudioClip,
             _audioClipProvider.LevelAudioClipProvider.Explode1BarrelAudioClip,
             _audioClipProvider.LevelAudioClipProvider.Explode2BarrelAudioClip,
             _audioClipProvider.LevelAudioClipProvider.BurnBarrelAudioClip);
-        
-        _blastWave = new BlastWave(_level.LevelPool.DebrisPool, WholeObjectTransform, _extinctionBlastWaveCurve, _blastWaveMask,
-            _radiusShockWave, _radiusBurnWave, _forceBlastWave);
-        
-        base.Init(_level.LevelAudio.DebrisAudioHandler.PlayDebrisHitSound);
     }
 
     public void DestructFromCut(Vector2 cutPos)
@@ -112,7 +110,7 @@ public class Barrel : DestructibleObject, IHitable, IShotable, ICutable, IExplos
             {
                 ObjectIsBroken = true;
                 float delay = UnityEngine.Random.Range(_explosionDelay.x, _explosionDelay.y);
-                _barrelPoolEffects.PlayBarrelBurnEffect(new Vector2(WholeObjectTransform.position.x,
+                _level.LevelPool.BarrelPool.PlayBarrelBurnEffect(new Vector2(WholeObjectTransform.position.x,
                         WholeObjectTransform.position.y + _burnOffset), delay);
                 _barrelAudioHandler.PlayBarrelBurn(delay).Forget();
                 DelayAndDo(DestructAndExplosion, UnityEngine.Random.Range(_explosionDelay.x, _explosionDelay.y)).Forget();
@@ -133,8 +131,10 @@ public class Barrel : DestructibleObject, IHitable, IShotable, ICutable, IExplos
     private void Explosion()
     {
         _barrelAudioHandler.PlayBarrelExplosionSound();
+        _blastWave ??= new BlastWave(_level.LevelPool.DebrisPool, WholeObjectTransform, _extinctionBlastWaveCurve, _blastWaveMask,
+            _radiusShockWave, _radiusBurnWave, _forceBlastWave);
         _blastWave.InteractWithBlastWave();
-        _barrelPoolEffects.PlayBarrelExplosionEffect(WholeObjectTransform.position);
+        _level.LevelPool.BarrelPool.PlayBarrelExplosionEffect(WholeObjectTransform.position);
         _explodeSignal.OnExplosion?.Invoke(WholeObjectTransform.PositionVector2());
     }
     private void SubscribeCheckCollision()
@@ -178,14 +178,19 @@ public class Barrel : DestructibleObject, IHitable, IShotable, ICutable, IExplos
     private new void OnEnable()
     {
         _cancellationTokenSource = new CancellationTokenSource();
-        SubscribeCheckCollision();
         base.OnEnable();
+        if (!IsBroken)
+        {
+            InitAudio();
+            SubscribeCheckCollision();
+        }
     }
     private void OnDisable()
     {
         _compositeDisposable?.Clear();
         _cancellationTokenSource?.Cancel();
         _barrelAudioHandler?.Dispose();
+        _barrelAudioHandler = null;
         _blastWave?.Dispose();
     }
 }

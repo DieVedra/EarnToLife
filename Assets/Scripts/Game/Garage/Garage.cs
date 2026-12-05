@@ -22,7 +22,7 @@ public class Garage : MonoBehaviour
     private readonly List<ParkingLot> _createdLots = new List<ParkingLot>();
     private readonly List<ParkingLotConfiguration> _lotConfigurations = new List<ParkingLotConfiguration>();
     private GarageConfig _garageConfig;
-    private GaragePrefabsProvider _prefabsProvider;
+    private GaragePrefabsAssetProvider _prefabsProvider;
     private CancellationTokenSource _initialization;
 
     public int CurrentSelectLotCarIndex { get; private set; }
@@ -46,7 +46,7 @@ public class Garage : MonoBehaviour
             _garageConfig = playerData.GarageConfig;
             GarageLight = new GarageLight(_lamp1, _lamp2, _globalLight2D, _colorForGarage);
             UpgradeParkingLot = new UpgradeParkingLot(Wallet);
-            _prefabsProvider = new GaragePrefabsProvider();
+            _prefabsProvider = new GaragePrefabsAssetProvider();
 
             IReadOnlyList<string> addresses = await _prefabsProvider.FindCarAddresses(token);
             _garageConfig.EnsureParkingLotCount(addresses.Count);

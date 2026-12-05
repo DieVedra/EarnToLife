@@ -1,3 +1,4 @@
+using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
@@ -30,12 +31,13 @@ public class CurtainHandler
         return Fade(_opaque, duration * remainingOpacity, cancellationToken);
     }
 
-    public UniTask Reveal(float duration, CancellationToken cancellationToken)
+    public UniTask Reveal(float duration, Func<float, CancellationToken, UniTask> fadeIndicator, CancellationToken cancellationToken)
     {
-        return Fade(_transparent, duration, cancellationToken);
+        return Fade(_transparent, duration, cancellationToken, fadeIndicator);
     }
 
-    private async UniTask Fade(float opacity, float duration, CancellationToken cancellationToken)
+    private async UniTask Fade(float opacity, float duration, CancellationToken cancellationToken,
+        Func<float, CancellationToken, UniTask> fadeIndicator = null)
     {
         cancellationToken.ThrowIfCancellationRequested();
         _lifetimeToken.ThrowIfCancellationRequested();
@@ -51,10 +53,18 @@ public class CurtainHandler
         {
             if (isOpening)
             {
-                await UniTask.WaitForEndOfFrame(fadeToken);
+                await UniTask.NextFrame(cancellationToken: fadeToken);
             }
 
-            await _curtain.DOFade(opacity, duration).SetUpdate(true).WithCancellation(fadeToken);
+            UniTask curtainFade = _curtain.DOFade(opacity, duration).SetUpdate(true).WithCancellation(fadeToken);
+            if (isOpening)
+            {
+                await UniTask.WhenAll(curtainFade, fadeIndicator(duration, fadeToken));
+            }
+            else
+            {
+                await curtainFade;
+            }
             fadeToken.ThrowIfCancellationRequested();
             if (isOpening)
             {

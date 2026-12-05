@@ -8,6 +8,7 @@ public partial class Game : MonoBehaviour
 {
     [SerializeField] private CinemachineVirtualCameraBase _cinemachineVirtualCamera;
     [SerializeField] private LimitRideBack _limitRideBack;
+    [SerializeField] private LevelBackground _levelBackground;
     
     [SerializeField, BoxGroup("Game Settings"), HorizontalLine(color:EColor.White)] private float _timeWaitingOnEndLevel = 1f;
 
@@ -23,7 +24,6 @@ public partial class Game : MonoBehaviour
     [Inject] private IGlobalAudio _globalAudioForCar;
     [Inject] private GameData _gameData;
     [Inject] private GarageData _garageData;
-    [Inject] private LevelPrefabsProvider _levelPrefabsProvider;
     [Inject] private AudioClipProvider _audioClipProvider;
     [Inject] private GamePause _gamePause;
     [Inject] private ILevel _level;
@@ -38,7 +38,8 @@ public partial class Game : MonoBehaviour
     [Inject] private GlobalUIHandler _globalUIHandler;
 
 
-    private Spawner _spawner;
+    private readonly LevelCanvasAssetProvider _levelCanvasAssetProvider = new LevelCanvasAssetProvider();
+    private readonly CarInLevelAssetProvider _carInLevelAssetProvider = new CarInLevelAssetProvider();
     private CarInLevel _carInLevel;
     private LogicUILevel _logicUILevel;
     private KillsCount _killsCount;
@@ -59,30 +60,37 @@ public partial class Game : MonoBehaviour
 
     private async UniTask Initialize()
     {
-        _spawner = new Spawner();
+        _globalUIHandler.ShowLoadingIcon();
+        await InitViewUILevel();
+        await _level.Initialize(destroyCancellationToken);
         _timeScaler.Init(_timeScaleSignal, _timeScaleIsOn);
         _actionAnalyzer = new ActionAnalyzer(_timeScaler, _notificationsProvider, _explodeSignal, _destructionsSignal, _killsSignal, _gameOverSignal);
-        InitCar();
+        await InitCar();
         StartBarrelTrace();
         _limitRideBack.Init(_limitRideBackIsOn);
-        InitViewUILevel();
         _killsCount = new KillsCount(_killsSignal);
         _destructionCount = new DestructionCount(_destructionsSignal);
         _resultsLevelProvider = new ResultsLevelProvider(_playerDataHandler, _carConfiguration, _killsCount, _destructionCount,
             _levelProgressCounter, _notificationsProvider, _gameOverSignal, _timeWaitingOnEndLevel);
+
         _logicUILevel = new LogicUILevel(_viewUILevel, _carInLevel, _gamePause, _resultsLevelProvider,
-            _playerDataHandler, _globalAudio, _levelPrefabsProvider.NotificationsTextPrefab, _gameData, _globalUIHandler);
+            _playerDataHandler, _globalAudio, _gameData, _globalUIHandler);
+        _globalUIHandler.BindNotifications(_notificationsProvider, _viewUILevel.GetComponent<Canvas>().worldCamera);
         _notificationsProvider.ShowDayInfo(_playerDataHandler.PlayerData.Days.ToString());
     }
-    private void InitCar()
+    private async UniTask InitCar()
     {
         int currentSelectLotCarIndex = _playerDataHandler.GetCurrentSelectLotCarIndex();
         _carConfigurationProvider = new CarConfigurationProvider();
         InitCarConfiguration(currentSelectLotCarIndex);
-        int prefabIndex = Mathf.Min(currentSelectLotCarIndex, _levelPrefabsProvider.CarsInLevelPrefabs.Count - 1);
-        _carInLevel = _spawner.Spawn(_levelPrefabsProvider.CarsInLevelPrefabs[prefabIndex],
-            _level.StartLevelPoint);
+        _carInLevel = await _carInLevelAssetProvider.CreateCar(currentSelectLotCarIndex,
+            _level.StartLevelPoint, destroyCancellationToken);
         _cinemachineVirtualCamera.Follow = _carInLevel.transform;
+        if (_levelBackground != null)
+        {
+            _levelBackground.FollowCar(_carInLevel.transform);
+        }
+
         _cinemachineVirtualCamera.PreviousStateIsValid = false;
         InitProgressCounter();
         _carInLevel.Init(_carConfiguration, _notificationsProvider, _levelProgressCounter,
@@ -107,9 +115,9 @@ public partial class Game : MonoBehaviour
             currentSelectLotCarIndex);
     }
 
-    private void InitViewUILevel()
+    private async UniTask InitViewUILevel()
     {
-        _viewUILevel = _spawner.Spawn(_levelPrefabsProvider.ViewUILevelPrefab);
+        _viewUILevel = await _levelCanvasAssetProvider.CreateViewUILevel(destroyCancellationToken);
         _viewUILevel.GetComponent<Canvas>().worldCamera = Camera.main;
     }
     private void Update()
@@ -145,6 +153,9 @@ public partial class Game : MonoBehaviour
 
     private void OnDestroy()
     {
+        _globalUIHandler?.UnbindNotifications(_notificationsProvider);
+        _levelCanvasAssetProvider.Unload();
+        _carInLevelAssetProvider.Unload();
         _resultsLevelProvider?.Dispose();
         _globalAudio?.DisposeAndReInit();
         _killsCount?.Dispose();
