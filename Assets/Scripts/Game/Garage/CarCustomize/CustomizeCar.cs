@@ -1,6 +1,6 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using NaughtyAttributes;
 using UnityEngine;
 
@@ -9,18 +9,19 @@ public class CustomizeCar : MonoBehaviour
     [SerializeField, BoxGroup("CorpusUpgrades"), HorizontalLine(color: EColor.Red)] protected List<CombinedImprovement> CorpusUpgrades;
     [SerializeField, BoxGroup("WheelsUpgrades"), HorizontalLine(color: EColor.Green)] protected List<CombinedImprovement> WheelsUpgrades;
     [SerializeField, BoxGroup("Gun"), HorizontalLine(color: EColor.Yellow)] protected GameObject Gun;
+    [SerializeField, BoxGroup("Gun")] private CombinedImprovement _gunImprovement = new CombinedImprovement();
     [SerializeField, BoxGroup("Booster"), HorizontalLine(color: EColor.Violet)] protected CombinedImprovement BoosterImprovement;
     [ShowNativeProperty] public int CorpusIndex => _currentCorpusIndex;
     private CarConfiguration _carConfiguration;
-    private int _currentCorpusIndex;
+    [SerializeField, HideInInspector] private int _currentCorpusIndex;
+    private bool GunEnabled => Gun != null ? Gun.activeSelf : IsImprovementEnabled(_gunImprovement);
     public IReadOnlyList<CombinedImprovement> UpgradesWheels => WheelsUpgrades;
     public event Action<IReadOnlyList<GameObject>> OnSetWheels;
     public void Construct(CarConfiguration carConfiguration)
     {
         _carConfiguration = carConfiguration;
-        TryOpenGun();
-        TryOpenBooster();
-        SetCorpusParts();
+        SetBooster(_carConfiguration.BoosterCountFuelQuantity > 0);
+        SetCorpusParts(_carConfiguration.CorpusIndex, _carConfiguration.GunCountAmmo > 0);
         SetWheels();
     }
     private void SetWheels()
@@ -28,31 +29,45 @@ public class CustomizeCar : MonoBehaviour
         WheelsUpgrades[_carConfiguration.WheelsIndex].ImprovementSwitch();
         OnSetWheels?.Invoke(WheelsUpgrades[_carConfiguration.WheelsIndex].PartsToON);
     }
-    private void SetCorpusParts()
+    private void SetCorpusParts(int level, bool gunEnabled)
     {
-        for (int i = 0; i <= _carConfiguration.CorpusIndex; i++)
+        // Reset first so the selected body level restores only its own door variant.
+        if (!gunEnabled)
+        {
+            SetGun(false);
+        }
+
+        for (int i = 0; i <= level; i++)
         {
             CorpusUpgrades[i].ImprovementSwitch();
         }
 
-        _currentCorpusIndex = _carConfiguration.CorpusIndex;
-    }
-    private void TryOpenGun()
-    {
-        if (CheckQuantity(_carConfiguration.GunCountAmmo))
+        _currentCorpusIndex = level;
+        if (gunEnabled)
         {
-            Gun.gameObject.SetActive(true);
+            SetGun(true);
+        }
+    }
+    private void SetGun(bool enabled)
+    {
+        if (Gun != null)
+        {
+            Gun.SetActive(enabled);
+        }
+
+        if (enabled)
+        {
+            _gunImprovement.ImprovementSwitch();
         }
         else
         {
-            Gun.gameObject.SetActive(false);
+            _gunImprovement.ResetImprovement();
         }
     }
-    private void TryOpenBooster()
+    private void SetBooster(bool enabled)
     {
-        if (CheckQuantity(_carConfiguration.BoosterCountFuelQuantity))
+        if (enabled)
         {
-            
             BoosterImprovement.ImprovementSwitch();
         }
         else
@@ -60,82 +75,70 @@ public class CustomizeCar : MonoBehaviour
             BoosterImprovement.ResetImprovement();
         }
     }
-    private bool CheckQuantity(float quantity)
+
+    private bool IsImprovementEnabled(CombinedImprovement improvement)
     {
-        if (quantity > 0)
+        GameObject part = improvement.PartsToON?.FirstOrDefault(item => item != null);
+        if (part != null)
         {
-            return true;
+            return part.activeSelf;
         }
-        else
+
+        part = improvement.PartsToOFF?.FirstOrDefault(item => item != null);
+        return part != null && !part.activeSelf;
+    }
+
+    [Button("Gun ON / OFF")]
+    private void ToggleGun()
+    {
+        bool enable = !GunEnabled;
+        SetGun(enable);
+        if (!enable)
         {
-            return false;
+            RestoreCorpusParts(_gunImprovement.PartsToON);
+            RestoreCorpusParts(_gunImprovement.PartsToOFF);
         }
     }
 
-    
-    [Button("Corpus 0")]
-    private void a()
+    private void RestoreCorpusParts(IReadOnlyList<GameObject> parts)
     {
-        CorpusUpgrades[0].ImprovementSwitch();
-        _currentCorpusIndex = 0;
-    }
-    
-    [Button("Corpus 1")]
-    private void b()
-    {
-        a();
-        for (int i = 0; i < CorpusUpgrades.Count; i++)
+        if (parts == null || CorpusUpgrades == null)
         {
-            CorpusUpgrades[i].ImprovementSwitch();
-            if (i == 1)
+            return;
+        }
+
+        foreach (GameObject part in parts)
+        {
+            if (part == null)
             {
-                _currentCorpusIndex = 1;
-                break;
+                continue;
+            }
+
+            for (int i = Math.Min(_currentCorpusIndex, CorpusUpgrades.Count - 1); i >= 0; i--)
+            {
+                CombinedImprovement upgrade = CorpusUpgrades[i];
+                bool show = upgrade.PartsToON?.Contains(part) == true;
+                if (show || upgrade.PartsToOFF?.Contains(part) == true)
+                {
+                    part.SetActive(show);
+                    break;
+                }
             }
         }
     }
-    
-    [Button("Corpus 2")]
-    private void c()
+
+    [Button("Booster ON / OFF")]
+    private void ToggleBooster() => SetBooster(!IsImprovementEnabled(BoosterImprovement));
+
+#if UNITY_EDITOR
+    public int CorpusUpgradeCount => CorpusUpgrades?.Count ?? 0;
+
+    public void SelectCorpus(int level)
     {
-        a();
-        for (int i = 0; i < CorpusUpgrades.Count; i++)
+        if (level >= 0 && level < CorpusUpgradeCount)
         {
-            CorpusUpgrades[i].ImprovementSwitch();
-            if (i == 2)
-            {
-                _currentCorpusIndex = 2;
-                break;
-            }
+            SetCorpusParts(level, GunEnabled);
         }
     }
-    
-    [Button("Corpus 3")]
-    private void e()
-    {
-        a();
-        for (int i = 0; i < CorpusUpgrades.Count; i++)
-        {
-            CorpusUpgrades[i].ImprovementSwitch();
-            if (i == 3)
-            {
-                _currentCorpusIndex = 3;
-                break;
-            }
-        }
-    }
-    [Button("Corpus 4")]
-    private void d()
-    {
-        a();
-        for (int i = 0; i < CorpusUpgrades.Count; i++)
-        {
-            CorpusUpgrades[i].ImprovementSwitch();
-            if (i == 4)
-            {
-                _currentCorpusIndex = 4;
-                break;
-            }
-        }
-    }
+#endif
 }

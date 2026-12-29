@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using R3;
 using UnityEngine;
 using Random = UnityEngine.Random;
@@ -10,7 +10,7 @@ public class AudioPlayer
     private CompositeDisposable _compositeDisposable;
 
     public bool SoundOn { get; private set; }
-    private bool _isEnabled => AudioSource.gameObject.activeInHierarchy;
+    private bool _paused;
 
     public AudioPlayer(AudioSource audioSource, ReactiveProperty<bool> soundReactiveProperty, ReactiveProperty<bool> audioPauseReactiveProperty)
     {
@@ -36,22 +36,19 @@ public class AudioPlayer
     }
     public void TryPlayClip(AudioClip audioClip, bool loop = true)
     {
-        AudioSource.clip = audioClip;
-        if (SoundOn == true)
-        {
-            AudioSource.loop = loop;
-            AudioSource.Play();
-        }
+        SetClip(audioClip);
+        TryPlayClip(loop);
     }
 
     public void TryPlayClip(bool loop = true)
     {
-        if (SoundOn == true)
+        if (AudioSource.clip != null && (loop || SoundOn))
         {
-            if (AudioSource.clip != null)
+            AudioSource.loop = loop;
+            AudioSource.Play();
+            if (_paused)
             {
-                AudioSource.loop = loop;
-                AudioSource.Play();
+                AudioSource.Pause();
             }
         }
     }
@@ -61,29 +58,16 @@ public class AudioPlayer
         AudioSource.clip = audioClip;
     }
 
-    private void Play()
-    {
-        if (SoundOn == true && AudioSource.isPlaying != true)
-        {
-            AudioSource.loop = true;
-            AudioSource.Play();
-        }
-    }
-
-    private void Pause()
-    {
-        AudioSource.Pause();
-    }
     public void TryPlayOneShotClip(AudioClip audioClip)
     {
-        if (SoundOn == true)
+        if (SoundOn && !_paused)
         {
             AudioSource.PlayOneShot(audioClip);
         }
     }
     public void TryPlayOneShotClipWithRandomSectionVolumeAndPitch(AudioClip audioClip, float volume, Vector2 pitchSection)
     {
-        if (SoundOn == true)
+        if (SoundOn && !_paused)
         {
             SetPitch(GetRandomFloatValue(pitchSection.x, pitchSection.y));
             SetVolume(volume);
@@ -126,22 +110,24 @@ public class AudioPlayer
     }
     private void SetSoundStatus(bool value)
     {
-        if (value == false)
+        SoundOn = value;
+        if (AudioSource != null)
         {
-            StopPlay();
+            AudioSource.mute = !value;
         }
     }
     public void SetPauseStatus(bool value)
     {
-        if (_isEnabled == true)
+        _paused = value;
+        if (AudioSource != null && AudioSource.isActiveAndEnabled)
         {
             if (value == true)
             {
-                Pause();
+                AudioSource.Pause();
             }
             else
             {
-                Play();
+                AudioSource.UnPause();
             }
         }
     }

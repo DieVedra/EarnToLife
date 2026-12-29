@@ -17,6 +17,7 @@ public class CarMass : MonoBehaviour
     [SerializeField, BoxGroup("Doors")] private int _doorStandartMass;
     [SerializeField, BoxGroup("Doors")] private Transform _frontDoorArmored;
     [SerializeField, BoxGroup("Doors")] private Transform _backDoorArmored;
+    [SerializeField, BoxGroup("Doors")] private Transform _gunMount;
     [SerializeField, BoxGroup("Doors")] private int _doorArmoredMass;
 
     [SerializeField, BoxGroup("Frame"), HorizontalLine(color:EColor.Indigo)] private Transform _frontFrame;
@@ -123,10 +124,11 @@ public class CarMass : MonoBehaviour
             SubscribeToChange(_frontDoorStandart, _doorStandartMass);
 
         }
-        if (CheckActivePart(_backDoorArmored))
+        Transform armoredPanel = _gunMount != null && CheckActivePart(_gunMount) ? _gunMount : _backDoorArmored;
+        if (CheckActivePart(armoredPanel))
         {
             AddMass(_doorArmoredMass);
-            SubscribeToChange(_backDoorArmored, _doorArmoredMass);
+            SubscribeToChange(armoredPanel, _doorArmoredMass);
 
         }
         else
@@ -241,9 +243,14 @@ public class CarMass : MonoBehaviour
     private void SubscribeToChange(Transform part, int mass)
     {
         part.gameObject.OnTransformParentChangedAsObservable()
+            .Take(1)
             .Subscribe(_ =>
-        {
-            SubtractMass(mass);
-        }).AddTo(part);
+            {
+                if (part == _boosterTransform)
+                {
+                    _boosterFuelTank = null;
+                }
+                SubtractMass(mass);
+            }).AddTo(part);
     }
 }

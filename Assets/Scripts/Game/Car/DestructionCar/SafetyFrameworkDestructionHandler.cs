@@ -8,6 +8,7 @@ public class SafetyFrameworkDestructionHandler
     private readonly DebrisKeeper _debrisKeeper;
     private readonly SafetyFrameworkRef _safetyFrameworkRef;
     private bool _isBroken;
+    public bool IsAttached => _isBroken == false;
     
     public SafetyFrameworkDestructionHandler(SafetyFrameworkRef safetyFrameworkRef, DebrisKeeper debrisKeeper, int debrisLayer)
     {

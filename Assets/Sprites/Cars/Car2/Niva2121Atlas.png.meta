@@ -1,0 +1,546 @@
+fileFormatVersion: 2
+guid: 8cc197d329a9c13499a8bad1ee5c305d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1970910343256076262
+    second: Niva2121Atlas_0
+  - first:
+      213: -2828582139470159779
+    second: Niva2121Atlas_1
+  - first:
+      213: -7064292762898367037
+    second: Niva2121Atlas_2
+  - first:
+      213: 4950319513646606065
+    second: Niva2121Atlas_3
+  - first:
+      213: -2135947683142150199
+    second: Niva2121Atlas_4
+  - first:
+      213: 6585623107708111686
+    second: Niva2121Atlas_5
+  - first:
+      213: 4543942070088355763
+    second: Niva2121Atlas_6
+  - first:
+      213: 5051511052345178226
+    second: Niva2121Atlas_7
+  - first:
+      213: 954322790452136794
+    second: Niva2121Atlas_8
+  - first:
+      213: -33499533509406516
+    second: Niva2121Atlas_9
+  - first:
+      213: -8084975219507245283
+    second: Niva2121Atlas_10
+  - first:
+      213: 2518746078351552469
+    second: Niva2121Atlas_11
+  - first:
+      213: -3474585003613307076
+    second: Niva2121Atlas_12
+  - first:
+      213: -1586638853289085150
+    second: Niva2121Atlas_13
+  - first:
+      213: -1591826496938047524
+    second: Niva2121Atlas_14
+  - first:
+      213: -3703864306020740304
+    second: Niva2121Atlas_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Niva2121Atlas_0
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 652
+        width: 721
+        height: 372
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1014123c7be5a4e0800000000000000
+      internalID: -1970910343256076262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121Atlas_1
+      rect:
+        serializedVersion: 2
+        x: 761
+        y: 813
+        width: 669
+        height: 188
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d50edd6d78bdeb8d0800000000000000
+      internalID: -2828582139470159779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121Atlas_2
+      rect:
+        serializedVersion: 2
+        x: 1470
+        y: 943
+        width: 37
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cd741e092796fd90800000000000000
+      internalID: -7064292762898367037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121Atlas_3
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 347
+        width: 585
+        height: 286
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f62797ae5113b440800000000000000
+      internalID: 4950319513646606065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121Atlas_4
+      rect:
+        serializedVersion: 2
+        x: 621
+        y: 348
+        width: 263
+        height: 281
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c75e7f16e69b52e0800000000000000
+      internalID: -2135947683142150199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121Atlas_5
+      rect:
+        serializedVersion: 2
+        x: 775
+        y: 625
+        width: 284
+        height: 176
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64bcb870355d46b50800000000000000
+      internalID: 6585623107708111686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121Atlas_6
+      rect:
+        serializedVersion: 2
+        x: 1133
+        y: 323
+        width: 388
+        height: 478
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bfc197ec335f0f30800000000000000
+      internalID: 4543942070088355763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121Atlas_7
+      rect:
+        serializedVersion: 2
+        x: 598
+        y: 543
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2787efdb9829a1640800000000000000
+      internalID: 5051511052345178226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121Atlas_8
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 350
+        width: 319
+        height: 226
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5b85fd858f6e3d00800000000000000
+      internalID: 954322790452136794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121Atlas_9
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 199
+        width: 710
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc0d70d0a5cf88ff0800000000000000
+      internalID: -33499533509406516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121Atlas_10
+      rect:
+        serializedVersion: 2
+        x: 765
+        y: 261
+        width: 304
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1f4f67bfd56ccf80800000000000000
+      internalID: -8084975219507245283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121Atlas_11
+      rect:
+        serializedVersion: 2
+        x: 1114
+        y: 265
+        width: 329
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5df6d8f963264f220800000000000000
+      internalID: 2518746078351552469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121Atlas_12
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 0
+        width: 196
+        height: 209
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3fbabd295bc7cfc0800000000000000
+      internalID: -3474585003613307076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121Atlas_13
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 0
+        width: 218
+        height: 222
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 227feda8e502bf9e0800000000000000
+      internalID: -1586638853289085150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121Atlas_14
+      rect:
+        serializedVersion: 2
+        x: 653
+        y: 14
+        width: 279
+        height: 212
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd704f12c32b8e9e0800000000000000
+      internalID: -1591826496938047524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121Atlas_15
+      rect:
+        serializedVersion: 2
+        x: 970
+        y: 13
+        width: 537
+        height: 227
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 033926f990b399cc0800000000000000
+      internalID: -3703864306020740304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Niva2121Atlas_0: -1970910343256076262
+      Niva2121Atlas_1: -2828582139470159779
+      Niva2121Atlas_10: -8084975219507245283
+      Niva2121Atlas_11: 2518746078351552469
+      Niva2121Atlas_12: -3474585003613307076
+      Niva2121Atlas_13: -1586638853289085150
+      Niva2121Atlas_14: -1591826496938047524
+      Niva2121Atlas_15: -3703864306020740304
+      Niva2121Atlas_2: -7064292762898367037
+      Niva2121Atlas_3: 4950319513646606065
+      Niva2121Atlas_4: -2135947683142150199
+      Niva2121Atlas_5: 6585623107708111686
+      Niva2121Atlas_6: 4543942070088355763
+      Niva2121Atlas_7: 5051511052345178226
+      Niva2121Atlas_8: 954322790452136794
+      Niva2121Atlas_9: -33499533509406516
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

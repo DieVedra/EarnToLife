@@ -1,0 +1,546 @@
+fileFormatVersion: 2
+guid: 6949826d36fa29e4f868c85955db59d8
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2343255327711517294
+    second: MoscowOblastFar1_0
+  - first:
+      213: -2479443186095278761
+    second: MoscowOblastFar1_1
+  - first:
+      213: -408390998662978669
+    second: MoscowOblastFar1_2
+  - first:
+      213: -8965283015900714807
+    second: MoscowOblastFar1_3
+  - first:
+      213: -1980950828167755394
+    second: MoscowOblastFar1_4
+  - first:
+      213: -9123946395619094972
+    second: MoscowOblastFar1_5
+  - first:
+      213: 6843833113031539386
+    second: MoscowOblastFar1_6
+  - first:
+      213: -8326156534038316726
+    second: MoscowOblastFar1_7
+  - first:
+      213: -8869893042422058693
+    second: MoscowOblastFar1_8
+  - first:
+      213: -5000673091710949802
+    second: MoscowOblastFar1_9
+  - first:
+      213: 4172066514924214610
+    second: MoscowOblastFar1_10
+  - first:
+      213: -4289692066457357148
+    second: MoscowOblastFar1_11
+  - first:
+      213: -8973102073190870170
+    second: MoscowOblastFar1_12
+  - first:
+      213: 5491094062714196737
+    second: MoscowOblastFar1_13
+  - first:
+      213: 2564852259275099453
+    second: MoscowOblastFar1_14
+  - first:
+      213: -5922597251186400676
+    second: MoscowOblastFar1_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 6
+  spritePivot: {x: 0, y: 0}
+  spritePixelsToUnits: 94.11765
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 29
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 1
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: MoscowOblastFar1_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 62
+        width: 2164
+        height: 575
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 295a6bdc1b51b7fd0800000000000000
+      internalID: -2343255327711517294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MoscowOblastFar1_1
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 495
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75537041f8f379dd0800000000000000
+      internalID: -2479443186095278761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MoscowOblastFar1_2
+      rect:
+        serializedVersion: 2
+        x: 391
+        y: 495
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 393e93bec8a155af0800000000000000
+      internalID: -408390998662978669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MoscowOblastFar1_3
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 509
+        width: 18
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c8256ed89ae49380800000000000000
+      internalID: -8965283015900714807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MoscowOblastFar1_4
+      rect:
+        serializedVersion: 2
+        x: 1409
+        y: 416
+        width: 90
+        height: 224
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e798b81a7bf3284e0800000000000000
+      internalID: -1980950828167755394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MoscowOblastFar1_5
+      rect:
+        serializedVersion: 2
+        x: 2043
+        y: 477
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44e0b6b081b316180800000000000000
+      internalID: -9123946395619094972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MoscowOblastFar1_6
+      rect:
+        serializedVersion: 2
+        x: 2075
+        y: 465
+        width: 12
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abafc44c4fd2afe50800000000000000
+      internalID: 6843833113031539386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MoscowOblastFar1_7
+      rect:
+        serializedVersion: 2
+        x: 2086
+        y: 474
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4939540fbc837c80800000000000000
+      internalID: -8326156534038316726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MoscowOblastFar1_8
+      rect:
+        serializedVersion: 2
+        x: 2106
+        y: 477
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3179bac54fc7e480800000000000000
+      internalID: -8869893042422058693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MoscowOblastFar1_9
+      rect:
+        serializedVersion: 2
+        x: 2094
+        y: 465
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 656e6ba515a0a9ab0800000000000000
+      internalID: -5000673091710949802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MoscowOblastFar1_10
+      rect:
+        serializedVersion: 2
+        x: 2122
+        y: 459
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2591c59046826e930800000000000000
+      internalID: 4172066514924214610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MoscowOblastFar1_11
+      rect:
+        serializedVersion: 2
+        x: 2140
+        y: 446
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a47ff61bc3f774c0800000000000000
+      internalID: -4289692066457357148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MoscowOblastFar1_12
+      rect:
+        serializedVersion: 2
+        x: 1395
+        y: 412
+        width: 15
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 663132ab433297380800000000000000
+      internalID: -8973102073190870170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MoscowOblastFar1_13
+      rect:
+        serializedVersion: 2
+        x: 1897
+        y: 417
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 103165cf4f8443c40800000000000000
+      internalID: 5491094062714196737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MoscowOblastFar1_14
+      rect:
+        serializedVersion: 2
+        x: 1901
+        y: 414
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3d43776a8f289320800000000000000
+      internalID: 2564852259275099453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MoscowOblastFar1_15
+      rect:
+        serializedVersion: 2
+        x: 1996
+        y: 413
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c526457ed25becda0800000000000000
+      internalID: -5922597251186400676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      MoscowOblastFar1_0: -2343255327711517294
+      MoscowOblastFar1_1: -2479443186095278761
+      MoscowOblastFar1_10: 4172066514924214610
+      MoscowOblastFar1_11: -4289692066457357148
+      MoscowOblastFar1_12: -8973102073190870170
+      MoscowOblastFar1_13: 5491094062714196737
+      MoscowOblastFar1_14: 2564852259275099453
+      MoscowOblastFar1_15: -5922597251186400676
+      MoscowOblastFar1_2: -408390998662978669
+      MoscowOblastFar1_3: -8965283015900714807
+      MoscowOblastFar1_4: -1980950828167755394
+      MoscowOblastFar1_5: -9123946395619094972
+      MoscowOblastFar1_6: 6843833113031539386
+      MoscowOblastFar1_7: -8326156534038316726
+      MoscowOblastFar1_8: -8869893042422058693
+      MoscowOblastFar1_9: -5000673091710949802
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

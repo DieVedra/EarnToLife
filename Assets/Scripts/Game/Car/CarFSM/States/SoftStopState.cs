@@ -30,7 +30,10 @@ public class SoftStopState : CarState
     public override void FixedUpdate()
     {
         SetMotorSpeed(FrontWheelJoint);
-        SetMotorSpeed(BackWheelJoint);
+        if (CarBroken == false)
+        {
+            SetMotorSpeed(BackWheelJoint);
+        }
     }
 
     public override void Exit()

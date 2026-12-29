@@ -18,6 +18,10 @@ public class CarAudio : MonoBehaviour
     [SerializeField, BoxGroup("AudioSources")] private AudioSource _backSuspension;
     [SerializeField, BoxGroup("AudioSources")] private AudioSource _frictionAudioSource;
 
+    private const float _fullRollingSpeed = 40f;
+    private const float _groundVolume = 0.65f;
+    private const float _asphaltVolume = 0.35f;
+    private AudioPlayer _rollingAudio;
     private IGlobalAudio _globalAudio;
     private CarAudioClipProvider _carAudioClipProvider;
     private TimeScalePitchHandler _timeScalePitchHandler;
@@ -47,7 +51,23 @@ public class CarAudio : MonoBehaviour
         InitHotWheelAudio();
         InitSuspensionAudio(onCarBrokenIntoTwoPartsReactiveCommand);
         InitWheelsAudio();
+        _rollingAudio = new AudioPlayer(_frictionAudioSource, globalAudio.SoundReactiveProperty, globalAudio.AudioPauseReactiveProperty);
+        _rollingAudio.SetVolume(0f);
+        _rollingAudio.TryPlayClip(carAudioClipProvider.CarDefaultAudioClipProvider.FrictionAudioClip);
     }
+    public void UpdateRollingAudio(GroundAnalyzer ground, float speed)
+    {
+        bool onGround = ground.FrontWheelOnGroundReactiveProperty.Value || ground.BackWheelOnGroundReactiveProperty.Value;
+        bool onAsphalt = ground.FrontWheelOnAsphaltReactiveProperty.Value || ground.BackWheelOnAsphaltReactiveProperty.Value;
+        float volume = onGround ? _groundVolume : onAsphalt ? _asphaltVolume : 0f;
+        _rollingAudio.SetVolume(volume * Mathf.Clamp01(speed / _fullRollingSpeed));
+    }
+
+    public void StopRollingAudio()
+    {
+        _rollingAudio.StopPlay();
+    }
+
     public void Dispose()
     {
         EngineAudioHandler.Dispose();

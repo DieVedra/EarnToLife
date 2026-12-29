@@ -1,0 +1,1118 @@
+fileFormatVersion: 2
+guid: aa53e9fd4d164ceea4bae584f1d3446a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5603302000000000000
+    second: RearWell
+  - first:
+      213: 5603302000000000001
+    second: RearUpperMount
+  - first:
+      213: 5603302000000000002
+    second: RearInsideCylinder
+  - first:
+      213: 5603302000000000003
+    second: RearSpring
+  - first:
+      213: 5603302000000000004
+    second: RearLowerMount
+  - first:
+      213: 5603302000000000005
+    second: RearWheel
+  - first:
+      213: 5603302000000000006
+    second: FrontWell
+  - first:
+      213: 5603302000000000007
+    second: FrontUpperMount
+  - first:
+      213: 5603302000000000008
+    second: FrontInsideCylinder
+  - first:
+      213: 5603302000000000009
+    second: FrontSpring
+  - first:
+      213: 5603302000000000010
+    second: FrontLowerMount
+  - first:
+      213: 5603302000000000011
+    second: FrontWheel
+  - first:
+      213: 5603302000000000012
+    second: Turbojet
+  - first:
+      213: 5603302000000000013
+    second: Shell
+  - first:
+      213: 5603302000000000014
+    second: CabinShade
+  - first:
+      213: 5603302000000000015
+    second: SeatBase
+  - first:
+      213: 5603302000000000016
+    second: Headrest
+  - first:
+      213: 5603302000000000017
+    second: SeatBack
+  - first:
+      213: 5603302000000000018
+    second: SteeringWheel
+  - first:
+      213: 5603302000000000019
+    second: Dashboard
+  - first:
+      213: 5603302000000000020
+    second: DoorGlass
+  - first:
+      213: 5603302000000000021
+    second: Windshield
+  - first:
+      213: 5603302000000000022
+    second: Chassis
+  - first:
+      213: 5603302000000000023
+    second: RearMudguard
+  - first:
+      213: 5603302000000000024
+    second: FuelTank
+  - first:
+      213: 5603302000000000025
+    second: DropSide
+  - first:
+      213: 5603302000000000026
+    second: Roof
+  - first:
+      213: 5603302000000000027
+    second: Sill
+  - first:
+      213: 5603302000000000028
+    second: Hood
+  - first:
+      213: 5603302000000000029
+    second: Front
+  - first:
+      213: 5603302000000000030
+    second: Door
+  - first:
+      213: 5603302000000000031
+    second: RearBumper
+  - first:
+      213: 5603302000000000032
+    second: FrontBumper
+  - first:
+      213: 5603302000000000033
+    second: RearLight
+  - first:
+      213: 5603302000000000034
+    second: FrontSignal
+  - first:
+      213: 5603302000000000035
+    second: RearviewMirror
+  - first:
+      213: 5603302000000000036
+    second: SideGun
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 4096
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: 0
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Server
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: RearWell
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 125
+        width: 351
+        height: 119
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0006c3f3b7de2cd40800000000000000
+      internalID: 5603302000000000000
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RearUpperMount
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 254
+        width: 59
+        height: 46
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1006c3f3b7de2cd40800000000000000
+      internalID: 5603302000000000001
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RearInsideCylinder
+      rect:
+        serializedVersion: 2
+        x: 895
+        y: 124
+        width: 35
+        height: 100
+      alignment: 9
+      pivot: {x: 0.5, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2006c3f3b7de2cd40800000000000000
+      internalID: 5603302000000000002
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RearSpring
+      rect:
+        serializedVersion: 2
+        x: 962
+        y: 124
+        width: 59
+        height: 100
+      alignment: 9
+      pivot: {x: 0.5, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3006c3f3b7de2cd40800000000000000
+      internalID: 5603302000000000003
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RearLowerMount
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 50
+        width: 59
+        height: 62
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4006c3f3b7de2cd40800000000000000
+      internalID: 5603302000000000004
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RearWheel
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 35
+        width: 293
+        height: 293
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5006c3f3b7de2cd40800000000000000
+      internalID: 5603302000000000005
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontWell
+      rect:
+        serializedVersion: 2
+        x: 1780
+        y: 96
+        width: 345
+        height: 153
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6006c3f3b7de2cd40800000000000000
+      internalID: 5603302000000000006
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontUpperMount
+      rect:
+        serializedVersion: 2
+        x: 1418
+        y: 254
+        width: 59
+        height: 46
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7006c3f3b7de2cd40800000000000000
+      internalID: 5603302000000000007
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontInsideCylinder
+      rect:
+        serializedVersion: 2
+        x: 1509
+        y: 124
+        width: 35
+        height: 100
+      alignment: 9
+      pivot: {x: 0.5, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8006c3f3b7de2cd40800000000000000
+      internalID: 5603302000000000008
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontSpring
+      rect:
+        serializedVersion: 2
+        x: 1576
+        y: 124
+        width: 59
+        height: 100
+      alignment: 9
+      pivot: {x: 0.5, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9006c3f3b7de2cd40800000000000000
+      internalID: 5603302000000000009
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontLowerMount
+      rect:
+        serializedVersion: 2
+        x: 1418
+        y: 50
+        width: 59
+        height: 62
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a006c3f3b7de2cd40800000000000000
+      internalID: 5603302000000000010
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontWheel
+      rect:
+        serializedVersion: 2
+        x: 2160
+        y: 35
+        width: 293
+        height: 293
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b006c3f3b7de2cd40800000000000000
+      internalID: 5603302000000000011
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Turbojet
+      rect:
+        serializedVersion: 2
+        x: 1212
+        y: 1035
+        width: 478
+        height: 394
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c006c3f3b7de2cd40800000000000000
+      internalID: 5603302000000000012
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shell
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 1482
+        width: 1976
+        height: 650
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d006c3f3b7de2cd40800000000000000
+      internalID: 5603302000000000013
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CabinShade
+      rect:
+        serializedVersion: 2
+        x: 1722
+        y: 1195
+        width: 313
+        height: 234
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e006c3f3b7de2cd40800000000000000
+      internalID: 5603302000000000014
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeatBase
+      rect:
+        serializedVersion: 2
+        x: 1289
+        y: 328
+        width: 193
+        height: 221
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f006c3f3b7de2cd40800000000000000
+      internalID: 5603302000000000015
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Headrest
+      rect:
+        serializedVersion: 2
+        x: 1558
+        y: 448
+        width: 61
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0106c3f3b7de2cd40800000000000000
+      internalID: 5603302000000000016
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SeatBack
+      rect:
+        serializedVersion: 2
+        x: 1654
+        y: 313
+        width: 113
+        height: 227
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1106c3f3b7de2cd40800000000000000
+      internalID: 5603302000000000017
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SteeringWheel
+      rect:
+        serializedVersion: 2
+        x: 1804
+        y: 377
+        width: 123
+        height: 163
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2106c3f3b7de2cd40800000000000000
+      internalID: 5603302000000000018
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dashboard
+      rect:
+        serializedVersion: 2
+        x: 1960
+        y: 360
+        width: 118
+        height: 180
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3106c3f3b7de2cd40800000000000000
+      internalID: 5603302000000000019
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DoorGlass
+      rect:
+        serializedVersion: 2
+        x: 2070
+        y: 1195
+        width: 313
+        height: 234
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4106c3f3b7de2cd40800000000000000
+      internalID: 5603302000000000020
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Windshield
+      rect:
+        serializedVersion: 2
+        x: 1722
+        y: 941
+        width: 242
+        height: 215
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5106c3f3b7de2cd40800000000000000
+      internalID: 5603302000000000021
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Chassis
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 396
+        width: 1164
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6106c3f3b7de2cd40800000000000000
+      internalID: 5603302000000000022
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RearMudguard
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 828
+        width: 392
+        height: 174
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7106c3f3b7de2cd40800000000000000
+      internalID: 5603302000000000023
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FuelTank
+      rect:
+        serializedVersion: 2
+        x: 1080
+        y: 868
+        width: 244
+        height: 134
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8106c3f3b7de2cd40800000000000000
+      internalID: 5603302000000000024
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DropSide
+      rect:
+        serializedVersion: 2
+        x: 998
+        y: 589
+        width: 1195
+        height: 207
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9106c3f3b7de2cd40800000000000000
+      internalID: 5603302000000000025
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Roof
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 828
+        width: 596
+        height: 601
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a106c3f3b7de2cd40800000000000000
+      internalID: 5603302000000000026
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sill
+      rect:
+        serializedVersion: 2
+        x: 2090
+        y: 1463
+        width: 319
+        height: 71
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b106c3f3b7de2cd40800000000000000
+      internalID: 5603302000000000027
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hood
+      rect:
+        serializedVersion: 2
+        x: 1356
+        y: 872
+        width: 261
+        height: 130
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c106c3f3b7de2cd40800000000000000
+      internalID: 5603302000000000028
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Front
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 1034
+        width: 524
+        height: 395
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d106c3f3b7de2cd40800000000000000
+      internalID: 5603302000000000029
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Door
+      rect:
+        serializedVersion: 2
+        x: 2040
+        y: 1564
+        width: 419
+        height: 563
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e106c3f3b7de2cd40800000000000000
+      internalID: 5603302000000000030
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RearBumper
+      rect:
+        serializedVersion: 2
+        x: 2220
+        y: 681
+        width: 228
+        height: 39
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f106c3f3b7de2cd40800000000000000
+      internalID: 5603302000000000031
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontBumper
+      rect:
+        serializedVersion: 2
+        x: 2000
+        y: 891
+        width: 220
+        height: 265
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0206c3f3b7de2cd40800000000000000
+      internalID: 5603302000000000032
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RearLight
+      rect:
+        serializedVersion: 2
+        x: 2272
+        y: 933
+        width: 71
+        height: 71
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1206c3f3b7de2cd40800000000000000
+      internalID: 5603302000000000033
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontSignal
+      rect:
+        serializedVersion: 2
+        x: 2380
+        y: 962
+        width: 49
+        height: 28
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2206c3f3b7de2cd40800000000000000
+      internalID: 5603302000000000034
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RearviewMirror
+      rect:
+        serializedVersion: 2
+        x: 2272
+        y: 1036
+        width: 102
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3206c3f3b7de2cd40800000000000000
+      internalID: 5603302000000000035
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SideGun
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 587
+        width: 932
+        height: 209
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4206c3f3b7de2cd40800000000000000
+      internalID: 5603302000000000036
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID:
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      RearWell: 5603302000000000000
+      RearUpperMount: 5603302000000000001
+      RearInsideCylinder: 5603302000000000002
+      RearSpring: 5603302000000000003
+      RearLowerMount: 5603302000000000004
+      RearWheel: 5603302000000000005
+      FrontWell: 5603302000000000006
+      FrontUpperMount: 5603302000000000007
+      FrontInsideCylinder: 5603302000000000008
+      FrontSpring: 5603302000000000009
+      FrontLowerMount: 5603302000000000010
+      FrontWheel: 5603302000000000011
+      Turbojet: 5603302000000000012
+      Shell: 5603302000000000013
+      CabinShade: 5603302000000000014
+      SeatBase: 5603302000000000015
+      Headrest: 5603302000000000016
+      SeatBack: 5603302000000000017
+      SteeringWheel: 5603302000000000018
+      Dashboard: 5603302000000000019
+      DoorGlass: 5603302000000000020
+      Windshield: 5603302000000000021
+      Chassis: 5603302000000000022
+      RearMudguard: 5603302000000000023
+      FuelTank: 5603302000000000024
+      DropSide: 5603302000000000025
+      Roof: 5603302000000000026
+      Sill: 5603302000000000027
+      Hood: 5603302000000000028
+      Front: 5603302000000000029
+      Door: 5603302000000000030
+      RearBumper: 5603302000000000031
+      FrontBumper: 5603302000000000032
+      RearLight: 5603302000000000033
+      FrontSignal: 5603302000000000034
+      RearviewMirror: 5603302000000000035
+      SideGun: 5603302000000000036
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

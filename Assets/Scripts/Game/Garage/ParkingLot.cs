@@ -4,6 +4,7 @@ using NaughtyAttributes;
 public class ParkingLot : MonoBehaviour
 {
     [SerializeField, Expandable] private ParkingLotConfiguration _parkingLotConfiguration;
+    [SerializeField] private BoxCollider2D _floor;
     private readonly CarConfigurationProvider _carConfigurationProvider = new CarConfigurationProvider();
     private CarInGarage _carInGarage;
     private bool _isBlocked;
@@ -27,7 +28,7 @@ public class ParkingLot : MonoBehaviour
 
     public void SetCarConfiguration()
     {
-        _carInGarage.Cunstruct(_carConfigurationProvider.GetCarConfiguration(_parkingLotConfiguration));
+        _carInGarage.Cunstruct(_carConfigurationProvider.GetCarConfiguration(_parkingLotConfiguration), _floor);
     }
 
     [Button("ResetLotConfigurations")]

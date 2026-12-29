@@ -1,0 +1,1558 @@
+fileFormatVersion: 2
+guid: a4ae740f40439d84a88c572ff9f7f5b1
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7119953544072795709
+    second: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+      23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_0"
+  - first:
+      213: 6019264346663952343
+    second: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+      23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_1"
+  - first:
+      213: -6319418656153944234
+    second: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+      23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_2"
+  - first:
+      213: -139186138077621641
+    second: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+      23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_3"
+  - first:
+      213: 6777501044576857958
+    second: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+      23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_4"
+  - first:
+      213: 526866663827361588
+    second: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+      23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_5"
+  - first:
+      213: 2808008182484533897
+    second: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+      23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_6"
+  - first:
+      213: 1654882058428427006
+    second: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+      23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_7"
+  - first:
+      213: -5946998791052408782
+    second: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+      23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_8"
+  - first:
+      213: -8028531433831732079
+    second: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+      23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_9"
+  - first:
+      213: 3886487831365766857
+    second: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+      23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_10"
+  - first:
+      213: -3370585647268001149
+    second: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+      23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_11"
+  - first:
+      213: 1205122224653743624
+    second: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+      23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_12"
+  - first:
+      213: 718547743991529131
+    second: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+      23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_13"
+  - first:
+      213: 8846547343399390665
+    second: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+      23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_14"
+  - first:
+      213: 7911194265156064534
+    second: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+      23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_15"
+  - first:
+      213: -8383470735634643723
+    second: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+      23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_16"
+  - first:
+      213: -6156412064512775272
+    second: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+      23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_17"
+  - first:
+      213: 2348417866297747478
+    second: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+      23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_18"
+  - first:
+      213: 2026762921837577889
+    second: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+      23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_19"
+  - first:
+      213: -9212308017643081830
+    second: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+      23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_20"
+  - first:
+      213: 640799279083652970
+    second: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+      23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_21"
+  - first:
+      213: 8422819579547148937
+    second: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+      23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_22"
+  - first:
+      213: -1593307723044827600
+    second: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+      23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_23"
+  - first:
+      213: -2289563867542291317
+    second: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+      23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_24"
+  - first:
+      213: -5625146495556248771
+    second: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+      23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_25"
+  - first:
+      213: 6354083132009572925
+    second: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+      23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_26"
+  - first:
+      213: 1329664471837148046
+    second: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+      23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_27"
+  - first:
+      213: -4091002124336966898
+    second: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+      23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_28"
+  - first:
+      213: 3022197896651243275
+    second: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+      23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_29"
+  - first:
+      213: 7606583181482479575
+    second: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+      23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_30"
+  - first:
+      213: -631676278001280200
+    second: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+      23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_31"
+  - first:
+      213: 2888546406646430500
+    second: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+      23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_32"
+  - first:
+      213: -668772147160670228
+    second: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+      23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_33"
+  - first:
+      213: 2435470119078153605
+    second: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+      23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_34"
+  - first:
+      213: 8391610823216142542
+    second: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+      23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_35"
+  - first:
+      213: -2949591334199622962
+    second: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+      23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_36"
+  - first:
+      213: -8171672789558589749
+    second: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+      23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_37"
+  - first:
+      213: 711608158256360633
+    second: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+      23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_38"
+  - first:
+      213: 755778271714637848
+    second: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+      23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_39"
+  - first:
+      213: 1367951246907198764
+    second: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+      23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_40"
+  - first:
+      213: -2567465985175677180
+    second: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+      23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_41"
+  - first:
+      213: 7396031165690779369
+    second: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+      23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_42"
+  - first:
+      213: -621820736242378697
+    second: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+      23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_43"
+  - first:
+      213: -91823818876324611
+    second: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+      23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_44"
+  - first:
+      213: 6548734025525718484
+    second: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+      23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_45"
+  - first:
+      213: 1340017796864336400
+    second: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+      23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_46"
+  - first:
+      213: -3619061834620011870
+    second: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+      23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_47"
+  - first:
+      213: -8653991746263414429
+    second: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+      23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_48"
+  - first:
+      213: 9096430726268181603
+    second: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+      23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_49"
+  - first:
+      213: 9201059302856860367
+    second: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+      23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_50"
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+        23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_0"
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1900
+        height: 804
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c9e14c89f7d03d90800000000000000
+      internalID: -7119953544072795709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+        23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_1"
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 600
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7df14182809b88350800000000000000
+      internalID: 6019264346663952343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+        23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_2"
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 316
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65fb7f4c63aec48a0800000000000000
+      internalID: -6319418656153944234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+        23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_3"
+      rect:
+        serializedVersion: 2
+        x: 476
+        y: 145
+        width: 7
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7729932e1f2811ef0800000000000000
+      internalID: -139186138077621641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+        23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_4"
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 124
+        width: 19
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66fa7d29a458e0e50800000000000000
+      internalID: 6777501044576857958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+        23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_5"
+      rect:
+        serializedVersion: 2
+        x: 1318
+        y: 127
+        width: 22
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43fcc65707ecf4700800000000000000
+      internalID: 526866663827361588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+        23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_6"
+      rect:
+        serializedVersion: 2
+        x: 1334
+        y: 131
+        width: 22
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9828163809c08f620800000000000000
+      internalID: 2808008182484533897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+        23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_7"
+      rect:
+        serializedVersion: 2
+        x: 1463
+        y: 123
+        width: 44
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efa2bc5d67257f610800000000000000
+      internalID: 1654882058428427006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+        23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_8"
+      rect:
+        serializedVersion: 2
+        x: 431
+        y: 116
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 238c4abab14087da0800000000000000
+      internalID: -5946998791052408782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+        23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_9"
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 131
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19ce66aa23de49090800000000000000
+      internalID: -8028531433831732079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+        23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_10"
+      rect:
+        serializedVersion: 2
+        x: 1308
+        y: 122
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ce4f6457149fe530800000000000000
+      internalID: 3886487831365766857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+        23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_11"
+      rect:
+        serializedVersion: 2
+        x: 1554
+        y: 128
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38a8f8146364931d0800000000000000
+      internalID: -3370585647268001149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+        23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_12"
+      rect:
+        serializedVersion: 2
+        x: 1314
+        y: 117
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8063a6f374479b010800000000000000
+      internalID: 1205122224653743624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+        23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_13"
+      rect:
+        serializedVersion: 2
+        x: 1486
+        y: 116
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: baef5cabd5bc8f900800000000000000
+      internalID: 718547743991529131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+        23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_14"
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 66
+        width: 44
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cd0ff310ff35ca70800000000000000
+      internalID: 8846547343399390665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+        23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_15"
+      rect:
+        serializedVersion: 2
+        x: 655
+        y: 0
+        width: 170
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6151cb3d4453acd60800000000000000
+      internalID: 7911194265156064534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+        23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_16"
+      rect:
+        serializedVersion: 2
+        x: 748
+        y: 72
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f44d9198cde7ab80800000000000000
+      internalID: -8383470735634643723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+        23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_17"
+      rect:
+        serializedVersion: 2
+        x: 949
+        y: 68
+        width: 18
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89b69cb68d7009aa0800000000000000
+      internalID: -6156412064512775272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+        23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_18"
+      rect:
+        serializedVersion: 2
+        x: 1051
+        y: 0
+        width: 182
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 618abd06b91479020800000000000000
+      internalID: 2348417866297747478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+        23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_19"
+      rect:
+        serializedVersion: 2
+        x: 1097
+        y: 72
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a6cf00a322802c10800000000000000
+      internalID: 2026762921837577889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+        23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_20"
+      rect:
+        serializedVersion: 2
+        x: 1105
+        y: 76
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9fa6e6baae472080800000000000000
+      internalID: -9212308017643081830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+        23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_21"
+      rect:
+        serializedVersion: 2
+        x: 1209
+        y: 74
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a678b1a9c8394e800800000000000000
+      internalID: 640799279083652970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+        23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_22"
+      rect:
+        serializedVersion: 2
+        x: 1351
+        y: 78
+        width: 27
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 982ec1618cdd3e470800000000000000
+      internalID: 8422819579547148937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+        23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_23"
+      rect:
+        serializedVersion: 2
+        x: 1355
+        y: 72
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03ec60e411f63e9e0800000000000000
+      internalID: -1593307723044827600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+        23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_24"
+      rect:
+        serializedVersion: 2
+        x: 1514
+        y: 79
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8c72980bc5d930e0800000000000000
+      internalID: -2289563867542291317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+        23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_25"
+      rect:
+        serializedVersion: 2
+        x: 1532
+        y: 74
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3b16dac0177fe1b0800000000000000
+      internalID: -5625146495556248771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+        23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_26"
+      rect:
+        serializedVersion: 2
+        x: 1546
+        y: 47
+        width: 46
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3a6bb471fc3e2850800000000000000
+      internalID: 6354083132009572925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+        23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_27"
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 56
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e838f42dacae37210800000000000000
+      internalID: 1329664471837148046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+        23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_28"
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 29
+        width: 29
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e03d6833e37d937c0800000000000000
+      internalID: -4091002124336966898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+        23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_29"
+      rect:
+        serializedVersion: 2
+        x: 186
+        y: 64
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0f74d689f001f920800000000000000
+      internalID: 3022197896651243275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+        23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_30"
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 53
+        width: 21
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7df49b62a13009960800000000000000
+      internalID: 7606583181482479575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+        23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_31"
+      rect:
+        serializedVersion: 2
+        x: 953
+        y: 39
+        width: 32
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83b51bc95c5db37f0800000000000000
+      internalID: -631676278001280200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+        23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_32"
+      rect:
+        serializedVersion: 2
+        x: 1272
+        y: 37
+        width: 13
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42b346517ad261820800000000000000
+      internalID: 2888546406646430500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+        23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_33"
+      rect:
+        serializedVersion: 2
+        x: 839
+        y: 7
+        width: 95
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cef10d4864b08b6f0800000000000000
+      internalID: -668772147160670228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+        23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_34"
+      rect:
+        serializedVersion: 2
+        x: 982
+        y: 55
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58d4bbc6b278cc120800000000000000
+      internalID: 2435470119078153605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+        23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_35"
+      rect:
+        serializedVersion: 2
+        x: 1038
+        y: 46
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec81f13459df47470800000000000000
+      internalID: 8391610823216142542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+        23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_36"
+      rect:
+        serializedVersion: 2
+        x: 1578
+        y: 29
+        width: 30
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec206742f42f017d0800000000000000
+      internalID: -2949591334199622962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+        23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_37"
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 29
+        width: 39
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc682ada4e2689e80800000000000000
+      internalID: -8171672789558589749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+        23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_38"
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 31
+        width: 22
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bce32489d320e900800000000000000
+      internalID: 711608158256360633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+        23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_39"
+      rect:
+        serializedVersion: 2
+        x: 818
+        y: 44
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 818728675501d7a00800000000000000
+      internalID: 755778271714637848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+        23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_40"
+      rect:
+        serializedVersion: 2
+        x: 939
+        y: 0
+        width: 108
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2dc4fd4960fbf210800000000000000
+      internalID: 1367951246907198764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+        23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_41"
+      rect:
+        serializedVersion: 2
+        x: 1046
+        y: 38
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40794bc1a478e5cd0800000000000000
+      internalID: -2567465985175677180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+        23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_42"
+      rect:
+        serializedVersion: 2
+        x: 1252
+        y: 28
+        width: 21
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e697bac82bf3a660800000000000000
+      internalID: 7396031165690779369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+        23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_43"
+      rect:
+        serializedVersion: 2
+        x: 822
+        y: 31
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7381d4eb559de57f0800000000000000
+      internalID: -621820736242378697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+        23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_44"
+      rect:
+        serializedVersion: 2
+        x: 937
+        y: 27
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df4f4f529b6c9bef0800000000000000
+      internalID: -91823818876324611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+        23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_45"
+      rect:
+        serializedVersion: 2
+        x: 1042
+        y: 9
+        width: 44
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4dd69f746e6c1ea50800000000000000
+      internalID: 6548734025525718484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+        23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_46"
+      rect:
+        serializedVersion: 2
+        x: 1607
+        y: 33
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 012ecc62613b89210800000000000000
+      internalID: 1340017796864336400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+        23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_47"
+      rect:
+        serializedVersion: 2
+        x: 1648
+        y: 29
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2aafc4f9f6286cdc0800000000000000
+      internalID: -3619061834620011870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+        23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_48"
+      rect:
+        serializedVersion: 2
+        x: 1707
+        y: 23
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3698eca8b58d6e780800000000000000
+      internalID: -8653991746263414429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+        23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_49"
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 17
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36cd923fc830d3e70800000000000000
+      internalID: 9096430726268181603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT
+        23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_50"
+      rect:
+        serializedVersion: 2
+        x: 1645
+        y: 23
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc22618cfaab0bf70800000000000000
+      internalID: 9201059302856860367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT 23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_0": -7119953544072795709
+      "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT 23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_1": 6019264346663952343
+      "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT 23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_10": 3886487831365766857
+      "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT 23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_11": -3370585647268001149
+      "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT 23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_12": 1205122224653743624
+      "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT 23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_13": 718547743991529131
+      "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT 23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_14": 8846547343399390665
+      "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT 23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_15": 7911194265156064534
+      "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT 23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_16": -8383470735634643723
+      "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT 23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_17": -6156412064512775272
+      "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT 23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_18": 2348417866297747478
+      "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT 23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_19": 2026762921837577889
+      "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT 23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_2": -6319418656153944234
+      "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT 23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_20": -9212308017643081830
+      "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT 23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_21": 640799279083652970
+      "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT 23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_22": 8422819579547148937
+      "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT 23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_23": -1593307723044827600
+      "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT 23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_24": -2289563867542291317
+      "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT 23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_25": -5625146495556248771
+      "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT 23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_26": 6354083132009572925
+      "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT 23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_27": 1329664471837148046
+      "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT 23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_28": -4091002124336966898
+      "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT 23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_29": 3022197896651243275
+      "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT 23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_3": -139186138077621641
+      "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT 23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_30": 7606583181482479575
+      "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT 23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_31": -631676278001280200
+      "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT 23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_32": 2888546406646430500
+      "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT 23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_33": -668772147160670228
+      "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT 23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_34": 2435470119078153605
+      "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT 23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_35": 8391610823216142542
+      "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT 23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_36": -2949591334199622962
+      "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT 23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_37": -8171672789558589749
+      "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT 23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_38": 711608158256360633
+      "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT 23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_39": 755778271714637848
+      "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT 23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_4": 6777501044576857958
+      "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT 23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_40": 1367951246907198764
+      "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT 23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_41": -2567465985175677180
+      "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT 23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_42": 7396031165690779369
+      "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT 23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_43": -621820736242378697
+      "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT 23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_44": -91823818876324611
+      "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT 23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_45": 6548734025525718484
+      "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT 23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_46": 1340017796864336400
+      "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT 23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_47": -3619061834620011870
+      "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT 23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_48": -8653991746263414429
+      "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT 23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_49": 9096430726268181603
+      "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT 23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_5": 526866663827361588
+      "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT 23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_50": 9201059302856860367
+      "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT 23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_6": 2808008182484533897
+      "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT 23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_7": 1654882058428427006
+      "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT 23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_8": -5946998791052408782
+      "\u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 ChatGPT 23 \u0434\u0435\u043A. 2026 \u0433., 02_05_00_9": -8028531433831732079
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

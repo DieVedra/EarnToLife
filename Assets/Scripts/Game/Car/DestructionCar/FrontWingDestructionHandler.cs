@@ -3,6 +3,9 @@ using UnityEngine;
 
 public class FrontWingDestructionHandler : DestructionHandler, IDispose
 {
+    private readonly FrontWingRef _frontWingRef;
+    private readonly FrontDoorDestructionHandler _frontDoor;
+    private readonly CabineDestructionHandler _cabine;
     private readonly ArmoredFrontFrameRef _armoredFrontFrameRef;
     private readonly GlassDestructionHandler _glassDestructionHandler;
     private readonly HotWheelDestructionHandler _hotWheelDestructionHandler;
@@ -17,20 +20,23 @@ public class FrontWingDestructionHandler : DestructionHandler, IDispose
     private readonly Transform _armoredFrontNormal;
     private readonly Transform _armoredFrontDamaged;
     private readonly Collider2D _wingDamaged1Collider;
-    private readonly Collider2D _wingDamaged2Collider;
+    private readonly Collider2D _damagedBody;
     private readonly Collider2D _armoredFrontDamagedCollider;
     private readonly bool _isArmored;
-    private Transform _damaged2Hood;
-    private bool _lighterBroken;
+    private readonly Transform _damaged2Hood;
     public event Action OnEngineBroken;
 
     public FrontWingDestructionHandler(FrontWingRef frontWingRef, ArmoredFrontFrameRef armoredFrontFrameRef, 
         GlassDestructionHandler glassDestructionHandler, HotWheelDestructionHandler hotWheelDestructionHandler,
         BumperDestructionHandler bumperDestructionFrontHandler, DestructionHandlerContent destructionHandlerContent,
         DestructionEffectsHandler destructionEffectsHandler, DestructionAudioHandler destructionAudioHandler,
+        FrontDoorDestructionHandler frontDoor, CabineDestructionHandler cabine,
         int strength, bool isArmored)
         :base(frontWingRef, destructionHandlerContent, destructionAudioHandler, strength)
     {
+        _frontWingRef = frontWingRef;
+        _frontDoor = frontDoor;
+        _cabine = cabine;
         _glassDestructionHandler = glassDestructionHandler;
         _hotWheelDestructionHandler = hotWheelDestructionHandler;
         _bumperDestructionFrontHandler = bumperDestructionFrontHandler;
@@ -44,7 +50,7 @@ public class FrontWingDestructionHandler : DestructionHandler, IDispose
         _bottomNormal = frontWingRef.BottomNormal;
         _bottomDamaged = frontWingRef.BottomDamaged;
         _wingDamaged1Collider = _wingDamaged1.GetComponent<Collider2D>();
-        _wingDamaged2Collider = _wingDamaged2.GetComponent<Collider2D>();
+        _damagedBody = frontWingRef.DamagedBody;
         _bottomDamaged.gameObject.SetActive(false);
         _isArmored = isArmored;
         if (_isArmored == true)
@@ -67,23 +73,22 @@ public class FrontWingDestructionHandler : DestructionHandler, IDispose
         if (ImpulseNormalValue > MaxStrength)
         {
             PlayEffect();
-            DestructionMode3AndSubscribe();
+            DestructionMode3();
         }
         else if (ImpulseNormalValue > HalfStrength)
         {
             PlayEffect();
             RecalculateStrength();
-            DestructionMode2AndSubscribe();
+            if (DestructionMode != DestructionMode.Mode2)
+            {
+                DestructionMode2AndSubscribe();
+            }
         }
         else if (ImpulseNormalValue > MinStrength)
         {
             PlayEffect();
             RecalculateStrength();
-            if (DestructionMode == DestructionMode.Mode2)
-            {
-                DestructionMode2AndSubscribe();
-            }
-            else
+            if (DestructionMode == DestructionMode.ModeDefault)
             {
                 DestructionMode1AndSubscribe();
             }
@@ -112,7 +117,8 @@ public class FrontWingDestructionHandler : DestructionHandler, IDispose
     {
         CompositeDisposable.Clear();
         _bumperDestructionFrontHandler.TryThrow().Forget();
-        ThrowLighter();
+        _lighterWingNormal.gameObject.SetActive(true);
+        ThrowPart(_lighterWingNormal);
         SwitchSprites1();
         TrySwitchSpriteArmoredFrame();
         _glassDestructionHandler?.TryBreakGlassFromWings();
@@ -123,7 +129,8 @@ public class FrontWingDestructionHandler : DestructionHandler, IDispose
     private void DestructionMode2AndSubscribe()
     {
         DestructionMode2();
-        SubscribeCollider(_wingDamaged2Collider, CollisionHandling, TrySwitchMode);
+        Collider2D collider = _damagedBody != null ? _damagedBody : _wingDamaged2.GetComponent<Collider2D>();
+        SubscribeCollider(collider, CollisionHandling, TrySwitchMode);
     }
     private void DestructionMode2()
     {
@@ -146,19 +153,65 @@ public class FrontWingDestructionHandler : DestructionHandler, IDispose
             _hotWheelDestructionHandler.Destruct();
         }
         _glassDestructionHandler?.TryThrowGlass();
-        ThrowHood();
+        ThrowPart(_damaged2Hood);
+        if (_damagedBody != null)
+        {
+            ThrowPart(_wingDamaged2);
+            _damagedBody.gameObject.SetActive(true);
+        }
         DestructionMode = DestructionMode.Mode2;
         StartSmoke(DestructionMode);
     }
-    private void DestructionMode3AndSubscribe()
+    private void DestructionMode3()
     {
+        if (DestructionMode == DestructionMode.Mode3)
+        {
+            return;
+        }
+        CompositeDisposable.Clear();
         if (DestructionMode != DestructionMode.Mode2)
         {
             DestructionMode2();
         }
         DestructionMode = DestructionMode.Mode3;
+        if (_frontWingRef.EngineOutsideFront)
+        {
+            BreakCab();
+            return;
+        }
         StartFire();
         OnEngineBroken?.Invoke();
+    }
+
+    private void BreakCab()
+    {
+        _cabine.ExposeDriver();
+        _frontDoor.BreakCabDoor();
+        ThrowPart(_damagedBody != null ? _damagedBody.transform : _wingDamaged2);
+        Rigidbody2D body = _frontWingRef.GetComponentInParent<Rigidbody2D>();
+        foreach (Transform part in _frontWingRef.CabParts)
+        {
+            if (part == null || part.GetComponentInParent<Rigidbody2D>(true) != body)
+            {
+                continue;
+            }
+            if (part.gameObject.activeInHierarchy)
+            {
+                ThrowPart(part);
+            }
+            else
+            {
+                // Later roof damage must not restore a section of the lost cab.
+                part.gameObject.SetActive(false);
+            }
+        }
+        foreach (GameObject part in _frontWingRef.ExposedCabParts)
+        {
+            if (part != null && part.GetComponentInParent<Rigidbody2D>(true) == body)
+            {
+                part.SetActive(true);
+            }
+        }
     }
     private void SwitchSprites1()
     {
@@ -179,24 +232,7 @@ public class FrontWingDestructionHandler : DestructionHandler, IDispose
             _armoredFrontDamaged.gameObject.SetActive(true);
         }
     }
-    private void ThrowLighter()
-    {
-        if (_lighterBroken == false)
-        {
-            _lighterBroken = true;
-            _lighterWingNormal.gameObject.SetActive(true);
-            TryAddRigidBody(_lighterWingNormal.gameObject);
-            SetParentDebris(_lighterWingNormal);
-            SetCarDebrisLayerNonInteractableWithCar(_lighterWingNormal);
-        }
-    }
 
-    private void ThrowHood()
-    {
-        TryAddRigidBody(_damaged2Hood.gameObject);
-        SetParentDebris(_damaged2Hood);
-        SetCarDebrisLayerNonInteractableWithCar(_damaged2Hood);
-    }
     private void SwitchBottom()
     {
         _bottomNormal.gameObject.SetActive(false);
@@ -205,7 +241,10 @@ public class FrontWingDestructionHandler : DestructionHandler, IDispose
 
     private void StartSmoke(DestructionMode destructionMode)
     {
-        _destructionEffectsHandler.TryPlayEngineSmokeEffect(destructionMode);
+        if (_frontWingRef.EngineOutsideFront == false)
+        {
+            _destructionEffectsHandler.TryPlayEngineSmokeEffect(destructionMode);
+        }
     }
     private void StartFire()
     {

@@ -1,0 +1,884 @@
+fileFormatVersion: 2
+guid: 00700e81784f68846a37cdf1e5b63697
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7805729532901900213
+    second: Niva2121ArmorUpgrades_0
+  - first:
+      213: 8901894692651588021
+    second: Niva2121ArmorUpgrades_1
+  - first:
+      213: 7316686758888545466
+    second: Niva2121ArmorUpgrades_2
+  - first:
+      213: 1112774880862994801
+    second: Niva2121ArmorUpgrades_3
+  - first:
+      213: -1076960114324598197
+    second: Niva2121ArmorUpgrades_4
+  - first:
+      213: -5842010893502316329
+    second: Niva2121ArmorUpgrades_5
+  - first:
+      213: 7135970242563737258
+    second: Niva2121ArmorUpgrades_6
+  - first:
+      213: -3572616544802502597
+    second: Niva2121ArmorUpgrades_7
+  - first:
+      213: -8861667031862141028
+    second: Niva2121ArmorUpgrades_8
+  - first:
+      213: 6175763370182473366
+    second: Niva2121ArmorUpgrades_9
+  - first:
+      213: 1974690926864099127
+    second: Niva2121ArmorUpgrades_10
+  - first:
+      213: 8378861762716903067
+    second: Niva2121ArmorUpgrades_11
+  - first:
+      213: -955573711995928840
+    second: Niva2121ArmorUpgrades_12
+  - first:
+      213: -4687688562407917321
+    second: Niva2121ArmorUpgrades_13
+  - first:
+      213: 2920806643872060815
+    second: Niva2121ArmorUpgrades_14
+  - first:
+      213: -2787326553432865115
+    second: Niva2121ArmorUpgrades_15
+  - first:
+      213: 7918344049865142991
+    second: Niva2121ArmorUpgrades_16
+  - first:
+      213: -536425983315889525
+    second: Niva2121ArmorUpgrades_17
+  - first:
+      213: -4560516537091008146
+    second: Niva2121ArmorUpgrades_18
+  - first:
+      213: 7022671176792834044
+    second: Niva2121ArmorUpgrades_19
+  - first:
+      213: 997692402576130263
+    second: Niva2121ArmorUpgrades_20
+  - first:
+      213: -5908455669797434081
+    second: Niva2121ArmorUpgrades_21
+  - first:
+      213: -5612148444360603451
+    second: Niva2121ArmorUpgrades_22
+  - first:
+      213: -1460390283439844916
+    second: Niva2121ArmorUpgrades_23
+  - first:
+      213: -3452091175604469603
+    second: Niva2121ArmorUpgrades_24
+  - first:
+      213: -757668161283024807
+    second: Niva2121ArmorUpgrades_25
+  - first:
+      213: -460215438679065315
+    second: Niva2121ArmorUpgrades_26
+  - first:
+      213: -4633937593383539244
+    second: Niva2121ArmorUpgrades_27
+  - first:
+      213: 4367561497410474653
+    second: Niva2121ArmorUpgrades_28
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Niva2121ArmorUpgrades_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 911
+        width: 49
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b404b9aa85a7ca390800000000000000
+      internalID: -7805729532901900213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121ArmorUpgrades_1
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 583
+        width: 524
+        height: 430
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b9de670f02e98b70800000000000000
+      internalID: 8901894692651588021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121ArmorUpgrades_2
+      rect:
+        serializedVersion: 2
+        x: 618
+        y: 483
+        width: 899
+        height: 530
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abc1b5c77d71a8560800000000000000
+      internalID: 7316686758888545466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121ArmorUpgrades_3
+      rect:
+        serializedVersion: 2
+        x: 1446
+        y: 927
+        width: 59
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17101d0cbde517f00800000000000000
+      internalID: 1112774880862994801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121ArmorUpgrades_4
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 151
+        width: 494
+        height: 418
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b421b646b7edd01f0800000000000000
+      internalID: -1076960114324598197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121ArmorUpgrades_5
+      rect:
+        serializedVersion: 2
+        x: 606
+        y: 211
+        width: 397
+        height: 361
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d005de6b020deea0800000000000000
+      internalID: -5842010893502316329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121ArmorUpgrades_6
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 567
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa605cba02f080360800000000000000
+      internalID: 7135970242563737258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121ArmorUpgrades_7
+      rect:
+        serializedVersion: 2
+        x: 1211
+        y: 549
+        width: 36
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b380d585e248b6ec0800000000000000
+      internalID: -3572616544802502597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121ArmorUpgrades_8
+      rect:
+        serializedVersion: 2
+        x: 1246
+        y: 561
+        width: 67
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9f111029c8050580800000000000000
+      internalID: -8861667031862141028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121ArmorUpgrades_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 487
+        width: 71
+        height: 77
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69678988018b4b550800000000000000
+      internalID: 6175763370182473366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121ArmorUpgrades_10
+      rect:
+        serializedVersion: 2
+        x: 1150
+        y: 551
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 737ebe48fe2876b10800000000000000
+      internalID: 1974690926864099127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121ArmorUpgrades_11
+      rect:
+        serializedVersion: 2
+        x: 1160
+        y: 543
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9628dc4162b74470800000000000000
+      internalID: 8378861762716903067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121ArmorUpgrades_12
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 546
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fef7c395ce1db2f0800000000000000
+      internalID: -955573711995928840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121ArmorUpgrades_13
+      rect:
+        serializedVersion: 2
+        x: 1232
+        y: 543
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f8b304c61cf1feb0800000000000000
+      internalID: -4687688562407917321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121ArmorUpgrades_14
+      rect:
+        serializedVersion: 2
+        x: 1446
+        y: 542
+        width: 17
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f855891ea2ac88820800000000000000
+      internalID: 2920806643872060815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121ArmorUpgrades_15
+      rect:
+        serializedVersion: 2
+        x: 1462
+        y: 547
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a6ce9d744d6159d0800000000000000
+      internalID: -2787326553432865115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121ArmorUpgrades_16
+      rect:
+        serializedVersion: 2
+        x: 1212
+        y: 519
+        width: 15
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc23a8dc5fb93ed60800000000000000
+      internalID: 7918344049865142991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121ArmorUpgrades_17
+      rect:
+        serializedVersion: 2
+        x: 1224
+        y: 523
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b82ba28096b3e88f0800000000000000
+      internalID: -536425983315889525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121ArmorUpgrades_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 7
+        width: 85
+        height: 179
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6955664f5ac5b0c0800000000000000
+      internalID: -4560516537091008146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121ArmorUpgrades_19
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 47
+        width: 19
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cff7c134a3a857160800000000000000
+      internalID: 7022671176792834044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121ArmorUpgrades_20
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 49
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d008a244f388dd00800000000000000
+      internalID: 997692402576130263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121ArmorUpgrades_21
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 0
+        width: 625
+        height: 194
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1dc4966fd2f00ea0800000000000000
+      internalID: -5908455669797434081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121ArmorUpgrades_22
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 16
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c8002b69b4ad12b0800000000000000
+      internalID: -5612148444360603451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121ArmorUpgrades_23
+      rect:
+        serializedVersion: 2
+        x: 841
+        y: 0
+        width: 366
+        height: 163
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc1d22256c6abbbe0800000000000000
+      internalID: -1460390283439844916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121ArmorUpgrades_24
+      rect:
+        serializedVersion: 2
+        x: 1007
+        y: 13
+        width: 472
+        height: 434
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d90c5d1ad55b710d0800000000000000
+      internalID: -3452091175604469603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121ArmorUpgrades_25
+      rect:
+        serializedVersion: 2
+        x: 1310
+        y: 103
+        width: 29
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9581a1552d83c75f0800000000000000
+      internalID: -757668161283024807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121ArmorUpgrades_26
+      rect:
+        serializedVersion: 2
+        x: 1326
+        y: 133
+        width: 17
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1d32613f7cfc99f0800000000000000
+      internalID: -460215438679065315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121ArmorUpgrades_27
+      rect:
+        serializedVersion: 2
+        x: 1336
+        y: 106
+        width: 71
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ddab0b7f42f0bfb0800000000000000
+      internalID: -4633937593383539244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121ArmorUpgrades_28
+      rect:
+        serializedVersion: 2
+        x: 1336
+        y: 111
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9213d3aa02bc9c30800000000000000
+      internalID: 4367561497410474653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Niva2121ArmorUpgrades_0: -7805729532901900213
+      Niva2121ArmorUpgrades_1: 8901894692651588021
+      Niva2121ArmorUpgrades_10: 1974690926864099127
+      Niva2121ArmorUpgrades_11: 8378861762716903067
+      Niva2121ArmorUpgrades_12: -955573711995928840
+      Niva2121ArmorUpgrades_13: -4687688562407917321
+      Niva2121ArmorUpgrades_14: 2920806643872060815
+      Niva2121ArmorUpgrades_15: -2787326553432865115
+      Niva2121ArmorUpgrades_16: 7918344049865142991
+      Niva2121ArmorUpgrades_17: -536425983315889525
+      Niva2121ArmorUpgrades_18: -4560516537091008146
+      Niva2121ArmorUpgrades_19: 7022671176792834044
+      Niva2121ArmorUpgrades_2: 7316686758888545466
+      Niva2121ArmorUpgrades_20: 997692402576130263
+      Niva2121ArmorUpgrades_21: -5908455669797434081
+      Niva2121ArmorUpgrades_22: -5612148444360603451
+      Niva2121ArmorUpgrades_23: -1460390283439844916
+      Niva2121ArmorUpgrades_24: -3452091175604469603
+      Niva2121ArmorUpgrades_25: -757668161283024807
+      Niva2121ArmorUpgrades_26: -460215438679065315
+      Niva2121ArmorUpgrades_27: -4633937593383539244
+      Niva2121ArmorUpgrades_28: 4367561497410474653
+      Niva2121ArmorUpgrades_3: 1112774880862994801
+      Niva2121ArmorUpgrades_4: -1076960114324598197
+      Niva2121ArmorUpgrades_5: -5842010893502316329
+      Niva2121ArmorUpgrades_6: 7135970242563737258
+      Niva2121ArmorUpgrades_7: -3572616544802502597
+      Niva2121ArmorUpgrades_8: -8861667031862141028
+      Niva2121ArmorUpgrades_9: 6175763370182473366
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

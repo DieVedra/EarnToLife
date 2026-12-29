@@ -1,0 +1,2834 @@
+fileFormatVersion: 2
+guid: 103ddcdc3d8959043997222555a7b457
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2058376847461516464
+    second: Car1Atlas-v2_0
+  - first:
+      213: -6989832754067771960
+    second: Car1Atlas-v2_1
+  - first:
+      213: 145070848696887746
+    second: Car1Atlas-v2_2
+  - first:
+      213: 8573123805761357159
+    second: Car1Atlas-v2_3
+  - first:
+      213: 5445174315692006026
+    second: Car1Atlas-v2_4
+  - first:
+      213: 8848274881081777790
+    second: Car1Atlas-v2_5
+  - first:
+      213: 2549431741461723501
+    second: Car1Atlas-v2_6
+  - first:
+      213: -7357906667508062928
+    second: Car1Atlas-v2_7
+  - first:
+      213: 5783609125372124710
+    second: Car1Atlas-v2_8
+  - first:
+      213: 4429379546147899597
+    second: Car1Atlas-v2_9
+  - first:
+      213: -4349203805033729546
+    second: Car1Atlas-v2_10
+  - first:
+      213: 894736683052389404
+    second: Car1Atlas-v2_11
+  - first:
+      213: 3479495768103280738
+    second: Car1Atlas-v2_12
+  - first:
+      213: -6666755552610603367
+    second: Car1Atlas-v2_13
+  - first:
+      213: 7994962297039145554
+    second: Car1Atlas-v2_14
+  - first:
+      213: 7732927763651362375
+    second: Car1Atlas-v2_15
+  - first:
+      213: -6482999475933146054
+    second: Car1Atlas-v2_16
+  - first:
+      213: 4632340690538435825
+    second: Car1Atlas-v2_17
+  - first:
+      213: 8185560790469497343
+    second: Car1Atlas-v2_18
+  - first:
+      213: 6663760827188544685
+    second: Car1Atlas-v2_19
+  - first:
+      213: -3831757689427795586
+    second: Car1Atlas-v2_20
+  - first:
+      213: -5175389184406917604
+    second: Car1Atlas-v2_21
+  - first:
+      213: 4009543531235675763
+    second: Car1Atlas-v2_22
+  - first:
+      213: -1846694621857934831
+    second: Car1Atlas-v2_23
+  - first:
+      213: -6601495429947971847
+    second: Car1Atlas-v2_24
+  - first:
+      213: 3671627517113590152
+    second: Car1Atlas-v2_25
+  - first:
+      213: 6884652310658348088
+    second: Car1Atlas-v2_26
+  - first:
+      213: -2082548337536077459
+    second: Car1Atlas-v2_27
+  - first:
+      213: 2883910868593160208
+    second: Car1Atlas-v2_28
+  - first:
+      213: 1233564535458787823
+    second: Car1Atlas-v2_29
+  - first:
+      213: 1606790863236912447
+    second: Car1Atlas-v2_30
+  - first:
+      213: 5805360487403094910
+    second: Car1Atlas-v2_31
+  - first:
+      213: 7381642414841096565
+    second: Car1Atlas-v2_32
+  - first:
+      213: 2162444980984346766
+    second: Car1Atlas-v2_33
+  - first:
+      213: -2545031776980039837
+    second: Car1Atlas-v2_34
+  - first:
+      213: -1604951266258775367
+    second: Car1Atlas-v2_35
+  - first:
+      213: 3710320787932376869
+    second: Car1Atlas-v2_36
+  - first:
+      213: 4455507876441089211
+    second: Car1Atlas-v2_37
+  - first:
+      213: -5994718832671760584
+    second: Car1Atlas-v2_38
+  - first:
+      213: 3160978430288949070
+    second: Car1Atlas-v2_39
+  - first:
+      213: -5764089636176945161
+    second: Car1Atlas-v2_40
+  - first:
+      213: -1591013259689316655
+    second: Car1Atlas-v2_41
+  - first:
+      213: 2642593868706086064
+    second: Car1Atlas-v2_42
+  - first:
+      213: 4908578730816340355
+    second: Car1Atlas-v2_43
+  - first:
+      213: 8720356348596441481
+    second: Car1Atlas-v2_44
+  - first:
+      213: -6101620016031806104
+    second: Car1Atlas-v2_45
+  - first:
+      213: 669907702421232805
+    second: Car1Atlas-v2_46
+  - first:
+      213: -3753914059938978412
+    second: Car1Atlas-v2_47
+  - first:
+      213: 2252949185530140824
+    second: Car1Atlas-v2_48
+  - first:
+      213: -1098035946742694141
+    second: Car1Atlas-v2_49
+  - first:
+      213: 4527498343990654640
+    second: Car1Atlas-v2_50
+  - first:
+      213: 3931632282473262228
+    second: Car1Atlas-v2_51
+  - first:
+      213: 2813821347017344135
+    second: Car1Atlas-v2_52
+  - first:
+      213: -3660454825288463902
+    second: Car1Atlas-v2_53
+  - first:
+      213: 5035964818199335126
+    second: Car1Atlas-v2_54
+  - first:
+      213: 5679361522357384490
+    second: Car1Atlas-v2_55
+  - first:
+      213: -4373058469323101234
+    second: Car1Atlas-v2_56
+  - first:
+      213: -2965823627977806216
+    second: Car1Atlas-v2_57
+  - first:
+      213: 1992197272763016759
+    second: Car1Atlas-v2_58
+  - first:
+      213: -3175940584986180601
+    second: Car1Atlas-v2_59
+  - first:
+      213: 2822202992600084509
+    second: Car1Atlas-v2_60
+  - first:
+      213: 520577833316209582
+    second: Car1Atlas-v2_61
+  - first:
+      213: -6832795146625778960
+    second: Car1Atlas-v2_62
+  - first:
+      213: -2291933199428701507
+    second: Car1Atlas-v2_63
+  - first:
+      213: 357142791430599609
+    second: Car1Atlas-v2_64
+  - first:
+      213: -7495861735726208003
+    second: Car1Atlas-v2_65
+  - first:
+      213: 7876849757335017192
+    second: Car1Atlas-v2_66
+  - first:
+      213: 2717928070135037542
+    second: Car1Atlas-v2_67
+  - first:
+      213: -4233505730014818353
+    second: Car1Atlas-v2_68
+  - first:
+      213: -7577625699384621638
+    second: Car1Atlas-v2_69
+  - first:
+      213: -8219890539348022133
+    second: Car1Atlas-v2_70
+  - first:
+      213: 2861029480805615716
+    second: Car1Atlas-v2_71
+  - first:
+      213: 549396893255226064
+    second: Car1Atlas-v2_72
+  - first:
+      213: -6861430205279695052
+    second: Car1Atlas-v2_73
+  - first:
+      213: 3824520560591057138
+    second: Car1Atlas-v2_74
+  - first:
+      213: 2659171253621712528
+    second: Car1Atlas-v2_75
+  - first:
+      213: 7567509622819292989
+    second: Car1Atlas-v2_76
+  - first:
+      213: 1160261024297824697
+    second: Car1Atlas-v2_77
+  - first:
+      213: -7619393024746769790
+    second: Car1Atlas-v2_78
+  - first:
+      213: -3690551084722786168
+    second: Car1Atlas-v2_79
+  - first:
+      213: 3992868734504347232
+    second: Car1Atlas-v2_80
+  - first:
+      213: 3047492795181235869
+    second: Car1Atlas-v2_81
+  - first:
+      213: 1219539882862816729
+    second: Car1Atlas-v2_82
+  - first:
+      213: 8215608064686818145
+    second: Car1Atlas-v2_83
+  - first:
+      213: -4977306108861236491
+    second: Car1Atlas-v2_84
+  - first:
+      213: 7258481523202568249
+    second: Car1Atlas-v2_85
+  - first:
+      213: 5177312963551454322
+    second: Car1Atlas-v2_86
+  - first:
+      213: 3145193377428087272
+    second: Car1Atlas-v2_87
+  - first:
+      213: 4027142195664074147
+    second: Car1Atlas-v2_88
+  - first:
+      213: -7443818306860128961
+    second: Car1Atlas-v2_89
+  - first:
+      213: -7641439714160024914
+    second: Car1Atlas-v2_90
+  - first:
+      213: -8363687903541552831
+    second: Car1Atlas-v2_91
+  - first:
+      213: -7499400612428158995
+    second: Car1Atlas-v2_92
+  - first:
+      213: -8168411616486442980
+    second: Car1Atlas-v2_93
+  - first:
+      213: 5472678868678149480
+    second: Car1Atlas-v2_94
+  - first:
+      213: -2558266694668718984
+    second: Car1Atlas-v2_95
+  - first:
+      213: -8740090067835815293
+    second: Car1Atlas-v2_96
+  - first:
+      213: 1809325534489610556
+    second: Car1Atlas-v2_97
+  - first:
+      213: 7463626278560392843
+    second: Car1Atlas-v2_98
+  - first:
+      213: 8694949231720963225
+    second: Car1Atlas-v2_99
+  - first:
+      213: 6204677506007515293
+    second: Car1Atlas-v2_100
+  - first:
+      213: -5752791873472116315
+    second: Car1Atlas-v2_101
+  - first:
+      213: -279710167738631400
+    second: Car1Atlas-v2_102
+  - first:
+      213: -4417934496451790429
+    second: Car1Atlas-v2_103
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Car1Atlas-v2_0
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 984
+        width: 35
+        height: 354
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05bfa29b92d2f63e0800000000000000
+      internalID: -2058376847461516464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_1
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 1004
+        width: 21
+        height: 334
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cd6666d4202ffe90800000000000000
+      internalID: -6989832754067771960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_2
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 1072
+        width: 49
+        height: 266
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c9a7d31b25630200800000000000000
+      internalID: 145070848696887746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_3
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 1131
+        width: 369
+        height: 207
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 765c9d1ddaad9f670800000000000000
+      internalID: 8573123805761357159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_4
+      rect:
+        serializedVersion: 2
+        x: 541
+        y: 1142
+        width: 369
+        height: 196
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8a17eab035219b40800000000000000
+      internalID: 5445174315692006026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_5
+      rect:
+        serializedVersion: 2
+        x: 924
+        y: 1229
+        width: 441
+        height: 109
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7e14e9cf136bca70800000000000000
+      internalID: 8848274881081777790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_6
+      rect:
+        serializedVersion: 2
+        x: 1379
+        y: 1152
+        width: 175
+        height: 185
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d697ee059a6616320800000000000000
+      internalID: 2549431741461723501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_7
+      rect:
+        serializedVersion: 2
+        x: 1568
+        y: 1152
+        width: 189
+        height: 185
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03524b8aed673e990800000000000000
+      internalID: -7357906667508062928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_8
+      rect:
+        serializedVersion: 2
+        x: 1771
+        y: 1153
+        width: 183
+        height: 185
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62e538d4bd1834050800000000000000
+      internalID: 5783609125372124710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_9
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 785
+        width: 174
+        height: 185
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc8c687ba31587d30800000000000000
+      internalID: 4429379546147899597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_10
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 786
+        width: 11
+        height: 184
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f1ff21be2684a3c0800000000000000
+      internalID: -4349203805033729546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_11
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 792
+        width: 183
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1459d0d54eba6c00800000000000000
+      internalID: 894736683052389404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_12
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 792
+        width: 175
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 260654747f6a94030800000000000000
+      internalID: 3479495768103280738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_13
+      rect:
+        serializedVersion: 2
+        x: 610
+        y: 896
+        width: 441
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99e284a952dea73a0800000000000000
+      internalID: -6666755552610603367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_14
+      rect:
+        serializedVersion: 2
+        x: 1069
+        y: 799
+        width: 191
+        height: 171
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25ac8ab99dfc3fe60800000000000000
+      internalID: 7994962297039145554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_15
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 803
+        width: 185
+        height: 167
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74ef13a84d0e05b60800000000000000
+      internalID: 7732927763651362375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_16
+      rect:
+        serializedVersion: 2
+        x: 1479
+        y: 805
+        width: 185
+        height: 164
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3416f53352c706a0800000000000000
+      internalID: -6482999475933146054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_17
+      rect:
+        serializedVersion: 2
+        x: 1678
+        y: 808
+        width: 185
+        height: 162
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f4912a9051694040800000000000000
+      internalID: 4632340690538435825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_18
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 609
+        width: 172
+        height: 162
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff1dc438b24f89170800000000000000
+      internalID: 8185560790469497343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_19
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 609
+        width: 255
+        height: 162
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da48cbc8a2f6a7c50800000000000000
+      internalID: 6663760827188544685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_20
+      rect:
+        serializedVersion: 2
+        x: 466
+        y: 609
+        width: 255
+        height: 162
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e71e848deacd2dac0800000000000000
+      internalID: -3831757689427795586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_21
+      rect:
+        serializedVersion: 2
+        x: 735
+        y: 610
+        width: 198
+        height: 161
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1ee60905f25d28b0800000000000000
+      internalID: -5175389184406917604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_22
+      rect:
+        serializedVersion: 2
+        x: 947
+        y: 617
+        width: 155
+        height: 154
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37e84c22992c4a730800000000000000
+      internalID: 4009543531235675763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_23
+      rect:
+        serializedVersion: 2
+        x: 1130
+        y: 618
+        width: 107
+        height: 153
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 112988f86093f56e0800000000000000
+      internalID: -1846694621857934831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_24
+      rect:
+        serializedVersion: 2
+        x: 1251
+        y: 622
+        width: 183
+        height: 149
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f62697f1e6c264a0800000000000000
+      internalID: -6601495429947971847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_25
+      rect:
+        serializedVersion: 2
+        x: 1448
+        y: 623
+        width: 146
+        height: 148
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 881ea1116cd34f230800000000000000
+      internalID: 3671627517113590152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_26
+      rect:
+        serializedVersion: 2
+        x: 1609
+        y: 624
+        width: 178
+        height: 147
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 834fcd2dcc23b8f50800000000000000
+      internalID: 6884652310658348088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_27
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 449
+        width: 246
+        height: 146
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d61f491225d4913e0800000000000000
+      internalID: -2082548337536077459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_28
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 449
+        width: 255
+        height: 146
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0103266c7a5b50820800000000000000
+      internalID: 2883910868593160208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_29
+      rect:
+        serializedVersion: 2
+        x: 540
+        y: 451
+        width: 77
+        height: 144
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe17a87c8608e1110800000000000000
+      internalID: 1233564535458787823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_30
+      rect:
+        serializedVersion: 2
+        x: 631
+        y: 451
+        width: 144
+        height: 144
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f355497e6c77c4610800000000000000
+      internalID: 1606790863236912447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_31
+      rect:
+        serializedVersion: 2
+        x: 789
+        y: 457
+        width: 203
+        height: 138
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7300ccea98c09050800000000000000
+      internalID: 5805360487403094910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_32
+      rect:
+        serializedVersion: 2
+        x: 1006
+        y: 461
+        width: 79
+        height: 134
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5796f8baaacd07660800000000000000
+      internalID: 7381642414841096565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_33
+      rect:
+        serializedVersion: 2
+        x: 1099
+        y: 461
+        width: 370
+        height: 134
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e88f5e9c04c820e10800000000000000
+      internalID: 2162444980984346766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_34
+      rect:
+        serializedVersion: 2
+        x: 1483
+        y: 463
+        width: 403
+        height: 132
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 367060f351b3eacd0800000000000000
+      internalID: -2545031776980039837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_35
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 306
+        width: 392
+        height: 129
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b215d4a3511ab9e0800000000000000
+      internalID: -1604951266258775367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_36
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 306
+        width: 410
+        height: 129
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52fe4773915bd7330800000000000000
+      internalID: 3710320787932376869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_37
+      rect:
+        serializedVersion: 2
+        x: 841
+        y: 307
+        width: 207
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb4e93daec425dd30800000000000000
+      internalID: 4455507876441089211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_38
+      rect:
+        serializedVersion: 2
+        x: 1062
+        y: 307
+        width: 362
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83f514aabfa7ecca0800000000000000
+      internalID: -5994718832671760584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_39
+      rect:
+        serializedVersion: 2
+        x: 1438
+        y: 310
+        width: 386
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4f6b00822d0edb20800000000000000
+      internalID: 3160978430288949070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_40
+      rect:
+        serializedVersion: 2
+        x: 1838
+        y: 310
+        width: 126
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ff992ee307d100b0800000000000000
+      internalID: -5764089636176945161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_41
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 171
+        width: 60
+        height: 121
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1de284faed59be9e0800000000000000
+      internalID: -1591013259689316655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_42
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 171
+        width: 61
+        height: 121
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bcf9dd5f116ca420800000000000000
+      internalID: 2642593868706086064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_43
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 175
+        width: 66
+        height: 117
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38188525956ce1440800000000000000
+      internalID: 4908578730816340355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_44
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 179
+        width: 94
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 981d9e885ede40970800000000000000
+      internalID: 8720356348596441481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_45
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 186
+        width: 104
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86dc2065ce0b25ba0800000000000000
+      internalID: -6101620016031806104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_46
+      rect:
+        serializedVersion: 2
+        x: 466
+        y: 189
+        width: 28
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ac9d1b818dfb4900800000000000000
+      internalID: 669907702421232805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_47
+      rect:
+        serializedVersion: 2
+        x: 508
+        y: 189
+        width: 33
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4952ef33d0b67ebc0800000000000000
+      internalID: -3753914059938978412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_48
+      rect:
+        serializedVersion: 2
+        x: 555
+        y: 189
+        width: 29
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 898978cf855144f10800000000000000
+      internalID: 2252949185530140824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_49
+      rect:
+        serializedVersion: 2
+        x: 598
+        y: 190
+        width: 34
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30fbac3cf1ef2c0f0800000000000000
+      internalID: -1098035946742694141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_50
+      rect:
+        serializedVersion: 2
+        x: 646
+        y: 190
+        width: 29
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b67bb291c7e4de30800000000000000
+      internalID: 4527498343990654640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_51
+      rect:
+        serializedVersion: 2
+        x: 689
+        y: 190
+        width: 33
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49ce640fab6ff8630800000000000000
+      internalID: 3931632282473262228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_52
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 190
+        width: 441
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 784416a5b93bc0720800000000000000
+      internalID: 2813821347017344135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_53
+      rect:
+        serializedVersion: 2
+        x: 1191
+        y: 191
+        width: 57
+        height: 101
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e90156fab3733dc0800000000000000
+      internalID: -3660454825288463902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_54
+      rect:
+        serializedVersion: 2
+        x: 1262
+        y: 191
+        width: 33
+        height: 101
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d0d22a025753e540800000000000000
+      internalID: 5035964818199335126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_55
+      rect:
+        serializedVersion: 2
+        x: 1309
+        y: 193
+        width: 311
+        height: 99
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a25322bc63521de40800000000000000
+      internalID: 5679361522357384490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_56
+      rect:
+        serializedVersion: 2
+        x: 1634
+        y: 197
+        width: 324
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecbabf9dd76cf43c0800000000000000
+      internalID: -4373058469323101234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_57
+      rect:
+        serializedVersion: 2
+        x: 1972
+        y: 201
+        width: 27
+        height: 91
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87e2cebbf1747d6d0800000000000000
+      internalID: -2965823627977806216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_58
+      rect:
+        serializedVersion: 2
+        x: 2013
+        y: 205
+        width: 21
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 736aa8d4dd4b5ab10800000000000000
+      internalID: 1992197272763016759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_59
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 70
+        width: 21
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70407246ddacce3d0800000000000000
+      internalID: -3175940584986180601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_60
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 74
+        width: 157
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d10f8f94baa7a2720800000000000000
+      internalID: 2822202992600084509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_61
+      rect:
+        serializedVersion: 2
+        x: 217
+        y: 81
+        width: 16
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea351c008c6793700800000000000000
+      internalID: 520577833316209582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_62
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 146
+        width: 28
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fa7b5e04090d21a0800000000000000
+      internalID: -6832795146625778960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_63
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 141
+        width: 28
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db2b027f5ea6130e0800000000000000
+      internalID: -2291933199428701507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_64
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 136
+        width: 28
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b3ff410a73d4f400800000000000000
+      internalID: 357142791430599609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_65
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 86
+        width: 336
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfba894577959f790800000000000000
+      internalID: -7495861735726208003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_66
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 93
+        width: 136
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e65317fe11305d60800000000000000
+      internalID: 7876849757335017192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_67
+      rect:
+        serializedVersion: 2
+        x: 790
+        y: 95
+        width: 441
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66e3679fd2508b520800000000000000
+      internalID: 2717928070135037542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_68
+      rect:
+        serializedVersion: 2
+        x: 1245
+        y: 97
+        width: 145
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcfc2e7f7f09f35c0800000000000000
+      internalID: -4233505730014818353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_69
+      rect:
+        serializedVersion: 2
+        x: 1404
+        y: 100
+        width: 38
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab50f4b039dd6d690800000000000000
+      internalID: -7577625699384621638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_70
+      rect:
+        serializedVersion: 2
+        x: 1456
+        y: 100
+        width: 57
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8c2195fa151ded80800000000000000
+      internalID: -8219890539348022133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_71
+      rect:
+        serializedVersion: 2
+        x: 1527
+        y: 102
+        width: 56
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 468c657872b64b720800000000000000
+      internalID: 2861029480805615716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_72
+      rect:
+        serializedVersion: 2
+        x: 1597
+        y: 104
+        width: 69
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d25e274099df9700800000000000000
+      internalID: 549396893255226064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_73
+      rect:
+        serializedVersion: 2
+        x: 1680
+        y: 105
+        width: 49
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43f0b2be49d47c0a0800000000000000
+      internalID: -6861430205279695052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_74
+      rect:
+        serializedVersion: 2
+        x: 1808
+        y: 107
+        width: 49
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f0353acf2d631530800000000000000
+      internalID: 3824520560591057138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_75
+      rect:
+        serializedVersion: 2
+        x: 1871
+        y: 107
+        width: 66
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0966d019a2647e420800000000000000
+      internalID: 2659171253621712528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_76
+      rect:
+        serializedVersion: 2
+        x: 1951
+        y: 112
+        width: 39
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d378e7658e1350960800000000000000
+      internalID: 7567509622819292989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_77
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 130
+        width: 28
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b1b00811431a1010800000000000000
+      internalID: 1160261024297824697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_78
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 125
+        width: 28
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28231ebc96a724690800000000000000
+      internalID: -7619393024746769790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_79
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 119
+        width: 28
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8807aa1875788ccc0800000000000000
+      internalID: -3690551084722786168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_80
+      rect:
+        serializedVersion: 2
+        x: 1746
+        y: 126
+        width: 45
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06625ea75f4896730800000000000000
+      internalID: 3992868734504347232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_81
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 114
+        width: 28
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9ef6580d8eda4a20800000000000000
+      internalID: 3047492795181235869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_82
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 109
+        width: 28
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9dda573ef0dace010800000000000000
+      internalID: 1219539882862816729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_83
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 103
+        width: 28
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1630e75b104b30270800000000000000
+      internalID: 8215608064686818145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_84
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 98
+        width: 28
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fab1f2077e0deab0800000000000000
+      internalID: -4977306108861236491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_85
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 93
+        width: 28
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 930b93ffc7e4bb460800000000000000
+      internalID: 7258481523202568249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_86
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 87
+        width: 28
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2746283b5b289d740800000000000000
+      internalID: 5177312963551454322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_87
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 82
+        width: 28
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e1238b76b8f5ab20800000000000000
+      internalID: 3145193377428087272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_88
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 11
+        width: 37
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a53b808d7843e730800000000000000
+      internalID: 4027142195664074147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_89
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 13
+        width: 179
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f356d0f50be32b890800000000000000
+      internalID: -7443818306860128961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_90
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 18
+        width: 89
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea2ede8e01724f590800000000000000
+      internalID: -7641439714160024914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_91
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 20
+        width: 19
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1499c291a263eeb80800000000000000
+      internalID: -8363687903541552831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_92
+      rect:
+        serializedVersion: 2
+        x: 391
+        y: 20
+        width: 24
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de76fd360e6cce790800000000000000
+      internalID: -7499400612428158995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_93
+      rect:
+        serializedVersion: 2
+        x: 429
+        y: 23
+        width: 96
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c18b624b9e8f3ae80800000000000000
+      internalID: -8168411616486442980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_94
+      rect:
+        serializedVersion: 2
+        x: 539
+        y: 26
+        width: 28
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86509518f6cd2fb40800000000000000
+      internalID: 5472678868678149480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_95
+      rect:
+        serializedVersion: 2
+        x: 581
+        y: 27
+        width: 111
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87cee87def53f7cd0800000000000000
+      internalID: -2558266694668718984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_96
+      rect:
+        serializedVersion: 2
+        x: 706
+        y: 30
+        width: 24
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38af9b9e366f4b680800000000000000
+      internalID: -8740090067835815293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_97
+      rect:
+        serializedVersion: 2
+        x: 744
+        y: 31
+        width: 61
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c390c46ccf30c1910800000000000000
+      internalID: 1809325534489610556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_98
+      rect:
+        serializedVersion: 2
+        x: 819
+        y: 32
+        width: 206
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b86ecdd6e80249760800000000000000
+      internalID: 7463626278560392843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_99
+      rect:
+        serializedVersion: 2
+        x: 1039
+        y: 33
+        width: 17
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99c98c8224aaaa870800000000000000
+      internalID: 8694949231720963225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_100
+      rect:
+        serializedVersion: 2
+        x: 1070
+        y: 35
+        width: 15
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d904f6361517b1650800000000000000
+      internalID: 6204677506007515293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_101
+      rect:
+        serializedVersion: 2
+        x: 1099
+        y: 35
+        width: 17
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a9c0fa454af920b0800000000000000
+      internalID: -5752791873472116315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_102
+      rect:
+        serializedVersion: 2
+        x: 1130
+        y: 37
+        width: 118
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81bbfdb95154e1cf0800000000000000
+      internalID: -279710167738631400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Car1Atlas-v2_103
+      rect:
+        serializedVersion: 2
+        x: 1262
+        y: 41
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a9fb029bf750b2c0800000000000000
+      internalID: -4417934496451790429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Car1Atlas-v2_0: -2058376847461516464
+      Car1Atlas-v2_1: -6989832754067771960
+      Car1Atlas-v2_10: -4349203805033729546
+      Car1Atlas-v2_100: 6204677506007515293
+      Car1Atlas-v2_101: -5752791873472116315
+      Car1Atlas-v2_102: -279710167738631400
+      Car1Atlas-v2_103: -4417934496451790429
+      Car1Atlas-v2_11: 894736683052389404
+      Car1Atlas-v2_12: 3479495768103280738
+      Car1Atlas-v2_13: -6666755552610603367
+      Car1Atlas-v2_14: 7994962297039145554
+      Car1Atlas-v2_15: 7732927763651362375
+      Car1Atlas-v2_16: -6482999475933146054
+      Car1Atlas-v2_17: 4632340690538435825
+      Car1Atlas-v2_18: 8185560790469497343
+      Car1Atlas-v2_19: 6663760827188544685
+      Car1Atlas-v2_2: 145070848696887746
+      Car1Atlas-v2_20: -3831757689427795586
+      Car1Atlas-v2_21: -5175389184406917604
+      Car1Atlas-v2_22: 4009543531235675763
+      Car1Atlas-v2_23: -1846694621857934831
+      Car1Atlas-v2_24: -6601495429947971847
+      Car1Atlas-v2_25: 3671627517113590152
+      Car1Atlas-v2_26: 6884652310658348088
+      Car1Atlas-v2_27: -2082548337536077459
+      Car1Atlas-v2_28: 2883910868593160208
+      Car1Atlas-v2_29: 1233564535458787823
+      Car1Atlas-v2_3: 8573123805761357159
+      Car1Atlas-v2_30: 1606790863236912447
+      Car1Atlas-v2_31: 5805360487403094910
+      Car1Atlas-v2_32: 7381642414841096565
+      Car1Atlas-v2_33: 2162444980984346766
+      Car1Atlas-v2_34: -2545031776980039837
+      Car1Atlas-v2_35: -1604951266258775367
+      Car1Atlas-v2_36: 3710320787932376869
+      Car1Atlas-v2_37: 4455507876441089211
+      Car1Atlas-v2_38: -5994718832671760584
+      Car1Atlas-v2_39: 3160978430288949070
+      Car1Atlas-v2_4: 5445174315692006026
+      Car1Atlas-v2_40: -5764089636176945161
+      Car1Atlas-v2_41: -1591013259689316655
+      Car1Atlas-v2_42: 2642593868706086064
+      Car1Atlas-v2_43: 4908578730816340355
+      Car1Atlas-v2_44: 8720356348596441481
+      Car1Atlas-v2_45: -6101620016031806104
+      Car1Atlas-v2_46: 669907702421232805
+      Car1Atlas-v2_47: -3753914059938978412
+      Car1Atlas-v2_48: 2252949185530140824
+      Car1Atlas-v2_49: -1098035946742694141
+      Car1Atlas-v2_5: 8848274881081777790
+      Car1Atlas-v2_50: 4527498343990654640
+      Car1Atlas-v2_51: 3931632282473262228
+      Car1Atlas-v2_52: 2813821347017344135
+      Car1Atlas-v2_53: -3660454825288463902
+      Car1Atlas-v2_54: 5035964818199335126
+      Car1Atlas-v2_55: 5679361522357384490
+      Car1Atlas-v2_56: -4373058469323101234
+      Car1Atlas-v2_57: -2965823627977806216
+      Car1Atlas-v2_58: 1992197272763016759
+      Car1Atlas-v2_59: -3175940584986180601
+      Car1Atlas-v2_6: 2549431741461723501
+      Car1Atlas-v2_60: 2822202992600084509
+      Car1Atlas-v2_61: 520577833316209582
+      Car1Atlas-v2_62: -6832795146625778960
+      Car1Atlas-v2_63: -2291933199428701507
+      Car1Atlas-v2_64: 357142791430599609
+      Car1Atlas-v2_65: -7495861735726208003
+      Car1Atlas-v2_66: 7876849757335017192
+      Car1Atlas-v2_67: 2717928070135037542
+      Car1Atlas-v2_68: -4233505730014818353
+      Car1Atlas-v2_69: -7577625699384621638
+      Car1Atlas-v2_7: -7357906667508062928
+      Car1Atlas-v2_70: -8219890539348022133
+      Car1Atlas-v2_71: 2861029480805615716
+      Car1Atlas-v2_72: 549396893255226064
+      Car1Atlas-v2_73: -6861430205279695052
+      Car1Atlas-v2_74: 3824520560591057138
+      Car1Atlas-v2_75: 2659171253621712528
+      Car1Atlas-v2_76: 7567509622819292989
+      Car1Atlas-v2_77: 1160261024297824697
+      Car1Atlas-v2_78: -7619393024746769790
+      Car1Atlas-v2_79: -3690551084722786168
+      Car1Atlas-v2_8: 5783609125372124710
+      Car1Atlas-v2_80: 3992868734504347232
+      Car1Atlas-v2_81: 3047492795181235869
+      Car1Atlas-v2_82: 1219539882862816729
+      Car1Atlas-v2_83: 8215608064686818145
+      Car1Atlas-v2_84: -4977306108861236491
+      Car1Atlas-v2_85: 7258481523202568249
+      Car1Atlas-v2_86: 5177312963551454322
+      Car1Atlas-v2_87: 3145193377428087272
+      Car1Atlas-v2_88: 4027142195664074147
+      Car1Atlas-v2_89: -7443818306860128961
+      Car1Atlas-v2_9: 4429379546147899597
+      Car1Atlas-v2_90: -7641439714160024914
+      Car1Atlas-v2_91: -8363687903541552831
+      Car1Atlas-v2_92: -7499400612428158995
+      Car1Atlas-v2_93: -8168411616486442980
+      Car1Atlas-v2_94: 5472678868678149480
+      Car1Atlas-v2_95: -2558266694668718984
+      Car1Atlas-v2_96: -8740090067835815293
+      Car1Atlas-v2_97: 1809325534489610556
+      Car1Atlas-v2_98: 7463626278560392843
+      Car1Atlas-v2_99: 8694949231720963225
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

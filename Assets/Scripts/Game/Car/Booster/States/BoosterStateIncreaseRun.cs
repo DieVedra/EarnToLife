@@ -1,5 +1,4 @@
-﻿using System.Threading;
-using UnityEngine;
+﻿using UnityEngine;
 
 public class BoosterStateIncreaseRun : BoosterState
 {
@@ -7,7 +6,6 @@ public class BoosterStateIncreaseRun : BoosterState
     private readonly Transform _transform;
     private readonly AnimationCurve _increaseBoosterSoundCurve;
     private readonly float _force;
-    private float _currentForceValue;
 
     public BoosterStateIncreaseRun(BoosterValues boosterValues, BoosterScrew boosterScrew, BoosterAudioHandler boosterAudioHandler, Rigidbody2D rigidbody,
         AnimationCurve increaseBoosterSoundCurve, ParticleSystem particleSystemBooster, float force)
@@ -21,23 +19,35 @@ public class BoosterStateIncreaseRun : BoosterState
 
     public override void Enter()
     {
+        if (BoosterScrew != null)
+        {
+            CalculateIncreaseValue();
+            BoosterAudioHandler.PitchControl(ref BoosterValues.CurrentCurveValue);
+        }
+
         BoosterAudioHandler.PlayRunBooster();
         ParticleSystemBooster.Play();
-
     }
 
     public override void Update()
     {
-        if (BoosterValues.CurrentValue < BoosterValues.StartDecreaseValue)
+        float force = _force;
+        if (BoosterScrew != null)
         {
-            BoosterValues.CurrentValue += Time.deltaTime * Time.timeScale;
-            CalculateIncreaseValue();
+            if (BoosterValues.CurrentValue < BoosterValues.StartDecreaseValue)
+            {
+                BoosterValues.CurrentValue += Time.deltaTime * Time.timeScale;
+                CalculateIncreaseValue();
+            }
+
+            BoosterScrew.RotateScrew(ref BoosterValues.CurrentValue);
+            BoosterAudioHandler.PitchControl(ref BoosterValues.CurrentCurveValue);
+            force *= BoosterValues.CurrentCurveValue;
         }
-        BoosterScrew.RotateScrew(ref BoosterValues.CurrentValue);
-        BoosterAudioHandler.PitchControl(ref BoosterValues.CurrentCurveValue);
-        _currentForceValue = _force * BoosterValues.CurrentCurveValue;
-        _rigidbody.AddForce(_transform.right * _currentForceValue);
+
+        _rigidbody.AddForce(_transform.right * force);
     }
+
     private void CalculateIncreaseValue()
     {
         BoosterValues.CurrentCurveValue = _increaseBoosterSoundCurve.Evaluate(BoosterValues.CurrentValue) * Time.timeScale;

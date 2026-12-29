@@ -12,7 +12,7 @@ public class Booster
     private bool _isBroken = false;
 
     public BoosterFuelTank BoosterFuelTank { get; private set; }
-    public bool FuelAvailability => BoosterFuelTank.CheckFuel();
+    public bool FuelAvailability => _isBroken == false && BoosterFuelTank.CheckFuel();
     public event Action OnBoosterDisable;
     public Booster(Rigidbody2D rigidbody, IGamePause gamePause, BoosterAudioHandler boosterAudioHandler, BoosterFuelTank boosterFuelTank,
         BoosterScrew boosterScrew, ParticleSystem particleSystemBooster,

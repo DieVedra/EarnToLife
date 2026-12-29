@@ -14,11 +14,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _defaultEngineOverclockingMultiplier: 1
   _defaultGearRatio: 1.1
-  _defaultFuelQuantityValue: 400
+  _defaultFuelQuantityValue: 200
   _priceTagMurder: 1
   _priceTagWayMeter: 1
   _priceTagDestruction: 1
-  _engineOverclockingMultiplierUpgrade: []
+  _engineOverclockingMultiplierUpgrade:
+  - Price: 100
+    Value: 0.95
+  - Price: 120
+    Value: 0.9
+  - Price: 140
+    Value: 0.85
+  - Price: 160
+    Value: 0.8
   _gearRatioUpgrade:
   - Price: 100
     Value: 1.2
@@ -34,9 +42,9 @@ MonoBehaviour:
     Value: 1.7
   _wheelsUpgrade:
   - Price: 100
-    Value: 0
-  - Price: 100
     Value: 1
+  - Price: 100
+    Value: 2
   _gunUpgrade:
   - Price: 100
     Value: 10
@@ -50,13 +58,13 @@ MonoBehaviour:
     Value: 30
   _corpusUpgrade:
   - Price: 100
-    Value: 0
-  - Price: 100
     Value: 1
   - Price: 100
     Value: 2
   - Price: 100
     Value: 3
+  - Price: 100
+    Value: 4
   _boosterUpgrade:
   - Price: 100
     Value: 100

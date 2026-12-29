@@ -10,13 +10,14 @@ public class BottomDestructionHandler : DestructionHandler, IDispose
     private readonly Transform _backCar;
     private readonly BackCarHandler _backCarHandler;
     private readonly RoofDestructionHandler _roofDestructionHandler;
-    private readonly SafetyFrameworkDestructionHandler _safetyFrameworkDestructionHandler;
     private readonly FrontDoorDestructionHandler _frontDoorDestructionHandler;
     private readonly BackDoorDestructionHandler _backDoorDestructionHandler;
     private readonly ExhaustHandler _exhaustHandler;
     private readonly DestructionAudioHandler _destructionAudioHandler;
     private readonly bool _isArmored;
     private bool _exhaustBroken = false;
+    protected override bool SumContactImpulses => true;
+
     public BottomDestructionHandler(BottomRef bottomRef, BackCarHandler backCarHandler, RoofDestructionHandler roofDestructionHandler, 
         FrontDoorDestructionHandler frontDoorDestructionHandler, BackDoorDestructionHandler backDoorDestructionHandler, ExhaustHandler exhaustHandler,
         DestructionHandlerContent destructionHandlerContent, DestructionAudioHandler destructionAudioHandler,int strength, bool isArmored)
@@ -37,8 +38,9 @@ public class BottomDestructionHandler : DestructionHandler, IDispose
         if (_isArmored == true)
         {
             _collider2DStandart.enabled = false;
-            _armoredBottom = _bottomRef.ArmoredBottom;
-            SubscribeCollider(_bottomRef.ArmoredBottom.GetComponent<Collider2D>(), CollisionHandling, TrySwitchMode);
+            Collider2D plate = _bottomRef.ArmoredBottom.GetComponentInChildren<Collider2D>();
+            _armoredBottom = plate.transform;
+            SubscribeCollider(plate, CollisionHandling, TrySwitchMode);
         }
         else
         {
@@ -92,14 +94,9 @@ public class BottomDestructionHandler : DestructionHandler, IDispose
             _collider2DStandart.enabled = false;
         }
         _roofDestructionHandler?.DestructNow();
-        _backCarHandler?.DestructNow();
-        
-        
-        
+        _backCarHandler.DestructNow();
         SetParentDebris(_backCar);
-        SetCarDebrisLayerInteractableWithCar(_backCar);
         DestructionMode = DestructionMode.Mode2;
-
     }
 
     private void TryThrowExhaust()

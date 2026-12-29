@@ -30,7 +30,7 @@ public class CarsAudioClipsProvider : ScriptableObject
         get
         {
             _car2AudioClipProvider.Init(_carDefaultAudioClipProvider);
-            return _car1AudioClipProvider;
+            return _car2AudioClipProvider;
         }
     }
 

@@ -1,0 +1,15 @@
+name,xTopLeft,yTopLeft,width,height,localX100PPU,localY100PPU,pivotX,pivotY,scaleX,scaleY,order,attachTo,group,state
+RearWell,224,222,308,148,-3.920,-0.725,0.5,0.5,1,1,0,Rear,Well,Normal
+RearWellDamaged,224,222,308,148,-3.920,-0.725,0.5,0.5,1,1,0,Rear,Well,Damaged
+FrontWell,776,223,628,184,3.200,-0.915,0.5,0.5,1,1,0,Front,Well,Normal
+FrontWellDamaged,776,223,628,184,3.200,-0.915,0.5,0.5,1,1,0,Front,Well,Damaged
+ShellRear,68,32,708,364,0.060,-1.725,1,0,1,1,6,Rear,Shell,Normal
+ShellRearDamaged,68,32,708,364,0.060,-1.725,1,0,1,1,6,Rear,Shell,Damaged
+ShellFront,776,172,684,224,0.060,-1.725,0,0,1,1,6,Front,Shell,Normal
+ShellFrontDamaged,776,172,684,224,0.060,-1.725,0,0,1,1,6,Front,Shell,Damaged
+Wing2,62,169,408,127,-3.380,-0.605,0.5,0.5,1.8137255,1.8110236,9,Rear,Wing,Default
+Wing5,75,164,401,130,-3.315,-0.585,0.5,0.5,1.8129676,1.8153846,9,Rear,Wing,Damaged1
+Wing3,134,159,368,132,-3.020,-0.555,0.5,0.5,1.8152174,1.8181818,9,Rear,Wing,Damaged2
+Wing1,730,169,390,127,3.350,-0.605,0.5,0.5,1.9230769,1.8110236,8,Front,Wing,Default
+Wing6,730,176,384,123,3.290,-0.640,0.5,0.5,1.921875,1.8130081,9,Front,Wing,Damaged1
+Wing4,730,172,360,126,3.060,-0.635,0.5,0.5,1.9222222,1.8253968,9,Front,Wing,Damaged2

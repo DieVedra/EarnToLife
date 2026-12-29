@@ -7,7 +7,6 @@ using UnityEngine;
 
 public class Car : MonoBehaviour
 {
-    private readonly Vector2 _anchorJointOnCarBrokenIntoTwoParts = new Vector2(-2.82999992f, -1.85000002f);
     private readonly float _frequencyJointOnCarBrokenIntoTwoParts = 20f;
     [SerializeField, Foldout("WheelJoints"), HorizontalLine(color:EColor.Violet)] protected WheelJoint2D FrontWheelJoint;
     [SerializeField, Foldout("WheelJoints")] protected WheelJoint2D BackWheelJoint;
@@ -19,16 +18,28 @@ public class Car : MonoBehaviour
     protected SuspensionValues FrontSuspensionValues;
     protected SuspensionValues BackSuspensionValues;
     protected SuspensionAudioHandler SuspensionAudioHandler;
-    protected void ReinitBackWheelAndSuspensionOnCarBrokenIntoTwoParts(WheelJoint2D joint2D, WheelCarValues wheelCarValues)
+    protected void ReinitBackWheelAndSuspensionOnCarBrokenIntoTwoParts(WheelJoint2D rearJoint, WheelCarValues invisibleWheel)
     {
-        wheelCarValues.gameObject.SetActive(true);
-        InitWheelJoint(BackWheelJoint, wheelCarValues);
+        Vector3 anchor = BackWheelJoint.transform.TransformPoint(BackWheelJoint.anchor);
+        rearJoint.autoConfigureConnectedAnchor = false;
+        rearJoint.anchor = rearJoint.transform.InverseTransformPoint(anchor);
+        rearJoint.connectedAnchor = BackWheelJoint.connectedAnchor;
+        rearJoint.suspension = BackWheelJoint.suspension;
+        rearJoint.connectedBody = BackWheelCarValues.WheelRigidbody2D;
+        InitSuspension(out BackSuspension, BackSuspensionValues, rearJoint);
+
+        JointMotor2D motor = BackWheelJoint.motor;
+        motor.motorSpeed = 0f;
+        BackWheelJoint.motor = motor;
+        BackWheelJoint.useMotor = false;
+        invisibleWheel.gameObject.SetActive(true);
+        Rigidbody2D wheelBody = invisibleWheel.WheelRigidbody2D;
+        wheelBody.position = BackWheelJoint.transform.TransformPoint(invisibleWheel.Anchor);
+        wheelBody.linearVelocity = BackWheelJoint.attachedRigidbody.GetPointVelocity(wheelBody.position);
+        InitWheelJoint(BackWheelJoint, invisibleWheel);
         JointSuspension2D suspension2D = BackWheelJoint.suspension;
         suspension2D.frequency = _frequencyJointOnCarBrokenIntoTwoParts;
         BackWheelJoint.suspension = suspension2D;
-        joint2D.connectedBody = BackWheelCarValues.WheelRigidbody2D;
-        joint2D.anchor = _anchorJointOnCarBrokenIntoTwoParts;
-        InitSuspension(out BackSuspension, BackSuspensionValues, joint2D);
     }
 
     protected void InitWheelsAndSuspension(IReadOnlyList<GameObject> parts)

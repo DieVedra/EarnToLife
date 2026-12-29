@@ -34,7 +34,7 @@ public class EntryPoint : MonoBehaviour
         Time.timeScale = 1f;
         PlayerDataHandlerInit();
         _playerData = _playerDataHandler.PlayerData;
-        _globalAudio.InitFromEntryScene(_playerDataHandler);
+        _globalAudio.Init(_playerDataHandler);
         await _garage.Init(_playerData, _garageData, destroyCancellationToken);
         _logicEntryScene = new LogicEntryScene(_garage, _map, _startMenuBackground, _viewEntryScene, _gameData, _garageData, _globalAudio, _playerDataHandler, _globalUIHandler);
         _map.Init(_playerData.Level);

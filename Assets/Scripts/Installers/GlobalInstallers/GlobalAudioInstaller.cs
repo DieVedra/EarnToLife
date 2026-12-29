@@ -9,7 +9,9 @@ public class GlobalAudioInstaller : MonoBehaviour, IInstaller
 
     public void InstallBindings(ContainerBuilder containerBuilder)
     {
+        GlobalAudio audio = Instantiate(_globalAudio);
+        DontDestroyOnLoad(audio.gameObject);
         containerBuilder.RegisterValue(_audioClipProvider);
-        containerBuilder.RegisterValue(_globalAudio, new []{typeof(GlobalAudio), typeof(IGlobalAudio), typeof(ISoundPause), typeof(IAudioSettingSwitch), typeof(IGlobalAudio), typeof(IUIAudio)});
+        containerBuilder.RegisterValue(audio, new []{typeof(GlobalAudio), typeof(IGlobalAudio), typeof(ISoundPause), typeof(IAudioSettingSwitch), typeof(IUIAudio)});
     }
 }

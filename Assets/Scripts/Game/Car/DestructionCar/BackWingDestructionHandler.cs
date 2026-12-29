@@ -10,17 +10,14 @@ public class BackWingDestructionHandler : DestructionHandler, IDispose
     private readonly BumperDestructionHandler _backBumperDestructionHandler;
     private readonly ExhaustHandler _exhaustHandler;
     private readonly DestructionEffectsHandler _destructionEffectsHandler;
-    private readonly Transform _wingNormal;
-    private readonly Transform _wingDamaged1;
-    private readonly Transform _wingDamaged2;
+    private readonly BackWingRef _backWingRef;
     private readonly Transform _trunkCoverWingDamaged2;
     
     private readonly Transform _armoredBackNormal;
     private readonly Transform _armoredBackDamaged;
 
     
-    private Collider2D _wingDamaged1Collider;
-    private Collider2D _wingDamaged2Collider;
+    private readonly Collider2D _wingDamaged1Collider;
     private List<Collider2D> _contentColliders;
     private IReadOnlyList<Transform> _wingContent;
     private IReadOnlyList<Transform> _trunkCovers;
@@ -37,12 +34,9 @@ public class BackWingDestructionHandler : DestructionHandler, IDispose
         _backBumperDestructionHandler = backBumperDestructionHandler;
         _exhaustHandler = exhaustHandler;
         _destructionEffectsHandler = destructionEffectsHandler;
-        _wingNormal = backWingRef.WingNormal;
-        _wingDamaged1 = backWingRef.WingDamaged1;
-        _wingDamaged2 = backWingRef.WingDamaged2;
+        _backWingRef = backWingRef;
         _trunkCoverWingDamaged2 = backWingRef.TrunkCover2;
-        _wingDamaged1Collider = _wingDamaged1.GetComponent<Collider2D>();
-        _wingDamaged2Collider = _wingDamaged2.GetComponent<Collider2D>();
+        _wingDamaged1Collider = backWingRef.WingDamaged1.GetComponent<Collider2D>();
         _wingContent = backWingRef.WingContent;
         _trunkCovers = backWingRef.TrunkCovers;
         _boosterActive = boosterActive;
@@ -56,7 +50,7 @@ public class BackWingDestructionHandler : DestructionHandler, IDispose
             _armoredBackDamaged = _armoredBackFrameRef.ArmoredBackDamagedRoofDamaged;
             SubscribeCollider(_armoredBackNormal.GetComponent<Collider2D>(), CollisionHandling, TrySwitchMode);
         }
-        SubscribeCollider(_wingNormal.GetComponent<Collider2D>(), CollisionHandling, TrySwitchMode);
+        SubscribeCollider(backWingRef.WingNormal.GetComponent<Collider2D>(), CollisionHandling, TrySwitchMode);
     }
 
     public void Dispose()
@@ -74,13 +68,19 @@ public class BackWingDestructionHandler : DestructionHandler, IDispose
         {
             PlayEffect();
             RecalculateStrength();
-            DestructionMode2AndSubscribe();
+            if (DestructionMode != DestructionMode.Mode2)
+            {
+                DestructionMode2AndSubscribe();
+            }
         }
         else if (ImpulseNormalValue > MinStrength)
         {
             PlayEffect();
             RecalculateStrength();
-            DestructionMode1AndSubscribe();
+            if (DestructionMode == DestructionMode.ModeDefault)
+            {
+                DestructionMode1AndSubscribe();
+            }
         }
         else
         {
@@ -119,11 +119,10 @@ public class BackWingDestructionHandler : DestructionHandler, IDispose
     private void DestructionMode2AndSubscribe()
     {
         DestructionMode2();
-        if (_isArmored == true)
-        {
-            SubscribeCollider(_armoredBackFrameHandler.CurrentCollider, CollisionHandling, TrySwitchMode);
-        }
-        SubscribeCollider(_wingDamaged2Collider, CollisionHandling, TrySwitchMode);
+        Collider2D collider = _backWingRef.DamagedBody != null
+            ? _backWingRef.DamagedBody
+            : _backWingRef.WingDamaged2.GetComponent<Collider2D>();
+        SubscribeCollider(collider, CollisionHandling, TrySwitchMode);
     }
     private void DestructionMode2()
     {
@@ -139,6 +138,16 @@ public class BackWingDestructionHandler : DestructionHandler, IDispose
             _trunkCoverWingDamaged2.gameObject.AddComponent<Rigidbody2D>();
             SetParentDebris(_trunkCoverWingDamaged2);
             SetCarDebrisLayerInteractableWithCar(_trunkCoverWingDamaged2);
+        }
+        if (_backWingRef.DamagedBody != null)
+        {
+            ThrowPart(_backWingRef.WingDamaged2);
+            _backWingRef.DamagedBody.gameObject.SetActive(true);
+            if (_backWingRef.BottomNormal != null && _backWingRef.BottomDamaged != null)
+            {
+                _backWingRef.BottomNormal.gameObject.SetActive(false);
+                _backWingRef.BottomDamaged.gameObject.SetActive(true);
+            }
         }
         if (_isArmored == true)
         {
@@ -158,27 +167,24 @@ public class BackWingDestructionHandler : DestructionHandler, IDispose
         {
             DestructionMode2();
         }
-        Debug.Log("LostFuelTank");
-        //???? LostFuelTank
+        DestructionMode = DestructionMode.Mode3;
     }
     private void SwitchSprites1()
     {
-        _wingNormal.gameObject.SetActive(false);
-        _wingDamaged1.gameObject.SetActive(true);
+        _backWingRef.WingNormal.gameObject.SetActive(false);
+        _backWingRef.WingDamaged1.gameObject.SetActive(true);
     }
     private void SwitchSprites2()
     {
-        _wingDamaged1.gameObject.SetActive(false);
-        _wingDamaged2.gameObject.SetActive(true);
+        _backWingRef.WingDamaged1.gameObject.SetActive(false);
+        _backWingRef.WingDamaged2.gameObject.SetActive(true);
     }
     private void ThrowContent()
     {
         for (int i = 0; i < _wingContent.Count; i++)
         {
             _contentColliders[i].enabled = true;
-            TryAddRigidBody(_wingContent[i].gameObject);
-            SetParentDebris(_wingContent[i]);
-            SetCarDebrisLayerNonInteractableWithCar(_wingContent[i]);
+            ThrowPart(_wingContent[i]);
         }
         _exhaustHandler.SetPoint1();
     }

@@ -1,0 +1,1170 @@
+fileFormatVersion: 2
+guid: 5102a2a6245d32646a2e6df797bc1456
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3909213395686989180
+    second: Niva2121DamageAndArmor_0
+  - first:
+      213: 6698743316100823251
+    second: Niva2121DamageAndArmor_1
+  - first:
+      213: 323867348224393496
+    second: Niva2121DamageAndArmor_2
+  - first:
+      213: 6142466010843710831
+    second: Niva2121DamageAndArmor_3
+  - first:
+      213: -6015767656114761062
+    second: Niva2121DamageAndArmor_4
+  - first:
+      213: 8481489456453654542
+    second: Niva2121DamageAndArmor_5
+  - first:
+      213: 8641558606528242098
+    second: Niva2121DamageAndArmor_6
+  - first:
+      213: -3474790083925464789
+    second: Niva2121DamageAndArmor_7
+  - first:
+      213: -4903312672743452891
+    second: Niva2121DamageAndArmor_8
+  - first:
+      213: 1718473272210007906
+    second: Niva2121DamageAndArmor_9
+  - first:
+      213: 4230664281887449726
+    second: Niva2121DamageAndArmor_10
+  - first:
+      213: 7447450400442231235
+    second: Niva2121DamageAndArmor_11
+  - first:
+      213: 3836368384029207109
+    second: Niva2121DamageAndArmor_12
+  - first:
+      213: -8349720720515434551
+    second: Niva2121DamageAndArmor_13
+  - first:
+      213: 3437743271097056452
+    second: Niva2121DamageAndArmor_14
+  - first:
+      213: 677545019666112517
+    second: Niva2121DamageAndArmor_15
+  - first:
+      213: 54512599722572612
+    second: Niva2121DamageAndArmor_16
+  - first:
+      213: 197417274880962305
+    second: Niva2121DamageAndArmor_17
+  - first:
+      213: 4602565340205674640
+    second: Niva2121DamageAndArmor_18
+  - first:
+      213: -1298617098333941128
+    second: Niva2121DamageAndArmor_19
+  - first:
+      213: 6719941758452281267
+    second: Niva2121DamageAndArmor_20
+  - first:
+      213: -4978139372138145709
+    second: Niva2121DamageAndArmor_21
+  - first:
+      213: -3406949915447028641
+    second: Niva2121DamageAndArmor_22
+  - first:
+      213: -4240441768573719496
+    second: Niva2121DamageAndArmor_23
+  - first:
+      213: -2967960658135632724
+    second: Niva2121DamageAndArmor_24
+  - first:
+      213: -2234464428891236468
+    second: Niva2121DamageAndArmor_25
+  - first:
+      213: -1469767412982405499
+    second: Niva2121DamageAndArmor_26
+  - first:
+      213: 1772366261584786224
+    second: Niva2121DamageAndArmor_27
+  - first:
+      213: 8025277087501259178
+    second: Niva2121DamageAndArmor_28
+  - first:
+      213: -7423770184820833644
+    second: Niva2121DamageAndArmor_29
+  - first:
+      213: 1372141475937263452
+    second: Niva2121DamageAndArmor_30
+  - first:
+      213: -8672232757711036062
+    second: Niva2121DamageAndArmor_31
+  - first:
+      213: -2526026859053426683
+    second: Niva2121DamageAndArmor_32
+  - first:
+      213: -5609149189543374333
+    second: Niva2121DamageAndArmor_33
+  - first:
+      213: 5561387250098499725
+    second: Niva2121DamageAndArmor_34
+  - first:
+      213: -5080296970699748225
+    second: Niva2121DamageAndArmor_35
+  - first:
+      213: 7780236071422146630
+    second: Niva2121DamageAndArmor_36
+  - first:
+      213: 1857839698603242734
+    second: Niva2121DamageAndArmor_37
+  - first:
+      213: 7598039055520683657
+    second: Niva2121DamageAndArmor_38
+  - first:
+      213: 890065938271237080
+    second: Niva2121DamageAndArmor_39
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Niva2121DamageAndArmor_0
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 727
+        width: 453
+        height: 287
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 482e0e6e02fafb9c0800000000000000
+      internalID: -3909213395686989180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121DamageAndArmor_1
+      rect:
+        serializedVersion: 2
+        x: 618
+        y: 711
+        width: 329
+        height: 303
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d836b5fd87b6fc50800000000000000
+      internalID: 6698743316100823251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121DamageAndArmor_2
+      rect:
+        serializedVersion: 2
+        x: 954
+        y: 626
+        width: 435
+        height: 368
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 811434523ab9e7400800000000000000
+      internalID: 323867348224393496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121DamageAndArmor_3
+      rect:
+        serializedVersion: 2
+        x: 1170
+        y: 975
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f65004dea4c6e3550800000000000000
+      internalID: 6142466010843710831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121DamageAndArmor_4
+      rect:
+        serializedVersion: 2
+        x: 1198
+        y: 961
+        width: 75
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a92defd8033b38ca0800000000000000
+      internalID: -6015767656114761062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121DamageAndArmor_5
+      rect:
+        serializedVersion: 2
+        x: 1272
+        y: 983
+        width: 13
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e08142a49bd44b570800000000000000
+      internalID: 8481489456453654542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121DamageAndArmor_6
+      rect:
+        serializedVersion: 2
+        x: 1338
+        y: 935
+        width: 41
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b1e5d784cbfce770800000000000000
+      internalID: 8641558606528242098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121DamageAndArmor_7
+      rect:
+        serializedVersion: 2
+        x: 1173
+        y: 945
+        width: 10
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b29a29234d017cfc0800000000000000
+      internalID: -3474790083925464789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121DamageAndArmor_8
+      rect:
+        serializedVersion: 2
+        x: 1182
+        y: 949
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52f847e5a1fe3fbb0800000000000000
+      internalID: -4903312672743452891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121DamageAndArmor_9
+      rect:
+        serializedVersion: 2
+        x: 1224
+        y: 943
+        width: 7
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 267a412165e39d710800000000000000
+      internalID: 1718473272210007906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121DamageAndArmor_10
+      rect:
+        serializedVersion: 2
+        x: 1276
+        y: 948
+        width: 19
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e72a5d5dfb656ba30800000000000000
+      internalID: 4230664281887449726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121DamageAndArmor_11
+      rect:
+        serializedVersion: 2
+        x: 1311
+        y: 951
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c923b05ea8aa5760800000000000000
+      internalID: 7447450400442231235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121DamageAndArmor_12
+      rect:
+        serializedVersion: 2
+        x: 1318
+        y: 945
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54aa99528b48d3530800000000000000
+      internalID: 3836368384029207109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121DamageAndArmor_13
+      rect:
+        serializedVersion: 2
+        x: 1370
+        y: 821
+        width: 89
+        height: 134
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c775ff4e35df1c80800000000000000
+      internalID: -8349720720515434551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121DamageAndArmor_14
+      rect:
+        serializedVersion: 2
+        x: 1400
+        y: 789
+        width: 23
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ccbab68a4155bf20800000000000000
+      internalID: 3437743271097056452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121DamageAndArmor_15
+      rect:
+        serializedVersion: 2
+        x: 1406
+        y: 757
+        width: 35
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 500a8880b9f176900800000000000000
+      internalID: 677545019666112517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121DamageAndArmor_16
+      rect:
+        serializedVersion: 2
+        x: 1430
+        y: 789
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44b3f3eabeaa1c000800000000000000
+      internalID: 54512599722572612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121DamageAndArmor_17
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 103
+        width: 596
+        height: 621
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10f2ecd27fd5db200800000000000000
+      internalID: 197417274880962305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121DamageAndArmor_18
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 521
+        width: 77
+        height: 165
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 090fb7e9ac89fdf30800000000000000
+      internalID: 4602565340205674640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121DamageAndArmor_19
+      rect:
+        serializedVersion: 2
+        x: 604
+        y: 103
+        width: 353
+        height: 622
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8729e8221a26afde0800000000000000
+      internalID: -1298617098333941128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121DamageAndArmor_20
+      rect:
+        serializedVersion: 2
+        x: 1070
+        y: 669
+        width: 19
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bfacdfec67024d50800000000000000
+      internalID: 6719941758452281267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121DamageAndArmor_21
+      rect:
+        serializedVersion: 2
+        x: 1084
+        y: 683
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 358d159cd981aeab0800000000000000
+      internalID: -4978139372138145709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121DamageAndArmor_22
+      rect:
+        serializedVersion: 2
+        x: 1204
+        y: 647
+        width: 25
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f549b3a4a1518b0d0800000000000000
+      internalID: -3406949915447028641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121DamageAndArmor_23
+      rect:
+        serializedVersion: 2
+        x: 1248
+        y: 658
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83c2f65adace625c0800000000000000
+      internalID: -4240441768573719496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121DamageAndArmor_24
+      rect:
+        serializedVersion: 2
+        x: 1376
+        y: 671
+        width: 127
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca4bd70a18fafc6d0800000000000000
+      internalID: -2967960658135632724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121DamageAndArmor_25
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 639
+        width: 43
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8711bcc0769df0e0800000000000000
+      internalID: -2234464428891236468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121DamageAndArmor_26
+      rect:
+        serializedVersion: 2
+        x: 966
+        y: 335
+        width: 393
+        height: 310
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5862db633565a9be0800000000000000
+      internalID: -1469767412982405499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121DamageAndArmor_27
+      rect:
+        serializedVersion: 2
+        x: 1332
+        y: 467
+        width: 91
+        height: 131
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 033f5a979b5b89810800000000000000
+      internalID: 1772366261584786224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121DamageAndArmor_28
+      rect:
+        serializedVersion: 2
+        x: 1072
+        y: 414
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa11898cdf28f5f60800000000000000
+      internalID: 8025277087501259178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121DamageAndArmor_29
+      rect:
+        serializedVersion: 2
+        x: 983
+        y: 120
+        width: 314
+        height: 237
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4924e97895879f890800000000000000
+      internalID: -7423770184820833644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121DamageAndArmor_30
+      rect:
+        serializedVersion: 2
+        x: 1238
+        y: 353
+        width: 49
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5f12d60763da0310800000000000000
+      internalID: 1372141475937263452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121DamageAndArmor_31
+      rect:
+        serializedVersion: 2
+        x: 1336
+        y: 145
+        width: 183
+        height: 187
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 261a02b114a06a780800000000000000
+      internalID: -8672232757711036062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121DamageAndArmor_32
+      rect:
+        serializedVersion: 2
+        x: 1367
+        y: 228
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 508560584ffb1fcd0800000000000000
+      internalID: -2526026859053426683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121DamageAndArmor_33
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 196
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 302d819d78c4822b0800000000000000
+      internalID: -5609149189543374333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121DamageAndArmor_34
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 157
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d80f18c0d340e2d40800000000000000
+      internalID: 5561387250098499725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121DamageAndArmor_35
+      rect:
+        serializedVersion: 2
+        x: 1444
+        y: 149
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7cc2fb52d82f79b0800000000000000
+      internalID: -5080296970699748225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121DamageAndArmor_36
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 0
+        width: 465
+        height: 149
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6483cc94c73f8fb60800000000000000
+      internalID: 7780236071422146630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121DamageAndArmor_37
+      rect:
+        serializedVersion: 2
+        x: 1456
+        y: 119
+        width: 39
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee47dd4dc5f58c910800000000000000
+      internalID: 1857839698603242734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121DamageAndArmor_38
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 16
+        width: 413
+        height: 78
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 986daddc348a17960800000000000000
+      internalID: 7598039055520683657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Niva2121DamageAndArmor_39
+      rect:
+        serializedVersion: 2
+        x: 1025
+        y: 23
+        width: 454
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d3f45d41462a5c00800000000000000
+      internalID: 890065938271237080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Niva2121DamageAndArmor_0: -3909213395686989180
+      Niva2121DamageAndArmor_1: 6698743316100823251
+      Niva2121DamageAndArmor_10: 4230664281887449726
+      Niva2121DamageAndArmor_11: 7447450400442231235
+      Niva2121DamageAndArmor_12: 3836368384029207109
+      Niva2121DamageAndArmor_13: -8349720720515434551
+      Niva2121DamageAndArmor_14: 3437743271097056452
+      Niva2121DamageAndArmor_15: 677545019666112517
+      Niva2121DamageAndArmor_16: 54512599722572612
+      Niva2121DamageAndArmor_17: 197417274880962305
+      Niva2121DamageAndArmor_18: 4602565340205674640
+      Niva2121DamageAndArmor_19: -1298617098333941128
+      Niva2121DamageAndArmor_2: 323867348224393496
+      Niva2121DamageAndArmor_20: 6719941758452281267
+      Niva2121DamageAndArmor_21: -4978139372138145709
+      Niva2121DamageAndArmor_22: -3406949915447028641
+      Niva2121DamageAndArmor_23: -4240441768573719496
+      Niva2121DamageAndArmor_24: -2967960658135632724
+      Niva2121DamageAndArmor_25: -2234464428891236468
+      Niva2121DamageAndArmor_26: -1469767412982405499
+      Niva2121DamageAndArmor_27: 1772366261584786224
+      Niva2121DamageAndArmor_28: 8025277087501259178
+      Niva2121DamageAndArmor_29: -7423770184820833644
+      Niva2121DamageAndArmor_3: 6142466010843710831
+      Niva2121DamageAndArmor_30: 1372141475937263452
+      Niva2121DamageAndArmor_31: -8672232757711036062
+      Niva2121DamageAndArmor_32: -2526026859053426683
+      Niva2121DamageAndArmor_33: -5609149189543374333
+      Niva2121DamageAndArmor_34: 5561387250098499725
+      Niva2121DamageAndArmor_35: -5080296970699748225
+      Niva2121DamageAndArmor_36: 7780236071422146630
+      Niva2121DamageAndArmor_37: 1857839698603242734
+      Niva2121DamageAndArmor_38: 7598039055520683657
+      Niva2121DamageAndArmor_39: 890065938271237080
+      Niva2121DamageAndArmor_4: -6015767656114761062
+      Niva2121DamageAndArmor_5: 8481489456453654542
+      Niva2121DamageAndArmor_6: 8641558606528242098
+      Niva2121DamageAndArmor_7: -3474790083925464789
+      Niva2121DamageAndArmor_8: -4903312672743452891
+      Niva2121DamageAndArmor_9: 1718473272210007906
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

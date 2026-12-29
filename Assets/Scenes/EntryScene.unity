@@ -509,6 +509,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _parkingLotConfiguration: {fileID: 0}
+  _floor: {fileID: 2070144530}
 --- !u!1 &136891693
 GameObject:
   m_ObjectHideFlags: 0
@@ -2008,6 +2009,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _parkingLotConfiguration: {fileID: 0}
+  _floor: {fileID: 1233838042}
 --- !u!1 &913085232
 GameObject:
   m_ObjectHideFlags: 0
@@ -3846,6 +3848,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _parkingLotConfiguration: {fileID: 0}
+  _floor: {fileID: 1348416858}
 --- !u!1 &1513614895
 GameObject:
   m_ObjectHideFlags: 0
@@ -4417,6 +4420,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _parkingLotConfiguration: {fileID: 0}
+  _floor: {fileID: 1699802096}
 --- !u!1 &1884367793
 GameObject:
   m_ObjectHideFlags: 0

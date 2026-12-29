@@ -50,6 +50,11 @@ public class Garage : MonoBehaviour
 
             IReadOnlyList<string> addresses = await _prefabsProvider.FindCarAddresses(token);
             _garageConfig.EnsureParkingLotCount(addresses.Count);
+            int lastInitialLot = Mathf.Min(garageData.InitiallyAvailableLots, addresses.Count) - 1;
+            if (lastInitialLot > _garageConfig.AvailableLotCarIndex)
+            {
+                _garageConfig.SetAvailableCarLotIndex(lastInitialLot);
+            }
             InitParkingLots(garageData, addresses.Count);
             for (int i = 0; i < addresses.Count; i++)
             {
@@ -113,7 +118,8 @@ public class Garage : MonoBehaviour
         if (_availableLots.Count > 0)
         {
             int lastAvailableLot = Mathf.Min(_garageConfig.AvailableLotCarIndex, _availableLots.Count - 1);
-            SwitchGarageLot.SwitchToLotDirectly(lastAvailableLot);
+            int selectedLot = Mathf.Clamp(_garageConfig.CurrentSelectLotCarIndex, 0, lastAvailableLot);
+            SwitchGarageLot.SwitchToLotDirectly(selectedLot);
         }
 
         gameObject.SetActive(true);

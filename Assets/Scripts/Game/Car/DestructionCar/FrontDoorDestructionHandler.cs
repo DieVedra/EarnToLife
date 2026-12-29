@@ -65,6 +65,15 @@ public class FrontDoorDestructionHandler : DestructionHandler
         }
     }
 
+    public void BreakCabDoor()
+    {
+        if (_activePart == _doorNormal)
+        {
+            TryDestructionMode1();
+        }
+        TryThrowDoor();
+    }
+
     public void TryThrowDoor()
     {
         if (_isBroken == false)

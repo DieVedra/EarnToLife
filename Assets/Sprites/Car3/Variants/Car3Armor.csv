@@ -1,0 +1,15 @@
+name,order,x,y,width,height,localX100PPU,localY100PPU,atlasX,atlasY,group,pivotX,pivotY,attachTo
+ArmorRoof,24,340,29,1316,68,-1.540,4.370,16,16,Armor,0.5,0.5,Roof
+ArmorVisor,24,1615,65,338,101,6.320,3.845,1348,16,Armor,0.5,0.5,Roof
+ArmorRearWindow,24,309,164,463,157,-6.115,2.575,16,136,Armor,0.5,0.5,Rear
+ArmorMiddleWindow,24,802,164,315,157,-1.925,2.575,495,136,Armor,0.5,0.5,Rear
+ArmorSideWindow,24,1152,164,329,157,1.645,2.575,826,136,Armor,0.5,0.5,SideDoor
+ArmorCabWindow,24,1594,150,275,188,5.795,2.560,1702,16,Armor,0.5,0.5,CabDoor
+ArmorRearQuarter,24,246,376,717,342,-5.475,-0.470,16,407,Armor,0.5,0.5,Rear
+ArmorRearInset,24,963,485,170,202,-1.040,-0.860,1605,220,Armor,0.5,0.5,Rear
+ArmorSideDoor,24,1135,446,418,241,1.920,-0.665,1171,136,Armor,0.5,0.5,SideDoor
+ArmorCabDoor,24,1558,444,396,212,6.040,-0.500,1263,454,Armor,0.5,0.5,CabDoor
+ArmorFrontArch,24,1468,484,484,239,5.580,-1.035,763,481,Armor,0.5,0.5,Front
+ArmorSill,25,792,682,731,82,0.055,-2.230,16,309,Armor,0.5,0.5,Sill
+ArmorRearBumper,26,124,610,231,143,-9.125,-1.815,1791,220,Armor,0.5,0.5,RearBumper
+ArmorFrontBumper,26,1913,618,287,156,9.045,-1.960,763,309,Armor,0.5,0.5,FrontBumper

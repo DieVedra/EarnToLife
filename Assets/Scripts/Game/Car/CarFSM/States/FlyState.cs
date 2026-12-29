@@ -28,6 +28,10 @@ public class FlyState : CarState
 
     public override void FixedUpdate()
     {
+        if (CarBroken)
+        {
+            return;
+        }
         _booster.Update();
         _booster.BoosterFuelTank.BurnBoosterFuelOnFly();
     }

@@ -7,6 +7,7 @@ using R3;
 [RequireComponent(typeof(Rigidbody2D))]
 public class CarInLevel : Car
 {
+    private const float _rearBodyMassFraction = 0.5f;
     [SerializeField, BoxGroup("Engine"), HorizontalLine(color:EColor.White)] private AnimationCurve _engineAccelerationCurve;
     [SerializeField, BoxGroup("Engine")] private ParticleSystem _exhaustParticleSystem;
     [SerializeField, Range(0f, 1f), BoxGroup("Gyroscope"), HorizontalLine(color:EColor.Green)] private float _gyroscopePower;
@@ -31,14 +32,15 @@ public class CarInLevel : Car
     [SerializeField, BoxGroup("Gun")] private float _forceGun = 100f;
 
     [SerializeField, BoxGroup("Booster"), HorizontalLine(color:EColor.Green)] private BoosterRef _boosterRef;
-    [SerializeField, BoxGroup("Booster"), Range(10f,100f)] private float _rotationSpeed = 80f;
+    [SerializeField, BoxGroup("Booster")] private BoosterType _boosterType = BoosterType.Propeller;
     [SerializeField, BoxGroup("Booster"), Range(50f,1000f)] private float _force;
     [SerializeField, BoxGroup("Booster")] private ParticleSystem _boosterParticleSystem;
-    [SerializeField, BoxGroup("Booster")] private Transform _screw;
-    [SerializeField, BoxGroup("Booster")] private SpriteRenderer _blade1;
-    [SerializeField, BoxGroup("Booster")] private SpriteRenderer _blade2;
-    [SerializeField, BoxGroup("Booster")] private AnimationCurve _increaseBoosterCurve;
-    [SerializeField, BoxGroup("Booster")] private AnimationCurve _decreaseBoosterCurve;
+    [SerializeField, BoxGroup("Booster"), ShowIf(nameof(_boosterType), BoosterType.Propeller), Range(10f,100f)] private float _rotationSpeed = 80f;
+    [SerializeField, BoxGroup("Booster"), ShowIf(nameof(_boosterType), BoosterType.Propeller)] private Transform _screw;
+    [SerializeField, BoxGroup("Booster"), ShowIf(nameof(_boosterType), BoosterType.Propeller)] private SpriteRenderer _blade1;
+    [SerializeField, BoxGroup("Booster"), ShowIf(nameof(_boosterType), BoosterType.Propeller)] private SpriteRenderer _blade2;
+    [SerializeField, BoxGroup("Booster"), ShowIf(nameof(_boosterType), BoosterType.Propeller)] private AnimationCurve _increaseBoosterCurve;
+    [SerializeField, BoxGroup("Booster"), ShowIf(nameof(_boosterType), BoosterType.Propeller)] private AnimationCurve _decreaseBoosterCurve;
 
     [SerializeField, BoxGroup("HotWheel"), HorizontalLine(color:EColor.Red)] private HotWheelRef _hotWheelRef;
     [SerializeField, BoxGroup("HotWheel"), Range(1f,50f)] private float _hotWheelRotationSpeed;
@@ -144,12 +146,13 @@ public class CarInLevel : Car
         if (_controlActive == true)
         {
             _controlCar.Update();
+            _coupAnalyzer.Update();
             if (_autoGameOver == true)
             {
-                _coupAnalyzer.Update();
                 _moveAnalyzer.Update();
             }
             _groundAnalyzer.Update();
+            _carAudio.UpdateRollingAudio(_groundAnalyzer, Speedometer.CurrentSpeedFloat);
             CarGun?.Update();
         }
 
@@ -199,6 +202,7 @@ public class CarInLevel : Car
     private void EndOfRide()
     {
         _controlActive = false;
+        _carAudio.StopRollingAudio();
         _carAudio.EngineAudioHandler.PlaySoundStopEngine();
         _carAudio.HotWheelAudioHandler.StopPlaySoundRotateWheels().Forget();
         _carAudio.SuspensionAudioHandler.Dispose();
@@ -234,10 +238,11 @@ public class CarInLevel : Car
         {
             if (Application.isPlaying == false)
             {
+                Vector2 center = _bodyRigidbody2D.centerOfMass + _centerMassOffset;
                 Gizmos.color = Color.green;
-                Gizmos.DrawSphere( _bodyRigidbody2D.centerOfMass + _centerMassOffset, 0.1f);
+                Gizmos.DrawSphere(transform.TransformPoint(center), 0.1f);
                 Gizmos.color = Color.yellow;
-                Gizmos.DrawSphere(_bodyRigidbody2D.centerOfMass + _centerMassAfterOnCarBrokenOffset, 0.1f);
+                Gizmos.DrawSphere(transform.TransformPoint(center + _centerMassAfterOnCarBrokenOffset), 0.1f);
                 
             }else
             {
@@ -301,11 +306,14 @@ public class CarInLevel : Car
     {
         if (BoosterAvailable)
         {
-            Booster = new Booster(_bodyRigidbody2D,gamePause,
+            BoosterScrew screw = _boosterType == BoosterType.Propeller
+                ? new BoosterScrew(_screw, _blade1, _blade2, _rotationSpeed)
+                : null;
+
+            Booster = new Booster(_bodyRigidbody2D, gamePause,
                 _carAudio.BoosterAudioHandler,
                 new BoosterFuelTank(CarConfiguration.BoosterCountFuelQuantity),
-                new BoosterScrew(_screw, _blade1, _blade2, _rotationSpeed),
-                _boosterParticleSystem,
+                screw, _boosterParticleSystem,
                 _increaseBoosterCurve, _decreaseBoosterCurve, _force);
             Booster.BoosterFuelTank.OnTankEmpty += _notificationsProvider.BoosterEmpty;
             Booster.BoosterFuelTank.OnTankEmpty += Booster.StopBoosterOnOutFuel;
@@ -411,10 +419,32 @@ public class CarInLevel : Car
     }
     private void CarBrokenIntoTwoParts(WheelJoint2D joint2D, WheelCarValues wheelCarValues)
     {
+        SplitBody(joint2D.attachedRigidbody);
         ReinitBackWheelAndSuspensionOnCarBrokenIntoTwoParts(joint2D, wheelCarValues);
-        _controlCar.TryTurnOffCheckBooster();
+        Booster?.StopBoosterOnBroken();
         _onCarBrokenIntoTwoPartsReactiveCommand.Execute(Unit.Default);
-        _bodyRigidbody2D.centerOfMass += _centerMassAfterOnCarBrokenOffset;
+    }
+
+    private void SplitBody(Rigidbody2D rearBody)
+    {
+        Vector2 frontCenter = _bodyRigidbody2D.centerOfMass + _centerMassAfterOnCarBrokenOffset;
+        Vector2 frontVelocity = _bodyRigidbody2D.GetPointVelocity(transform.TransformPoint(frontCenter));
+        Vector2 rearVelocity = _bodyRigidbody2D.GetPointVelocity(rearBody.worldCenterOfMass);
+        float rearMass = _bodyRigidbody2D.mass * _rearBodyMassFraction;
+
+        rearBody.mass = rearMass;
+        rearBody.sharedMaterial = _bodyRigidbody2D.sharedMaterial;
+        rearBody.gravityScale = _bodyRigidbody2D.gravityScale;
+        rearBody.angularDamping = _bodyRigidbody2D.angularDamping;
+        rearBody.linearDamping = _bodyRigidbody2D.linearDamping;
+        rearBody.interpolation = _bodyRigidbody2D.interpolation;
+        rearBody.collisionDetectionMode = _bodyRigidbody2D.collisionDetectionMode;
+        rearBody.angularVelocity = _bodyRigidbody2D.angularVelocity;
+        rearBody.linearVelocity = rearVelocity;
+
+        _bodyRigidbody2D.mass -= rearMass;
+        _bodyRigidbody2D.centerOfMass = frontCenter;
+        _bodyRigidbody2D.linearVelocity = frontVelocity;
     }
     private void OnDisable()
     {

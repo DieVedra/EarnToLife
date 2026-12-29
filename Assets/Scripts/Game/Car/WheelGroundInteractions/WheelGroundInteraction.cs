@@ -231,7 +231,7 @@ public class WheelGroundInteraction
     private void EnableEffects()
     {
         _cancellationTokenSource?.Cancel();
-        foreach (var effect in _effects)
+        foreach (var effect in _carBroken ? _frontWheelEffects : _effects)
         {
             effect.gameObject.SetActive(true);
         }
@@ -244,7 +244,11 @@ public class WheelGroundInteraction
     }
     private void CarBrokenIntoTwoParts()
     {
-        CompositeDisposableBackWheel.Clear();
-        StopAndDisableEffects(_backWheelEffects);
+        _carBroken = true;
+        CompositeDisposableBackWheel?.Clear();
+        foreach (ParticleSystem effect in _backWheelEffects)
+        {
+            effect.gameObject.SetActive(false);
+        }
     }
 }

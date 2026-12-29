@@ -33,6 +33,9 @@
 ExportedObj/
 .consulo/
 *.csproj
+!/Tools/CodeMap/CodeMap.csproj
+/Tools/CodeMap/bin/
+/Tools/CodeMap/obj/
 *.unityproj
 *.sln
 *.suo

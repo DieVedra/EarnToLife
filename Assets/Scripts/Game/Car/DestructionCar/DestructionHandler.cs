@@ -24,6 +24,7 @@ public abstract class DestructionHandler
     protected float MinStrength;
     protected float ImpulseNormalValue;
     private readonly DestructionAudioHandler _destructionAudioHandler;
+    protected virtual bool SumContactImpulses => false;
 
     protected DestructionHandler(MonoBehaviour monoBehaviour, DestructionHandlerContent destructionHandlerContent,
         DestructionAudioHandler destructionAudioHandler = null,
@@ -67,6 +68,13 @@ public abstract class DestructionHandler
                 operation?.Invoke();
             })
             .AddTo(CompositeDisposable);
+    }
+
+    protected void ThrowPart(Transform part)
+    {
+        part.gameObject.layer = _carDebrisLayerNonInteractionWithCar;
+        TryAddRigidBody(part.gameObject);
+        SetParentDebris(part);
     }
 
     protected void SetParentDebris(Transform transform = null)
@@ -121,17 +129,20 @@ public abstract class DestructionHandler
 
     protected void SetImpulseNormalAndHitPosition(Collision2D collision)
     {
-        float result = 0;
+        float total = 0f;
+        float strongest = 0f;
         for (int i = 0; i < collision.contactCount; i++)
         {
             ContactPoint2D contact = collision.GetContact(i);
-            if (result < contact.normalImpulse)
+            total += contact.normalImpulse;
+            if (strongest < contact.normalImpulse)
             {
-                result = contact.normalImpulse;
+                strongest = contact.normalImpulse;
                 SetHitPosition(contact.point);
             }
         }
 
+        float result = SumContactImpulses ? total : strongest;
         if (_speedometer.IsMovementForward == false)
         {
             result *= _backwardMoveDamageMultiplier;

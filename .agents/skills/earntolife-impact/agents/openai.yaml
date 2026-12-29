@@ -1,0 +1,4 @@
+interface:
+  display_name: "EarnToLife · Связи кода"
+  short_description: "Проверка ссылок C#, событий и полей Inspector"
+  default_prompt: "Используй $earntolife-impact и проследи, что меняется при разрыве корпуса машины."

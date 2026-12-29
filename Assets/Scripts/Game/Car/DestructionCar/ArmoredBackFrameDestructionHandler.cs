@@ -44,8 +44,13 @@ public class ArmoredBackFrameDestructionHandler : DestructionHandler
             }
         }
     }
-    public void TryTakeDamageFromRoof()
+    public void TryTakeDamageFromRoof(Transform previousRoof, Transform roof)
     {
+        if (_isBroken)
+        {
+            return;
+        }
+
         if (_roofIsDamaged == false)
         {
             _currentActive.gameObject.SetActive(false);
@@ -58,7 +63,27 @@ public class ArmoredBackFrameDestructionHandler : DestructionHandler
             {
                 SetActivePart(_armoredBackNormalRoofDamaged, _colliderBackNormalRoofDamaged);
             }
+            return;
         }
+
+        if (previousRoof.TryGetComponent(out SpriteRenderer previous) && roof.TryGetComponent(out SpriteRenderer current))
+        {
+            // Both panels must fit the current roof even if the rear is hit later.
+            Vector3 edgeShift = roof.TransformPoint(current.localBounds.min) - previousRoof.TransformPoint(previous.localBounds.min);
+            FitWindowFrame(_armoredBackNormalRoofDamaged, edgeShift);
+            FitWindowFrame(_armoredBackDamagedRoofDamaged, edgeShift);
+        }
+    }
+
+    private void FitWindowFrame(Transform panel, Vector3 edgeShift)
+    {
+        if (!panel.TryGetComponent(out SpriteRenderer frame) || frame.drawMode != SpriteDrawMode.Sliced)
+        {
+            return;
+        }
+
+        // The bottom pivot and fixed lower border keep the wheel arch in place.
+        frame.size += Vector2.up * panel.InverseTransformVector(edgeShift).y;
     }
 
     public bool TryThrow()

@@ -2,6 +2,7 @@ using NaughtyAttributes;
 using R3;
 using Reflex.Attributes;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class LevelBackground : MonoBehaviour
 {
@@ -21,22 +22,30 @@ public class LevelBackground : MonoBehaviour
     [SerializeField, BoxGroup("ParallaxY Settings")] private Transform _pointBorderLevelDown;
 
     [SerializeField, BoxGroup("Cloud Settings")] private SpriteRenderer _cloudRenderer;
-    [SerializeField, BoxGroup("Cloud Settings")] private float _cloudWindSpeed = 0.01f;
-    [SerializeField, BoxGroup("Cloud Settings"), Range(0f, 1f)] private float _cloudCarParallax = 0.04f;
+    [SerializeField, BoxGroup("Cloud Settings")] private float _cloudWindSpeed = 0.5f;
+    [FormerlySerializedAs("_cloudCarParallax")]
+    [SerializeField, BoxGroup("Cloud Settings"), Range(0f, 1f)] private float _cloudCameraParallax = 0.04f;
+
+    [SerializeField, BoxGroup("Street Background")] private Transform _streetGroup;
+    [SerializeField, BoxGroup("Far Background")] private SpriteRenderer _farPanorama;
+    [SerializeField, BoxGroup("Far Background")] private Transform _farStart;
+    [SerializeField, BoxGroup("Far Background")] private Transform _farEnd;
 
     [SerializeField, Expandable] private LevelBackgroundSpriteProvider _levelBackgroundSpriteProvider;
 
     private readonly CompositeDisposable _subscriptions = new CompositeDisposable();
     private GameOverSignal _gameOverSignal;
     private GamePause _gamePause;
-    private Transform _car;
     private Transform _cloudTransform;
     private MaterialPropertyBlock _cloudProperties;
+    private float _streetOriginX;
+    private float _streetWidth;
+    private int _streetIndex = int.MinValue;
+    private FarBackgroundParallax _farParallax;
     private int _cloudUvId;
     private Vector2 _skySpriteSize;
     private float _cloudTileWidth;
-    private float _carStartX;
-    private float _carOffset;
+    private float _cameraStartX;
     private float _windOffset;
 
     [Inject]
@@ -44,6 +53,13 @@ public class LevelBackground : MonoBehaviour
     {
         _gamePause = gamePause;
         _gameOverSignal = gameOverSignal;
+        if (_streetGroup != null)
+        {
+            _streetGroup.SetParent(transform.parent, true);
+            _streetOriginX = _streetGroup.GetChild(0).position.x;
+            _streetWidth = _streetGroup.GetChild(1).position.x - _streetOriginX;
+            UpdateStreet();
+        }
         transform.SetParent(_cameraTransform);
         Sprite skySprite = _levelBackgroundSpriteProvider.SkyGradient;
         _skyTransform.GetComponent<SpriteRenderer>().sprite = skySprite;
@@ -55,7 +71,14 @@ public class LevelBackground : MonoBehaviour
         _cloudProperties = new MaterialPropertyBlock();
         _cloudUvId = Shader.PropertyToID(_cloudUvProperty);
         _cloudRenderer.GetPropertyBlock(_cloudProperties);
-        UpdateCloudUV(0f);
+        _cameraStartX = _renderCamera.transform.position.x;
+        UpdateCloudUV(0f, 0f);
+
+        if (_farPanorama != null && _farStart != null && _farEnd != null)
+        {
+            _farParallax = new FarBackgroundParallax(_farPanorama, _renderCamera, _farStart, _farEnd);
+            _farParallax.UpdatePosition();
+        }
 
         _gameOverSignal.OnGameOver += StopUpdating;
         Observable.EveryUpdate(UnityFrameProvider.PostLateUpdate)
@@ -64,16 +87,12 @@ public class LevelBackground : MonoBehaviour
             .AddTo(_subscriptions);
     }
 
-    public void FollowCar(Transform car)
-    {
-        _car = car;
-        _carStartX = car.position.x;
-        _carOffset = 0f;
-    }
-
     private void UpdateBackground()
     {
         FitSkyToViewport();
+        float cameraTravel = _renderCamera.transform.position.x - _cameraStartX;
+        UpdateStreet();
+        _farParallax?.UpdatePosition();
         if (_gamePause.IsPause)
         {
             return;
@@ -82,7 +101,34 @@ public class LevelBackground : MonoBehaviour
         float height = Mathf.InverseLerp(_pointBorderLevelDown.position.y, _pointBorderLevelTop.position.y, transform.position.y);
         SetLocalHeight(_skyTransform, Mathf.Lerp(_skyTopBorderPoint.localPosition.y, _skyDownBorderPoint.localPosition.y, height));
         SetLocalHeight(_cloudTransform, Mathf.Lerp(_cloudTopBorderPoint.localPosition.y, _cloudDownBorderPoint.localPosition.y, height));
-        UpdateCloudUV(Time.deltaTime);
+        UpdateCloudUV(Time.deltaTime, cameraTravel);
+    }
+
+    private void UpdateStreet()
+    {
+        if (_streetWidth <= 0f)
+        {
+            return;
+        }
+
+        int center = Mathf.FloorToInt((_renderCamera.transform.position.x - _streetOriginX) / _streetWidth);
+        if (center == _streetIndex)
+        {
+            return;
+        }
+
+        _streetIndex = center;
+        int count = _streetGroup.childCount;
+        int first = center - 1;
+        for (int offset = 0; offset < count; offset++)
+        {
+            int slot = first + offset;
+            int index = (slot % count + count) % count;
+            Transform section = _streetGroup.GetChild(index);
+            Vector3 position = section.position;
+            position.x = _streetOriginX + slot * _streetWidth;
+            section.position = position;
+        }
     }
 
     private void FitSkyToViewport()
@@ -113,7 +159,7 @@ public class LevelBackground : MonoBehaviour
         }
     }
 
-    private void UpdateCloudUV(float deltaTime)
+    private void UpdateCloudUV(float deltaTime, float cameraTravel)
     {
         float worldTileWidth = _cloudTileWidth * Mathf.Abs(_cloudTransform.parent.lossyScale.x);
         float viewportWidth = _renderCamera.orthographicSize * _renderCamera.aspect * _fullWidthMultiplier;
@@ -127,15 +173,12 @@ public class LevelBackground : MonoBehaviour
             _cloudTransform.localScale = scale;
         }
 
-        if (_car != null)
-        {
-            _carOffset = (_car.position.x - _carStartX) * _cloudCarParallax / worldTileWidth;
-        }
+        float cameraOffset = cameraTravel * _cloudCameraParallax / worldTileWidth;
 
         _windOffset = Mathf.Repeat(_windOffset + _cloudWindSpeed * deltaTime / worldTileWidth, 1f);
         // Keep the cloud pattern anchored to the render camera while Cinemachine settles.
         float viewOffset = centerOffset / worldTileWidth;
-        float offset = Mathf.Repeat(_carOffset - _windOffset + viewOffset, 1f);
+        float offset = Mathf.Repeat(cameraOffset - _windOffset + viewOffset, 1f);
         _cloudProperties.SetVector(_cloudUvId, new Vector4(offset, tileCount, 0f, 0f));
         _cloudRenderer.SetPropertyBlock(_cloudProperties);
     }

@@ -17,8 +17,13 @@ public class GlobalAudio : MonoBehaviour, ISoundPause, IAudioSettingSwitch, IGlo
     public ReactiveProperty<bool> SoundReactiveProperty { get; private set; }
     public ReactiveProperty<bool> AudioPauseReactiveProperty { get; private set; }
 
-    public void InitFromEntryScene(PlayerDataHandler playerDataHandler)
+    public void Init(PlayerDataHandler playerDataHandler)
     {
+        if (_playerDataHandler != null)
+        {
+            return;
+        }
+
         UIAudioClipProvider ??= _audioClipProvider.UIAudioClipProvider;
         _audioSourceBackground.clip ??= _audioClipProvider.ClipBackground;
         _playerDataHandler ??= playerDataHandler;
@@ -35,11 +40,10 @@ public class GlobalAudio : MonoBehaviour, ISoundPause, IAudioSettingSwitch, IGlo
         SoundReactiveProperty = new ReactiveProperty<bool> { Value = _playerDataHandler.PlayerData.SoundOn };
         AudioPauseReactiveProperty = new ReactiveProperty<bool> { Value = false };
     }
-    public void DisposeAndReInit()
+    private void OnDestroy()
     {
-        SoundReactiveProperty.Dispose();
-        AudioPauseReactiveProperty.Dispose();
-        InitReactiveProperties();
+        SoundReactiveProperty?.Dispose();
+        AudioPauseReactiveProperty?.Dispose();
     }
     public void SetMusicOff()
     {

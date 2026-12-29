@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c40296a8cc8aa2e4cbbf3b373a812cb0, type: 3}
   m_Name: GarageData
   m_EditorClassIdentifier: 
+  _initiallyAvailableLots: 2
   _parkingLots:
   - {fileID: 11400000, guid: 8b7df27f01c949b46adf408c85111367, type: 2}
-  - {fileID: 11400000, guid: 5be5058a41e825b4c958b5d200f3b373, type: 2}
+  - {fileID: 11400000, guid: 1b3c5b171a1019741975e476aba1ed69, type: 2}
   - {fileID: 11400000, guid: 5be5058a41e825b4c958b5d200f3b373, type: 2}
   - {fileID: 11400000, guid: 9a819e90930a16f43bab9c29d9348570, type: 2}
   _levelConfigs: []

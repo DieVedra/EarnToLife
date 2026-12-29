@@ -35,6 +35,16 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2042b50c945816f429423e7b475cbadc
+    m_Address: CarToGame2
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4b35da449e1746d28eaa7c9de90a72b8
+    m_Address: CarToGarage2
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: ffed4b31143f9a848adfe56273553546
     m_Address: LevelCanvas
     m_ReadOnly: 0

@@ -161,10 +161,13 @@ public class GroundAnalyzer
     {
         BackWheelOnGroundReactiveProperty.Value = false;
         BackWheelOnAsphaltReactiveProperty.Value = false;
+        BackWheelOnZombieReactiveProperty.Value = false;
         BackWheelContactReactiveProperty.Value = false;
     }
     private void CarBrokenIntoTwoParts()
     {
         _carBrokenIntoTwoParts = true;
+        BackWheelPointContact = Vector2.zero;
+        SetKeyFalseBackWheelContact();
     }
 }

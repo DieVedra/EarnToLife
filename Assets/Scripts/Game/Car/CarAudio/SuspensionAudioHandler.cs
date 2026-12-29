@@ -50,10 +50,6 @@ public class SuspensionAudioHandler
     public void CalculateVolumeFrontSuspension(float value)
     {
         SetVolumeSuspension(_audioPlayerFrontSuspension, value);
-        if (_backVolumeKey == false)
-        {
-            Debug.Log($" CalculateVolumeFrontSuspension  {value}");
-        }
     }
     public void CalculateVolumeBackSuspension(float value)
     {

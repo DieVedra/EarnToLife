@@ -45,6 +45,7 @@ public class DestructionCar : MonoBehaviour
     [SerializeField, BoxGroup("Doors")] private DoorRef _standartBackDoorRef;
     [SerializeField, BoxGroup("Doors")] private DoorRef _armoredFrontDoorRef;
     [SerializeField, BoxGroup("Doors")] private DoorRef _armoredBackDoorRef;
+    [SerializeField, BoxGroup("Doors")] private DoorRef _gunMount;
     
     [SerializeField, BoxGroup("Wings"), HorizontalLine(color:EColor.Green)] private FrontWingRef _frontWingRef;
     [SerializeField, BoxGroup("Wings")] private BackWingRef _backWingRef;
@@ -101,8 +102,8 @@ public class DestructionCar : MonoBehaviour
         _destructionHandlerContent = new DestructionHandlerContent(speedometer, debrisKeeper, _canCollisionsLayerMasks, _carDebrisLayerNONInteractionWithCar, _carDebrisInteractingWithCar);
         _carMass = carMass;
         _exhaustHandler = new ExhaustHandler(exhaust, _point1, _point2);
-        InitCabineHandler();
         TryInitSafetyFrameworkDestructionHandler(debrisKeeper);
+        InitCabineHandler();
         InitBumpersHandler();
         InitGlassesHandler();
         InitHotWheel(hotWheel, hotWheelRef);
@@ -146,7 +147,8 @@ public class DestructionCar : MonoBehaviour
     }
     private void InitCabineHandler()
     {
-        CabineDestructionHandler = new CabineDestructionHandler(_cabineRef, _destructionHandlerContent, _destructionAudioHandler);
+        CabineDestructionHandler = new CabineDestructionHandler(_cabineRef, _destructionHandlerContent,
+            _destructionAudioHandler, _coupAnalyzer, _safetyFrameworkDestructionHandler);
         AddToDispose(CabineDestructionHandler);
     }
 
@@ -232,7 +234,7 @@ public class DestructionCar : MonoBehaviour
             FrontWingDestructionHandler = new FrontWingDestructionHandler(_frontWingRef, _armoredFrontFrameRef,_frontGlassDestructionHandler,
                 _hotWheelDestructionHandler, _frontBumperDestructionHandler, _destructionHandlerContent, 
                 _destructionEffectsHandler, _destructionAudioHandler,
-                CalculateStrengthFrontWing(), CheckPart(_armoredFrontFrameRef));
+                _frontDoorDestructionHandler, CabineDestructionHandler, CalculateStrengthFrontWing(), CheckPart(_armoredFrontFrameRef));
             AddToDispose(FrontWingDestructionHandler);
         }
         if (_backWingDestructuonOn == true)
@@ -253,7 +255,11 @@ public class DestructionCar : MonoBehaviour
         {
             _frontDoorDestructionHandler = new FrontDoorDestructionHandler(_armoredFrontDoorRef, _destructionHandlerContent, _destructionEffectsHandler,true);
         }
-        if (CheckPart(_standartBackDoorRef))
+        if (_gunMount != null && CheckPart(_gunMount))
+        {
+            _backDoorDestructionHandler = new BackDoorDestructionHandler(_gunMount, _destructionHandlerContent, _destructionEffectsHandler.HitBrokenEffect);
+        }
+        else if (CheckPart(_standartBackDoorRef))
         {
             _backDoorDestructionHandler = new BackDoorDestructionHandler(_standartBackDoorRef, _destructionHandlerContent, _destructionEffectsHandler.GlassBrokenEffect);
         }
@@ -273,7 +279,7 @@ public class DestructionCar : MonoBehaviour
                 _frontGlassDestructionHandler, _backGlassDestructionHandler,
                 _gunDestructionHandler, CabineDestructionHandler, _destructionHandlerContent,
                 _destructionAudioHandler, CalculateStrengthRoof(), _fallingContentLayer,
-                CheckPart(_armoredRoofFrameRef), CheckPart(_safetyFrameworkRef));
+                CheckPart(_armoredRoofFrameRef));
             AddToDispose(_roofDestructionHandler);
         }
     }
@@ -304,7 +310,7 @@ public class DestructionCar : MonoBehaviour
     {
         if (_bottomDestructionOn == true)
         {
-            _backCarHandler = new BackCarHandler(_bottomRef);
+            _backCarHandler = new BackCarHandler(_bottomRef, _carDebrisInteractingWithCar);
             _bottomDestructionHandler = new BottomDestructionHandler(_bottomRef,
                 _backCarHandler, _roofDestructionHandler,
                 _frontDoorDestructionHandler, _backDoorDestructionHandler, _exhaustHandler,

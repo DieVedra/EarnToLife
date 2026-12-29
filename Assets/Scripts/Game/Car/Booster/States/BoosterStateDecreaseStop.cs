@@ -20,6 +20,12 @@ public class BoosterStateDecreaseStop : BoosterState
     public override void Enter()
     {
         ParticleSystemBooster.Stop();
+        if (BoosterScrew == null)
+        {
+            BoosterAudioHandler.StopPlayRunBoosterImmediately();
+            return;
+        }
+
         SubscribePitchDecrease();
     }
 

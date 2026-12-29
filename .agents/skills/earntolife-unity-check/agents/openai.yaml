@@ -1,0 +1,4 @@
+interface:
+  display_name: "EarnToLife · Проверка Unity"
+  short_description: "Подключение MCP, проверка сцен и Addressables"
+  default_prompt: "Используй $earntolife-unity-check и проверь подключение редактора и адреса машин без изменения проекта."

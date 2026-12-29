@@ -8,7 +8,6 @@ public partial class Game : MonoBehaviour
 {
     [SerializeField] private CinemachineVirtualCameraBase _cinemachineVirtualCamera;
     [SerializeField] private LimitRideBack _limitRideBack;
-    [SerializeField] private LevelBackground _levelBackground;
     
     [SerializeField, BoxGroup("Game Settings"), HorizontalLine(color:EColor.White)] private float _timeWaitingOnEndLevel = 1f;
 
@@ -60,6 +59,11 @@ public partial class Game : MonoBehaviour
 
     private async UniTask Initialize()
     {
+        if (!_playerDataHandler.IsInitialized)
+        {
+            _playerDataHandler.TryInit(_saveService.GetPlayerConfigAfterLoading(_garageData.ParkingLotsConfigurations.Count, _gameData.Cash, _gameData.SaveOn));
+        }
+        _globalAudio.Init(_playerDataHandler);
         _globalUIHandler.ShowLoadingIcon();
         await InitViewUILevel();
         await _level.Initialize(destroyCancellationToken);
@@ -86,10 +90,6 @@ public partial class Game : MonoBehaviour
         _carInLevel = await _carInLevelAssetProvider.CreateCar(currentSelectLotCarIndex,
             _level.StartLevelPoint, destroyCancellationToken);
         _cinemachineVirtualCamera.Follow = _carInLevel.transform;
-        if (_levelBackground != null)
-        {
-            _levelBackground.FollowCar(_carInLevel.transform);
-        }
 
         _cinemachineVirtualCamera.PreviousStateIsValid = false;
         InitProgressCounter();
@@ -157,7 +157,10 @@ public partial class Game : MonoBehaviour
         _levelCanvasAssetProvider.Unload();
         _carInLevelAssetProvider.Unload();
         _resultsLevelProvider?.Dispose();
-        _globalAudio?.DisposeAndReInit();
+        if (_globalAudio != null)
+        {
+            _globalAudio.SoundOnPause(false);
+        }
         _killsCount?.Dispose();
         _destructionCount?.Dispose();
         _actionAnalyzer?.Dispose();

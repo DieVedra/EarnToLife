@@ -29,6 +29,7 @@ public class EngineAudioHandler : AudioPlayer
     public void Dispose()
     {
         _cancellationTokenSource.Cancel();
+        _cancellationTokenSource.Dispose();
         _timeScalePitchHandler.OnPitchTimeWarped -= SetPitch;
         _timeScalePitchHandler.Dispose();
     }
@@ -52,7 +53,7 @@ public class EngineAudioHandler : AudioPlayer
     }
     public void PlaySoundStopEngine()
     {
-        // StopPlay();
+        _cancellationTokenSource.Cancel();
         StopPlayAndSetNull();
         TryPlayOneShotClip(_engineStopAudioClip);
     }
